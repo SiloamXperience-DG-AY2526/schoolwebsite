@@ -1738,31 +1738,40 @@ body { top: 0 !important; }
 /* ------------------------------------------------------------------ MOTION (D02)
    Tokens from v2/DESIGN.md. Only transform and opacity animate (no layout shift).
    Hidden states apply only under html.js, which inc/motion.php sets before paint and never
-   under reduced motion, so no-JS and reduced-motion visitors see everything at once. */
-:root {
-    --ease-out: cubic-bezier(.2, .8, .2, 1);
-    --dur-micro: 150ms;
-    --dur-ui: 250ms;
-    --dur-enter: 600ms;
-}
-
+   under reduced motion, so no-JS and reduced-motion visitors see everything at once.
+   Motion tokens (--ease-out, --dur-*) are defined in components.css (D01). */
 /* Scroll reveals: assets/js/motion.js adds .is-revealed once an element enters the viewport */
-html.js [data-reveal],
-html.js .reveal,
-html.js [data-reveal-stagger] > *,
-html.js .reveal-stagger > * {
+html.js [data-reveal]:not(.reveal-done),
+html.js .reveal:not(.reveal-done),
+html.js [data-reveal-stagger] > :not(.reveal-done),
+html.js .reveal-stagger > :not(.reveal-done) {
     /* .01, not 0: content already on screen still counts for Largest Contentful Paint */
     opacity: .01;
     transform: translate3d(0, 14px, 0);
     transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
 }
 
-html.js [data-reveal].is-revealed,
-html.js .reveal.is-revealed,
-html.js [data-reveal-stagger] > .is-revealed,
-html.js .reveal-stagger > .is-revealed {
+html.js [data-reveal].is-revealed:not(.reveal-done),
+html.js .reveal.is-revealed:not(.reveal-done),
+html.js [data-reveal-stagger] > .is-revealed:not(.reveal-done),
+html.js .reveal-stagger > .is-revealed:not(.reveal-done) {
     opacity: 1;
     transform: none;
+}
+
+/* Once the entrance has finished, motion.js adds .reveal-done and the rules above stop applying,
+   so cards get their own hover transforms and transitions back. */
+
+/* Printing must never drop content that has not been scrolled into view yet */
+@media print {
+    html.js [data-reveal],
+    html.js .reveal,
+    html.js [data-reveal-stagger] > *,
+    html.js .reveal-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
 }
 
 /* If motion.js never runs (blocked or failed), show everything after 3 s */

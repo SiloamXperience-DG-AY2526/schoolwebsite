@@ -28,6 +28,13 @@
 
   function show(el) {
     el.classList.add('is-revealed');
+    // After the entrance, drop the reveal styles (and any stagger delay) so the element's own
+    // hover transforms and transitions work again.
+    var delay = parseFloat(el.style.transitionDelay) || 0;
+    setTimeout(function () {
+      el.classList.add('reveal-done');
+      el.style.transitionDelay = '';
+    }, delay + 700);
   }
   function showAll() {
     items.forEach(show);
