@@ -204,7 +204,7 @@ $tabs = [
       const active = i === index;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
-      tab.style.borderColor = active ? '#2b8c77' : 'transparent';
+      tab.style.borderColor = active ? '#247565' : 'transparent';
       panel.hidden = !active;
     });
     if (focus) tabs[index].focus();

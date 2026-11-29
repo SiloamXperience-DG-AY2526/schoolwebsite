@@ -14,6 +14,9 @@
 			var frame = dialog.querySelector('iframe[data-src]');
 			if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
 			dialog.showModal();
+			// Start on the heading, not the form iframe, so Escape still closes the dialog.
+			var heading = dialog.querySelector('.svlti-enrol-dialog__title');
+			if (heading) heading.focus();
 			document.documentElement.classList.add('svlti-dialog-open');
 		});
 		trigger.addEventListener('keydown', function (event) {

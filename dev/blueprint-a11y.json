@@ -1,0 +1,31 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/",
+ "preferredVersions": {
+  "php": "8.3",
+  "wp": "latest"
+ },
+ "features": {
+  "networking": true
+ },
+ "steps": [
+  {
+   "step": "installPlugin",
+   "pluginData": {
+    "resource": "wordpress.org/plugins",
+    "slug": "advanced-custom-fields"
+   },
+   "options": {
+    "activate": true
+   }
+  },
+  {
+   "step": "activateTheme",
+   "themeFolderName": "svlti-theme"
+  },
+  {
+   "step": "runPHP",
+   "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/wp-content/themes/svlti-theme/dev/seed.php'; svlti_site_setup_run(); $c=get_posts([\"post_type\"=>\"course\",\"numberposts\"=>1,\"orderby\"=>\"ID\",\"order\"=>\"ASC\"]); if($c){update_post_meta($c[0]->ID,\"registration_status\",\"open\");update_post_meta($c[0]->ID,\"registration_form_url\",\"https://docs.google.com/forms/d/e/TEST/viewform\");}"
+  }
+ ]
+}

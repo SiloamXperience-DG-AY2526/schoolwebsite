@@ -102,7 +102,7 @@ html {
 }
 
 .hero-button a:hover {
-    background-color: #7EDDC3B2;
+    background-color: #195D4B;
 }
 
 /* Policy side-menu */
@@ -181,8 +181,8 @@ html {
 
 .filter-button a:hover,
 .filter-button a:focus {
-    background-color: #2b8c77;
-    border-color: #2b8c77;
+    background-color: #247565;
+    border-color: #247565;
     color: #ffffff;
 }
 
@@ -194,11 +194,20 @@ html {
     text-align: center;
     padding: 0.75rem 3rem;
     border-radius: 0.5rem;
-    background: linear-gradient(to right, #5AD3B3, #5AB7D3);
+    background: linear-gradient(to right, #207860, #206378);
     color: white;
     font-weight: 600;
     font-size: 0.875rem;
 }
+
+/* Keyboard focus on the gradient buttons (.join-button resets all styles) */
+.join-button a:focus-visible,
+.hero-button a:focus-visible {
+    outline: 3px solid #195D4B;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
 
 
 .submit-button a {
@@ -597,7 +606,7 @@ html {
 }
 
 .team-card:focus-visible {
-    outline: 3px solid #1C8A6A;
+    outline: 3px solid #207860;
     outline-offset: 8px;
 }
 
@@ -1458,7 +1467,7 @@ ul.svlti-hub-links {
 }
 
 .svlti-pagination .page-numbers.current {
-    background: #2b8c77;
+    background: #247565;
     color: #fff;
 }
 
@@ -1481,9 +1490,9 @@ ul.svlti-hub-links {
 }
 
 .svlti-courses-search:focus-visible {
-    outline: 3px solid #2b8c77;
+    outline: 3px solid #247565;
     outline-offset: 2px;
-    border-color: #2b8c77;
+    border-color: #247565;
 }
 
 .svlti-courses-submit,
@@ -1565,7 +1574,7 @@ ul.svlti-hub-links {
 }
 
 .svlti-filter-item input {
-    accent-color: #2b8c77;
+    accent-color: #247565;
     width: 16px;
     height: 16px;
 }
@@ -1685,7 +1694,7 @@ ul.svlti-hub-links {
     display: inline-block;
     padding: 8px 18px;
     border-radius: 999px;
-    border: 2px solid #2b8c77;
+    border: 2px solid #247565;
     background: #fff;
     color: #174c3f;
     font-weight: 600;
@@ -1712,6 +1721,11 @@ html.svlti-dialog-open {
 .svlti-status-closed { background: #e5e7eb; color: #111827; }
 .svlti-status-full { background: #fef3c7; color: #78350f; }
 .svlti-status-soon { background: #dbeafe; color: #1e3a8a; }
+
+/* Dialog heading takes focus on open so Escape works; no ring needed on a non-interactive heading */
+.svlti-enrol-dialog__title:focus {
+    outline: none;
+}
 
 /* Language switcher (header bar + phone menu panel) */
 .svlti-lang { display: inline-flex; align-items: center; gap: 6px; }
