@@ -4,6 +4,8 @@
  * rendered from templates/index.html and the other files in templates/; this
  * file only runs if block templates are unavailable.
  */
+defined('ABSPATH') || exit;
+
 get_header();
 ?>
 
