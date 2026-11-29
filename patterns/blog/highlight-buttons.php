@@ -78,9 +78,9 @@
                     value="1"
                     onchange="svltiHlSelectAll(this)"
                     <?= empty($selected_slugs) ? 'checked' : '' ?>
-                    style="accent-color:#2b8c77;width:15px;height:15px;cursor:pointer;"
+                    style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                 >
-                <span style="font-weight:<?= empty($selected_slugs) ? '600' : '400' ?>;color:<?= empty($selected_slugs) ? '#2b8c77' : 'inherit' ?>;">All</span>
+                <span style="font-weight:<?= empty($selected_slugs) ? '600' : '400' ?>;color:<?= empty($selected_slugs) ? '#247565' : 'inherit' ?>;">All</span>
             </label>
 
             <div style="height:1px;background:#e5e7eb;margin:4px 0;"></div>
@@ -96,17 +96,17 @@
                         value="<?= esc_attr($slug) ?>"
                         onchange="svltiHlCatChange(this)"
                         <?= $checked ? 'checked' : '' ?>
-                        style="accent-color:#2b8c77;width:15px;height:15px;cursor:pointer;"
+                        style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                     >
-                    <span style="font-weight:<?= $checked ? '600' : '400' ?>;color:<?= $checked ? '#2b8c77' : 'inherit' ?>;"><?= esc_html($button['title']) ?></span>
+                    <span style="font-weight:<?= $checked ? '600' : '400' ?>;color:<?= $checked ? '#247565' : 'inherit' ?>;"><?= esc_html($button['title']) ?></span>
                 </label>
             <?php endforeach; ?>
 
             <div style="padding:8px 16px 4px;display:flex;gap:8px;">
                 <button
                     type="submit"
-                    style="flex:1;padding:8px 0;background:#2b8c77;color:#fff;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
-                    onmouseover="this.style.background='#247565'" onmouseout="this.style.background='#2b8c77'"
+                    style="flex:1;padding:8px 0;background:#247565;color:#fff;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
+                    onmouseover="this.style.background='#195D4B'" onmouseout="this.style.background='#247565'"
                 >Apply</button>
                 <button
                     type="button"

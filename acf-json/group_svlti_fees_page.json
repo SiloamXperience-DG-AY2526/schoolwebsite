@@ -1,0 +1,211 @@
+{
+    "key": "group_svlti_fees_page",
+    "title": "Fees Page",
+    "fields": [
+        {
+            "key": "field_svlti_fee_rows",
+            "label": "Fee breakdown",
+            "name": "fee_rows",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "One row per course. Rows with no fee are hidden. Leave empty until SVLTI confirms the fees.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add row",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_svlti_fee_course",
+                    "label": "Course",
+                    "name": "course",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_rows"
+                },
+                {
+                    "key": "field_svlti_fee_amount",
+                    "label": "Fee",
+                    "name": "amount",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_rows"
+                },
+                {
+                    "key": "field_svlti_fee_covers",
+                    "label": "What it covers",
+                    "name": "covers",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_rows"
+                }
+            ]
+        },
+        {
+            "key": "field_svlti_fee_schedule",
+            "label": "Payment schedule",
+            "name": "fee_schedule",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "One row per instalment. Rows with no due date are hidden.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add row",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_svlti_sched_name",
+                    "label": "Instalment",
+                    "name": "instalment",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_schedule"
+                },
+                {
+                    "key": "field_svlti_sched_due",
+                    "label": "Due",
+                    "name": "due",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_schedule"
+                }
+            ]
+        },
+        {
+            "key": "field_svlti_fee_faqs",
+            "label": "Payments and financial help",
+            "name": "fee_faqs",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Questions and answers shown as an accordion. Only add what SVLTI has confirmed.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add row",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_svlti_faq_q",
+                    "label": "Question",
+                    "name": "question",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_faqs"
+                },
+                {
+                    "key": "field_svlti_faq_a",
+                    "label": "Answer",
+                    "name": "answer",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "parent": "field_svlti_fee_faqs",
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "fees"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1764400000
+}

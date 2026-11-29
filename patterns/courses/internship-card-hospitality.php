@@ -88,9 +88,9 @@
     
     <!-- wp:buttons {"className":"mt-2"} -->
     <div class="wp-block-buttons mt-2">
-      <!-- wp:button {"className":"is-style-fill bg-[#2b8c77] text-white hover:bg-[#247565] w-full px-4 py-2 text-sm"} -->
+      <!-- wp:button {"className":"is-style-fill bg-[#247565] text-white hover:bg-[#195D4B] w-full px-4 py-2 text-sm"} -->
       <div class="wp-block-button is-style-fill w-full">
-        <a class="wp-block-button__link wp-element-button bg-[#2b8c77] text-white hover:bg-[#247565] px-4 py-2 text-sm" href="/internships/hospitality">Learn More</a>
+        <a class="wp-block-button__link wp-element-button bg-[#247565] text-white hover:bg-[#195D4B] px-4 py-2 text-sm" href="/internships/hospitality">Learn More</a>
       </div>
       <!-- /wp:button -->
     </div>

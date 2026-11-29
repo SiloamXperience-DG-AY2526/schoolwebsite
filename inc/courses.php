@@ -124,7 +124,7 @@ function svlti_course_render_enrol( $post_id, $button_class ) {
 	?>
 	<dialog id="<?php echo esc_attr( $dlg ); ?>" class="svlti-enrol-dialog" aria-labelledby="<?php echo esc_attr( $dlg ); ?>-title">
 		<div class="svlti-enrol-dialog__inner">
-			<h2 id="<?php echo esc_attr( $dlg ); ?>-title" class="svlti-enrol-dialog__title"><?php echo esc_html( sprintf( __( 'Enrol: %s', 'svlti' ), $title ) ); ?></h2>
+			<h2 id="<?php echo esc_attr( $dlg ); ?>-title" class="svlti-enrol-dialog__title" tabindex="-1"><?php echo esc_html( sprintf( __( 'Enrol: %s', 'svlti' ), $title ) ); ?></h2>
 			<div class="svlti-enrol-dialog__body">
 				<?php if ( '' !== $e['embed'] ) : ?>
 					<iframe title="<?php echo esc_attr( sprintf( __( 'Registration form for %s', 'svlti' ), $title ) ); ?>" data-src="<?php echo esc_url( $e['embed'] ); ?>" width="100%" height="700" style="border:0;max-width:100%"><?php esc_html_e( 'Loading form...', 'svlti' ); ?></iframe>

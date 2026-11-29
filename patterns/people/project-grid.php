@@ -112,7 +112,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
        class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= ($current_cat === 'all' ? 'bg-dark-green text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
+           <?= ($current_cat === 'all' ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
       All
     </a>
 
@@ -124,7 +124,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
            class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= $active ? 'bg-dark-green text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition' ?>
+           <?= $active ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition' ?>
            transition">
           <?= esc_html($term->name) ?>
         </a>
@@ -176,7 +176,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
 
             <div class="mt-auto flex justify-end">
               <a href="<?= esc_url($p['permalink']) ?>"
-                 class="inline-flex items-center justify-center px-5 py-2 rounded-md text-sm font-medium bg-dark-green text-white hover:opacity-80 transition">
+                 class="inline-flex items-center justify-center px-5 py-2 rounded-md text-sm font-medium bg-[#9EC7D6] text-white hover:opacity-80 transition">
                 I’m interested
               </a>
             </div>

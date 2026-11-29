@@ -11,8 +11,8 @@
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group relative flex flex-col w-full">
 
-    <!-- wp:heading {"level":1,"className":"text-header-xxxl font-bold text-eucalyptus-100 mb-8 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"} -->
-    <h1 class="wp-block-heading text-header-xxxl font-bold text-eucalyptus-100 mb-8 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+    <!-- wp:heading {"level":1,"className":"text-header-xxxl font-bold text-eucalyptus-110 mb-8 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"} -->
+    <h1 class="wp-block-heading text-header-xxxl font-bold text-eucalyptus-110 mb-8 drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
         Announcements to Parents
     </h1>
     <!-- /wp:heading -->
