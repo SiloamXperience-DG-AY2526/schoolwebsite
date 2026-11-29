@@ -47,7 +47,7 @@ $values = [
 
         <!-- wp:image {"sizeSlug":"large","className":"min-w-[280px] md:w-[45%] shadow-lg"} -->
         <figure class="wp-block-image size-large corner-images min-w-[280px] md:w-[45%] shadow-lg">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/mission-1.png" alt="Students smiling" />
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/mission-1.webp" alt="Students smiling" />
         </figure>
         <!-- /wp:image -->
     </div>
@@ -57,7 +57,7 @@ $values = [
     <div class="wp-block-group flex flex-wrap items-center gap-12">
         <!-- wp:image {"sizeSlug":"large","className":"min-w-[280px] md:w-[45%] shadow-lg"} -->
         <figure class="wp-block-image size-large corner-images min-w-[280px] md:w-[45%] shadow-lg">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/vision.png" alt="Children at The Learners' Village" />
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/vision.webp" alt="Children at The Learners' Village" />
         </figure>
         <!-- /wp:image -->
 
