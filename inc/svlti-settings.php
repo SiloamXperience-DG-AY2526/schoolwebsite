@@ -42,6 +42,7 @@ function svlti_settings_fields() {
 			'fields' => array(
 				'form_general'   => array( 'label' => __( 'General Inquiries form', 'svlti' ), 'type' => 'shortcode_or_url', 'help' => __( 'Either paste a Google Form link (normal or share link) or a form plugin shortcode such as [wpforms id="123"].', 'svlti' ) ),
 				'form_volunteer' => array( 'label' => __( 'Volunteer form link', 'svlti' ), 'type' => 'url', 'help' => __( 'A Google Form link, or any web address of the form.', 'svlti' ) ),
+				'volunteer_pdpa' => array( 'label' => __( 'Volunteer privacy notice', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One sentence shown under the volunteer form. Leave empty to use the standard wording.', 'svlti' ) ),
 				'form_course'    => array( 'label' => __( 'Default course registration form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Used for any course that does not have its own registration link.', 'svlti' ) ),
 			),
 		),
