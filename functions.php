@@ -105,15 +105,13 @@ add_action('wp_enqueue_scripts', 'svlti_team_modal_script');
 /**
  * Feature scripts in assets/js/, registered once (deferred, versioned by file time).
  * Patterns enqueue the handle they need with wp_enqueue_script(), so a script only
- * loads on pages that show its feature. Block templates (.html) can't, so those are
- * enqueued here by page.
+ * loads on pages that show its feature. Block templates (.html) can't, so a script
+ * a template needs would be enqueued here by page.
  */
 function svlti_feature_scripts() {
   $scripts = array(
-    'svlti-filter-dropdown' => 'filter-dropdown.js', // patterns/courses/courses-grid.php, patterns/blog/highlight-buttons.php
-    'svlti-pill-filter'     => 'pill-filter.js',     // patterns/people/filter-buttons.php
+    'svlti-filter-dropdown' => 'filter-dropdown.js', // patterns/courses/courses-grid.php
     'svlti-course-tabs'     => 'course-tabs.js',     // patterns/courses/course.php
-    'svlti-guiding'         => 'guiding.js',         // templates/page-guiding.html
   );
   foreach ($scripts as $handle => $file) {
     wp_register_script(
@@ -123,9 +121,6 @@ function svlti_feature_scripts() {
       filemtime(get_template_directory() . '/assets/js/' . $file),
       array('in_footer' => true, 'strategy' => 'defer')
     );
-  }
-  if (is_page('guiding')) {
-    wp_enqueue_script('svlti-guiding');
   }
 }
 add_action('wp_enqueue_scripts', 'svlti_feature_scripts');

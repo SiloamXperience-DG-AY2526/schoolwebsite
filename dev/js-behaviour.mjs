@@ -1,9 +1,6 @@
 // Usage: node dev/js-behaviour.mjs [baseUrl]
 // Clicks through the theme's JavaScript features (filters, accordions, tabs, dialogs)
-// and records console errors on every sitemap page. Pages that 404 are skipped, so
-// optional checks (templates not used by a live page) only run when a page exists:
-//   /e03-join/ (template join-us), /e03-ann/ (announcements-to-parents),
-//   /e03-hl/ (expanded-blog-project), /guiding/ (page-guiding).
+// and records console errors on every sitemap page.
 // The course dialog check needs a course with registration open (see dev/blueprint-a11y.json).
 import { chromium } from 'playwright';
 
@@ -108,7 +105,7 @@ for (const width of [375, 1280]) {
   }
 
   // Shared accordion (Policies).
-  for (const path of ['/curriculum/policies/', '/e03-ann/']) {
+  for (const path of ['/curriculum/policies/']) {
     page = await open(path, width);
     if (!page) continue;
     const toggles = page.locator('.svlti-acc__toggle');
@@ -120,49 +117,10 @@ for (const width of [375, 1280]) {
     check(`accordion ${path} one open at a time ${w}`, (await toggles.nth(0).getAttribute('aria-expanded')) === 'false' && !(await page.locator(panel0).isVisible()));
     await page.close();
   }
-
-  // Blog highlights filter.
-  page = await open('/e03-hl/?highlight[]=reflections', width);
-  if (page) {
-    await page.click('#svlti-hl-filter-btn');
-    check(`highlights filter opens ${w}`, await visible(page, '#svlti-hl-filter-form'));
-    const all = page.locator('#svlti-hl-all');
-    check(`highlights: All unticked when a filter is active ${w}`, !(await all.isChecked()));
-    await all.check();
-    check(`highlights: All clears options ${w}`, (await page.locator('#svlti-hl-filter-form input[name="highlight[]"]:checked').count()) === 0);
-    await Promise.all([page.waitForNavigation(), page.click('[data-svlti-filter-clear]')]);
-    check(`highlights: Clear drops the query ${w}`, !page.url().includes('highlight'), page.url());
-    await page.close();
-  }
-
-  // Join Us category pills.
-  page = await open('/e03-join/', width);
-  if (page) {
-    const allPill = page.locator('[data-svlti-pill-filter="all"]');
-    const teach = page.locator('[data-svlti-pill-filter="teaching"]');
-    await teach.click();
-    check(`join pills: category on, All off ${w}`, (await teach.getAttribute('aria-pressed')) === 'true' && (await allPill.getAttribute('aria-pressed')) === 'false');
-    await teach.click();
-    check(`join pills: none left reverts to All ${w}`, (await allPill.getAttribute('aria-pressed')) === 'true');
-    await page.close();
-  }
-
-  // Guiding template tabs and resource accordion.
-  page = await open('/guiding/', width);
-  if (page) {
-    await page.click('.course-tab-btn[data-tab="resources"]');
-    check(`guiding tab switch ${w}`, (await visible(page, '[data-content="resources"]')) && !(await visible(page, '[data-content="about"]')));
-    const header = page.locator('.resource-accordion-header').first();
-    const content = page.locator('.resource-accordion-item').first().locator('.resource-accordion-content');
-    const before = await content.isVisible();
-    await header.click();
-    check(`guiding resource accordion toggles ${w}`, (await content.isVisible()) !== before);
-    await page.close();
-  }
 }
 
 // Console errors on every page.
-const paths = [...(await sitemapPaths()), '/e03-join/', '/e03-ann/', '/e03-hl/', '/guiding/'];
+const paths = [...(await sitemapPaths())];
 for (const path of paths) {
   const page = await open(path, 1280);
   if (page) await page.close();
