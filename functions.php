@@ -1,4 +1,11 @@
 <?php
+require_once get_template_directory() . '/inc/courses.php';
+require_once get_template_directory() . '/inc/hub.php';
+require_once get_template_directory() . '/inc/site-setup.php';
+require_once get_template_directory() . '/inc/svlti-settings.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/language.php';
+
 // Register block pattern categories
 function svlti_register_pattern_categories() {
     register_block_pattern_category(
@@ -110,6 +117,18 @@ function svlti_scripts() {
   }
 }
 add_action('wp_enqueue_scripts', 'svlti_scripts');
+
+// Meet the Team profile modal
+function svlti_team_modal_script() {
+  wp_enqueue_script(
+    'svlti-team-modal',
+    get_template_directory_uri() . '/assets/js/team-modal.js',
+    array(),
+    filemtime(get_template_directory() . '/assets/js/team-modal.js'),
+    array('in_footer' => true, 'strategy' => 'defer')
+  );
+}
+add_action('wp_enqueue_scripts', 'svlti_team_modal_script');
 
 // Milestones: end year cannot be earlier than start year
 add_filter('acf/validate_value/name=end_year', function ($valid, $value, $field, $input_name) {
