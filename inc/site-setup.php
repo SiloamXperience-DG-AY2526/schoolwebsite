@@ -39,7 +39,7 @@ function svlti_setup_pages() {
     'resources/events'            => array('title' => 'Events'),
     'resources/news'              => array('title' => 'News', 'template' => 'blog'),
     'contact'                     => array('title' => 'Contact Us', 'template' => 'hub', 'intro' => 'Get in touch with the school, or find out where we are.'),
-    'contact/general-inquiries'   => array('title' => 'General Inquiries', 'template' => 'contact'),
+    'contact/general-inquiries'   => array('title' => 'General Inquiries', 'template' => 'contact', 'intro' => 'We usually reply within 2–3 business days.'),
     'contact/location'            => array('title' => 'Our Location', 'template' => 'find-us'),
   );
 }
@@ -60,6 +60,12 @@ function svlti_redirect_map() {
     'courses'                   => 'curriculum/courses',
     'courses/jobs'              => 'resources/internships',
     'internships'               => 'resources/internships',
+    'courses/internships'       => 'resources/internships',
+    'internship-opportunities'  => 'resources/internships',
+    'courses/internship-opportunities' => 'resources/internships',
+    'events'                    => 'resources/events',
+    'upcoming-events'           => 'resources/events',
+    'news'                      => 'resources/news',
     'blog'                      => 'resources/news',
     'blogs'                     => 'resources/news',
     'blog/highlights'           => 'resources/news',

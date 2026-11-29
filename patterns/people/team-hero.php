@@ -21,7 +21,7 @@
                         Our Heart
                         <!-- wp:image {"sizeSlug":"full","className":"absolute -top-4 left-3/4 -translate-x-1/2 w-24 sm:w-32 lg:w-[159px] h-auto"} -->
                         <figure class="wp-block-image size-full absolute -top-4 left-3/4 -translate-x-1/2 w-24 sm:w-32 lg:w-[159px] 2xl:w-[180px] h-auto">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/circle.png" alt="circle" />
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/circle.png" alt="" aria-hidden="true" />
                         </figure>
                         <!-- /wp:image -->
 
@@ -52,7 +52,7 @@
 
             <!-- wp:image {"sizeSlug":"full","className":"pl-10 w-full h-full object-cover"} -->
             <figure class="wp-block-image size-full pl-10 w-full h-full 2xl:w-[150%] object-cover">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/group.png" alt="Group" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/group.webp" alt="Group" />
             </figure>
             <!-- /wp:image -->
 

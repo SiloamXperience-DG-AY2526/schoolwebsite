@@ -46,13 +46,20 @@ function svlti_settings_fields() {
 				'form_course'    => array( 'label' => __( 'Default course registration form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Used for any course that does not have its own registration link.', 'svlti' ) ),
 			),
 		),
+		'languages'  => array(
+			'title'  => __( 'Languages', 'svlti' ),
+			'help'   => __( 'The language switcher in the site header. English is always the first choice. Leave empty to hide the switcher.', 'svlti' ),
+			'fields' => array(
+				'languages' => array( 'label' => __( 'Extra languages', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One per line: the language code, a space, then the name shown to visitors. Example: "km Khmer" or "zh-CN Chinese". Pages are machine-translated by Google Translate.', 'svlti' ) ),
+			),
+		),
 		'milestones' => array(
 			'title'  => __( 'Milestones', 'svlti' ),
 			'help'   => __( 'The "What is Next" block at the end of the Milestones page. Leave the heading and text empty to hide it.', 'svlti' ),
 			'fields' => array(
 				'next_heading' => array( 'label' => __( '"What is Next" heading', 'svlti' ), 'type' => 'text' ),
 				'next_text'    => array( 'label' => __( '"What is Next" text', 'svlti' ), 'type' => 'textarea' ),
-				'next_button'  => array( 'label' => __( '"What is Next" button label', 'svlti' ), 'type' => 'text', 'help' => __( 'The button goes to the Donate payment link above.', 'svlti' ) ),
+				'next_button'  => array( 'label' => __( '"What is Next" button label', 'svlti' ), 'type' => 'text', 'help' => __( 'The button goes to the Events page and only shows once that page is published. Empty = "See Upcoming Events".', 'svlti' ) ),
 			),
 		),
 		'social'     => array(
@@ -80,6 +87,7 @@ function svlti_settings_flat_fields() {
 function svlti_settings_defaults() {
 	return array(
 		'contact_email'   => 'siloamcambodia@gmail.com',
+		'languages'       => 'km Khmer',
 		'contact_address' => "Tuol Damnak Village, Chong Doung Commune, Baray District, Kampong Thom Province,\nCambodia\n(Opposite Tuol Damnak Secondary School)",
 		'contact_map_url' => 'https://maps.app.goo.gl/Z4azJwuciH6NTg867',
 	);
@@ -299,10 +307,12 @@ function svlti_render_form( $key, $link_label = '' ) {
 	$embed = svlti_google_form_embed_url( $value );
 	if ( $embed ) {
 		printf(
-			'<div class="svlti-form"><iframe src="%s" title="%s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%s</iframe></div>',
+			'<div class="svlti-form"><iframe src="%s" title="%s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%s</iframe><p><a class="underline" href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></div>',
 			esc_url( $embed ),
 			esc_attr__( 'Form', 'svlti' ),
-			esc_html__( 'Loading form...', 'svlti' )
+			esc_html__( 'Loading form...', 'svlti' ),
+			esc_url( $value ),
+			esc_html__( 'Open in new tab', 'svlti' )
 		);
 		return true;
 	}

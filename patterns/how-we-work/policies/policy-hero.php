@@ -15,11 +15,11 @@
         <!-- wp:group {"className":"max-w-3xl","layout":{"type":"flex"}} -->
         <div class="wp-block-group flex-col items-start p-12 w-2/3 2xl:w-1/2 mr-auto">
 
-            <!-- wp:heading {"className":"text-[56px] font-semibold mb-6"} -->
-            <h2 class="wp-block-heading text-[34px] 2xl:text-[56px] text-left font-semibold mb-6">
+            <!-- wp:heading {"level":1,"className":"text-[56px] font-semibold mb-6"} -->
+            <h1 class="wp-block-heading text-[34px] 2xl:text-[56px] text-left font-semibold mb-6">
                 <span class="drop-shadow text-[#333333]">Our</span>
                 <span class="text-dark-green drop-shadow"> Policies</span>
-            </h2>
+            </h1>
             <!-- /wp:heading -->
 
             <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed"} -->
@@ -36,7 +36,7 @@
 
     <!-- wp:image {"sizeSlug":"large","className":"shadow-lg z-10"} -->
     <figure class="wp-block-image corner-images size-medium absolute -top-4 right-4 w-[10rem] lg:w-[18rem] xl:w-[22rem] 2xl:w-[38rem] shadow-lg z-10">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/policy.png" alt="Children in classroom" />
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/policy.webp" alt="Children in classroom" />
     </figure>
     <!-- /wp:image -->
 

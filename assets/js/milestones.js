@@ -5,11 +5,24 @@
   var opener = null;
   var skipReturn = false;
 
+  // Mark the card of the open milestone as the selected one.
+  function markSelected(dialog) {
+    var cards = document.querySelectorAll('[data-ms-open]');
+    for (var i = 0; i < cards.length; i++) {
+      if (dialog && cards[i].getAttribute('data-ms-open') === dialog.id) {
+        cards[i].setAttribute('aria-current', 'true');
+      } else {
+        cards[i].removeAttribute('aria-current');
+      }
+    }
+  }
+
   function openDialog(id, from) {
     var dialog = document.getElementById(id);
     if (!dialog || typeof dialog.showModal !== 'function') return;
     if (from) opener = from;
     dialog.showModal();
+    markSelected(dialog);
     var close = dialog.querySelector('[data-ms-close]');
     if (close) close.focus();
   }
@@ -35,6 +48,8 @@
       skipReturn = true;
       current.close();
       openDialog(target, null);
+      var nextCard = document.querySelector('[data-ms-open="' + target + '"]');
+      if (nextCard) opener = nextCard;
       return;
     }
 
@@ -48,6 +63,20 @@
   document.addEventListener('close', function (e) {
     if (!e.target.matches || !e.target.matches('dialog.ms-dialog')) return;
     if (skipReturn) { skipReturn = false; return; }
-    if (opener) opener.focus();
+    markSelected(null);
+    if (opener) opener.focus({ preventScroll: true });
+  }, true);
+
+  // Missing or broken image: swap in the same "coming soon" box the cards use.
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.closest('.ms-thumb, .ms-dialog__photo')) return;
+    var box = img.parentNode;
+    if (box.classList.contains('ms-thumb')) {
+      box.classList.add('ms-thumb--empty');
+      box.textContent = 'Photo coming soon';
+    } else {
+      box.parentNode.removeChild(box);
+    }
   }, true);
 })();

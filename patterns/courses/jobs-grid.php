@@ -5,13 +5,17 @@
  * Categories: featured, jobs
  */
 
-const SVLTI_JOB_POST_TYPE = 'job';          
-const SVLTI_TAX_FUNCTION  = 'job-function';
-const SVLTI_TAX_TYPE      = 'job-type';    
-const SVLTI_TAX_LOCATION  = 'job-location';
+if (!defined('SVLTI_JOB_POST_TYPE')) {
+  define('SVLTI_JOB_POST_TYPE', 'job');
+  define('SVLTI_TAX_FUNCTION', 'job-function');
+  define('SVLTI_TAX_TYPE', 'job-type');
+  define('SVLTI_TAX_LOCATION', 'job-location');
+}
 
-function svlti_get_qs($key, $default = '') {
-  return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : $default;
+if (!function_exists('svlti_get_qs')) {
+  function svlti_get_qs($key, $default = '') {
+    return isset($_GET[$key]) && !is_array($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : $default;
+  }
 }
 
 $keyword   = svlti_get_qs('q', '');
@@ -46,6 +50,7 @@ $args = [
   'posts_per_page' => 9,
   's'              => $keyword ?: '',     // keyword search (title/content)
   'tax_query'      => $tax_query,
+  'paged'          => max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) ? (int) $_GET['paged'] : 1),
 ];
 
 $jobs_q = new WP_Query($args);
@@ -54,8 +59,6 @@ $jobs_q = new WP_Query($args);
 <!-- wp:group {"className":"w-full py-10"} -->
 <div class="wp-block-group w-full py-10">
 
-  <h2 class="text-4xl font-bold text-[#2b8c77] mb-6">Internships and Job Opportunities</h2>
-
   <!-- FILTER BAR -->
   <div class="bg-white border border-gray-200 rounded-xl p-6 mb-10">
     <form method="get" class="space-y-4">
@@ -63,7 +66,7 @@ $jobs_q = new WP_Query($args);
       <div class="text-lg font-semibold">Looking for …</div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <select name="function" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="function" aria-label="Function" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Functions</option>
           <?php foreach ($function_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($function, $t->slug, false) ?>>
@@ -72,7 +75,7 @@ $jobs_q = new WP_Query($args);
           <?php endforeach; ?>
         </select>
 
-        <select name="type" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="type" aria-label="Type" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Types</option>
           <?php foreach ($type_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($type, $t->slug, false) ?>>
@@ -81,7 +84,7 @@ $jobs_q = new WP_Query($args);
           <?php endforeach; ?>
         </select>
 
-        <select name="location" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="location" aria-label="Location" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Locations</option>
           <?php foreach ($loc_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($location, $t->slug, false) ?>>
@@ -96,29 +99,19 @@ $jobs_q = new WP_Query($args);
           type="search"
           name="q"
           value="<?= esc_attr($keyword) ?>"
-          placeholder="Search jobs..."
+          aria-label="Search internships and jobs" placeholder="Search jobs..."
           class="md:col-span-2 w-full border border-gray-300 rounded-lg px-4 py-3"
         />
 
         <div class="flex gap-3">
-          <button type="submit" class="px-8 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+          <button type="submit" class="px-8 py-3 rounded-full bg-[#207860] text-white font-medium">
             Search
           </button>
 
-          <!-- wp:buttons -->
-          <div>
-          <!-- wp:button {"className":"bg-[#2b8c77] text-white hover:bg-[#237a66]"} -->
-                  <div class="wp-block-button">
-                    <a href="/courses/create-listing"
-                      class="wp-block-button__link wp-element-button bg-[#2b8c77] text-white hover:bg-[#237a66]"
-                    >I'm an Employer</a>
-                  </div>
-                  <!-- /wp:button -->
-                  </div>
-                <!-- /wp:buttons -->
+          
 
           <!-- <a href="<?= esc_url(remove_query_arg(['function','type','location','q'])) ?>"
-             class="px-8 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+             class="px-8 py-3 rounded-full bg-[#207860] text-white font-medium">
             Reset
           </a> -->
         </div>
@@ -149,7 +142,7 @@ $jobs_q = new WP_Query($args);
               <?php if (has_post_thumbnail($id)) : ?>
                 <?= get_the_post_thumbnail($id, 'thumbnail', ['class' => 'w-full h-full object-cover']) ?>
               <?php else : ?>
-                <span class="text-xs text-gray-400">Logo</span>
+                
               <?php endif; ?>
             </div>
 
@@ -220,15 +213,29 @@ $jobs_q = new WP_Query($args);
           <!-- /wp:group -->
 
           <a href="<?= esc_url(get_permalink($id)) ?>"
-             class="mt-6 block text-center px-6 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+             class="mt-6 block text-center px-6 py-3 rounded-full bg-[#207860] text-white font-medium">
             Learn More
           </a>
         </div>
       <?php endwhile; wp_reset_postdata(); ?>
     <?php else : ?>
-      <p class="text-sm text-gray-600">No jobs found.</p>
+      <p class="text-sm text-gray-600 md:col-span-3"><?= ($keyword || $function || $type || $location) ? 'No opportunities match your search. Try different filters.' : 'No internships or jobs are listed right now. Please check back soon.' ?></p>
     <?php endif; ?>
   </div>
+
+  <?php
+  $jobs_pages = (int) $jobs_q->max_num_pages;
+  if ($jobs_pages > 1) :
+    $jbase = remove_query_arg('paged');
+    $jbase .= (strpos($jbase, '?') === false ? '?' : '&') . 'paged=%#%';
+    echo '<nav class="svlti-pagination mt-10 flex flex-wrap gap-2 justify-center" aria-label="Opportunity pages">';
+    echo wp_kses_post(paginate_links([
+      'base' => $jbase, 'format' => '', 'total' => $jobs_pages,
+      'current' => (int) $jobs_q->get('paged'), 'prev_text' => 'Previous', 'next_text' => 'Next',
+    ]));
+    echo '</nav>';
+  endif;
+  ?>
 
 </div>
 <!-- /wp:group -->

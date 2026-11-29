@@ -10,25 +10,25 @@ $life_skills = [
     [
         'title' => 'Effective Communication Skills',
         'description' => 'Learn how to express ideas clearly, listen actively, and adapt your communication style to different audiences. This course equips you with tools to improve workplace interactions and strengthen personal relationships.',
-        'image' => 'communication.png',
+        'image' => 'communication.webp',
         'image_position' => 'right', // left or right
     ],
     [
         'title' => 'Time Management & Productivity',
         'description' => 'Master practical techniques to prioritize tasks, manage deadlines, and overcome procrastination. This course helps you create a balanced schedule that boosts efficiency without burnout.',
-        'image' => 'productivity.png',
+        'image' => 'productivity.webp',
         'image_position' => 'left',
     ],
     [
         'title' => 'Emotional Intelligence & Resilience',
         'description' => 'Build awareness of your emotions and learn how to manage stress, empathy, and relationships effectively. This course strengthens your ability to adapt and thrive in both personal and professional settings.',
-        'image' => 'resilience.png',
+        'image' => 'resilience.webp',
         'image_position' => 'right',
     ],
     [
         'title' => 'Critical Thinking & Problem Solving',
         'description' => 'Develop analytical thinking, decision-making, and creative problem-solving strategies. Through real-world scenarios, you\'ll learn to evaluate situations, identify solutions, and take confident action.',
-        'image' => 'critical-thinking.png',
+        'image' => 'critical-thinking.webp',
         'image_position' => 'left',
     ],
 ];
@@ -129,4 +129,4 @@ $life_skills = [
     <?php endforeach; ?>
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:group -->

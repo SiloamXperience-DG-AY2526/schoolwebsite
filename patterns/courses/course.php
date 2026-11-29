@@ -30,9 +30,9 @@ $duration = trim((string)$dur1 . ' ' . (string)$dur2);
 $learning_mode = get_field('learning_mode', $post_id);
 $assessment    = get_field('assessment_type', $post_id);
 
-// Optional button fields (recommended)
-$enroll_url = get_field('enroll_url', $post_id);
-if (!$enroll_url) $enroll_url = '#';
+$next_intake_raw = get_field('next_intake', $post_id);
+$next_intake = $next_intake_raw ? date_i18n(get_option('date_format'), strtotime((string) $next_intake_raw)) : '';
+$places_left = get_field('places_left', $post_id);
 
 // ACF file field can return array OR URL depending on your setting
 $brochure_file = get_field('brochure_file', $post_id);
@@ -62,10 +62,12 @@ if (!$excerpt) {
 $courses_page = get_page_by_path('courses');
 $courses_index_url = $courses_page ? get_permalink($courses_page) : home_url('/curriculum/courses/');
 $summary = [
-  'Registration status' => get_field('course_registration_status', $post_id),
+  'Registration status' => svlti_course_status($post_id) === 'Open' ? svlti_course_status_label($post_id) : '',
   'Schedule' => get_field('course_schedule', $post_id),
   'Location' => get_field('course_location', $post_id),
   'Availability' => get_field('course_availability', $post_id),
+  'Next intake' => $next_intake,
+  'Places left' => ($places_left === '' || $places_left === null || $places_left === false) ? '' : (string) $places_left,
   'Fees' => get_field('course_fees', $post_id),
 ];
 $tabs = [
@@ -140,18 +142,17 @@ $tabs = [
       <div class="wp-block-buttons flex gap-4 mt-8">
 
         <div class="wp-block-button">
-          <a class="wp-block-button__link inline-block bg-blue-600 text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-blue-700 transition-colors"
-              href="<?php echo esc_url($enroll_url); ?>">
-            Enroll
-          </a>
+          <?php svlti_course_render_enrol($post_id, 'wp-block-button__link inline-block bg-blue-600 text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-blue-700 transition-colors'); ?>
         </div>
 
+        <?php if ($brochure_url) : ?>
           <div class="wp-block-button is-style-outline">
             <a class="wp-block-button__link inline-block border-2 border-white text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-white hover:text-gray-900 transition-all"
                 href="<?php echo esc_url($brochure_url); ?>" target="_blank" rel="noopener">
               Download Brochure
             </a>
           </div>
+        <?php endif; ?>
 
       </div>
 

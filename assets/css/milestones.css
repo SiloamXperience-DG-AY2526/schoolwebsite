@@ -354,20 +354,46 @@
     }
 }
 
-/* Detail dialog (native <dialog>) */
+/* Detail panel (native <dialog>): right-side panel over a dimmed backdrop, full width on mobile */
+html:has(dialog.ms-dialog[open]) {
+    overflow: hidden;
+}
+
+.ms-card[aria-current="true"] {
+    background: #ffffff;
+    box-shadow: 0 0 0 3px var(--ms-line);
+}
+
 .ms-dialog {
-    width: min(640px, calc(100vw - 32px));
-    max-height: calc(100vh - 48px);
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(520px, 100vw);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
     padding: 0;
     border: 0;
-    border-radius: 16px;
+    border-radius: 0;
     color: #333333;
     background: #ffffff;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.3);
 }
 
 .ms-dialog::backdrop {
     background: rgba(15, 40, 32, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ms-dialog[open] {
+        animation: ms-slide-in 0.25s ease-out;
+    }
+
+    @keyframes ms-slide-in {
+        from { transform: translateX(100%); }
+        to { transform: none; }
+    }
 }
 
 .ms-dialog__inner {
@@ -376,7 +402,8 @@
     flex-direction: column;
     gap: 10px;
     padding: 32px 28px 24px;
-    max-height: calc(100vh - 48px);
+    height: 100%;
+    box-sizing: border-box;
     overflow-y: auto;
 }
 
@@ -502,4 +529,12 @@
         margin-left: 0;
         text-align: left;
     }
+}
+
+.ms-dialog__step:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #f1f1f3;
+    border-color: #8a8a96;
+    color: #515160;
 }

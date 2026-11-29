@@ -24,9 +24,9 @@ $company_name = get_field('company_name', $post_id);
 $company_logo = function_exists('get_field') ? get_field('company_logo', $post_id) : null;
 
 // optional (if you add it later)
-$apply_url = '#';
+$apply_url = '';
 if (function_exists('get_field')) {
-  $apply_url = (string) (get_field('apply_url', $post_id) ?: get_field('application_link', $post_id) ?: '#');
+  $apply_url = (string) (get_field('apply_url', $post_id) ?: get_field('application_link', $post_id) ?: '');
 }
 
 $logo_html = '';
@@ -133,12 +133,14 @@ function svlti_icon($name) {
     </div>
 
     <!-- Right button -->
+    <?php if ($apply_url) : ?>
     <div class="shrink-0 self-end">
       <a href="<?= esc_url($apply_url) ?>"
          class="inline-flex items-center justify-center px-8 py-3 rounded-lg text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
         Apply
       </a>
     </div>
+    <?php endif; ?>
 
   </div>
 </div>
