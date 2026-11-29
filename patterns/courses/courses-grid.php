@@ -335,7 +335,13 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
             <?php endwhile;
             wp_reset_postdata(); ?>
         <?php else: ?>
-            <p class="text-sm opacity-70">No courses found.</p>
+            <?php
+            if ($keyword !== '' || $active_filters) {
+                echo svlti_empty_state('No courses match your search. Try a different word or fewer filters.', $catalogue_url, 'Show all courses', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+            } else {
+                echo svlti_empty_state('Our course list is being updated. Please check back soon, or ask us about upcoming courses.', svlti_page_url('contact/general-inquiries'), 'Contact the school', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+            }
+            ?>
         <?php endif; ?>
         <!-- /wp:html -->
 

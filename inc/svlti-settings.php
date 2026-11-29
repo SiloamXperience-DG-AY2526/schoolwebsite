@@ -43,6 +43,7 @@ function svlti_settings_fields() {
 				'form_general'   => array( 'label' => __( 'General Inquiries form', 'svlti' ), 'type' => 'shortcode_or_url', 'help' => __( 'Either paste a Google Form link (normal or share link) or a form plugin shortcode such as [wpforms id="123"].', 'svlti' ) ),
 				'form_volunteer' => array( 'label' => __( 'Volunteer form link', 'svlti' ), 'type' => 'url', 'help' => __( 'A Google Form link, or any web address of the form.', 'svlti' ) ),
 				'volunteer_pdpa' => array( 'label' => __( 'Volunteer privacy notice', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One sentence shown under the volunteer form. Leave empty to use the standard wording.', 'svlti' ) ),
+				'embed_privacy_note' => array( 'label' => __( 'Privacy note for Google forms and maps', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One or two sentences shown under every embedded Google Form and the Google map, for example that Google receives what visitors type and how the school uses it. Leave empty to hide the note. A link to your privacy policy page (Settings > Privacy) is added when one is set.', 'svlti' ) ),
 				'form_course'    => array( 'label' => __( 'Default course registration form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Used for any course that does not have its own registration link.', 'svlti' ) ),
 			),
 		),
@@ -308,12 +309,13 @@ function svlti_render_form( $key, $link_label = '' ) {
 	if ( $embed ) {
 		// Native iframe lazy-loading: loads when near the viewport and needs no JS (no blank box when JS is off).
 		printf(
-			'<div class="svlti-form"><iframe src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%3$s</iframe><p><a class="underline" href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></p></div>',
+			'<div class="svlti-form"><iframe src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%3$s</iframe><p><a class="underline" href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></p>%6$s</div>',
 			esc_url( $embed ),
 			esc_attr__( 'Form', 'svlti' ),
 			esc_html__( 'Loading form...', 'svlti' ),
 			esc_url( $value ),
-			esc_html__( 'Open in new tab', 'svlti' )
+			esc_html__( 'Open in new tab', 'svlti' ),
+			function_exists( 'svlti_embed_privacy_note' ) ? svlti_embed_privacy_note() : '' // Built from escaped parts.
 		);
 		return true;
 	}
@@ -336,11 +338,12 @@ function svlti_render_map() {
 		// Without JS the <noscript> iframe shows instead of the button.
 		wp_enqueue_script( 'svlti-lazy-embed' );
 		printf(
-			'<div class="svlti-map-facade" data-svlti-embed><button type="button" class="svlti-map-facade__button" data-svlti-embed-load data-src="%1$s" data-title="%2$s" data-height="360" hidden>%3$s</button><noscript><iframe src="%1$s" title="%2$s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div><p><a href="%1$s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%4$s</a></p>',
+			'<div class="svlti-map-facade" data-svlti-embed><button type="button" class="svlti-map-facade__button" data-svlti-embed-load data-src="%1$s" data-title="%2$s" data-height="360" hidden>%3$s</button><noscript><iframe src="%1$s" title="%2$s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div><p><a href="%1$s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%4$s</a></p>%5$s',
 			esc_url( $url ),
 			esc_attr__( 'Map to the school', 'svlti' ),
 			esc_html__( 'Show the map', 'svlti' ),
-			esc_html__( 'Open the map in a new tab', 'svlti' )
+			esc_html__( 'Open the map in a new tab', 'svlti' ),
+			function_exists( 'svlti_embed_privacy_note' ) ? svlti_embed_privacy_note() : '' // Built from escaped parts.
 		);
 		return;
 	}

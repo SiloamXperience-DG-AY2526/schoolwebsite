@@ -56,6 +56,36 @@ function svlti_hub_cards_shortcode() {
 }
 add_shortcode('svlti_hub_cards', 'svlti_hub_cards_shortcode');
 
+/**
+ * [svlti_main_hubs]: the site's top-level section pages (the hubs set up by Tools > Site Setup) as
+ * hub cards. Used on the 404 and empty search pages. Only published pages appear.
+ */
+function svlti_main_hubs_shortcode() {
+  $paths = array();
+  if (function_exists('svlti_setup_pages')) {
+    foreach (svlti_setup_pages() as $path => $def) {
+      if (isset($def['template']) && $def['template'] === 'hub' && strpos($path, '/') === false) {
+        $paths[] = $path;
+      }
+    }
+  }
+  $paths = apply_filters('svlti_main_hub_paths', $paths);
+  $html = '';
+  foreach ($paths as $path) {
+    $page = get_page_by_path($path);
+    if (!$page || $page->post_status !== 'publish') {
+      continue;
+    }
+    $desc = svlti_hub_description($page);
+    $html .= '<li class="svlti-hub-card"><a class="svlti-hub-card__link" href="' . esc_url(get_permalink($page)) . '">'
+      . '<span class="svlti-hub-card__title">' . esc_html(get_the_title($page)) . '</span>'
+      . ($desc !== '' ? '<span class="svlti-hub-card__desc">' . esc_html($desc) . '</span>' : '')
+      . '</a></li>';
+  }
+  return $html === '' ? '' : '<ul class="svlti-hub-links">' . $html . '</ul>';
+}
+add_shortcode('svlti_main_hubs', 'svlti_main_hubs_shortcode');
+
 function svlti_hub_extras_shortcode() {
   $page = get_queried_object();
   if (!$page instanceof WP_Post) {

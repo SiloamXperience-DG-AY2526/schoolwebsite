@@ -46,7 +46,7 @@ if (!$excerpt) {
 
 // Taxonomy pills
 $project_tax = 'project-category';
-$project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $project_tax) : [];
+$project_terms = taxonomy_exists($project_tax) ? svlti_visible_terms(get_the_terms($post_id, $project_tax)) : [];
 ?>
 
 <!-- wp:group {"className":"max-w-7xl mx-auto px-6","layout":{"type":"constrained"}} -->
@@ -96,20 +96,16 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
           </div>
         <?php endif; ?>
 
-        <!-- Taxonomy pills -->
+        <!-- Taxonomy pills (hidden when the project has no real category) -->
+        <?php if (!empty($project_terms)) : ?>
         <div class="wp-block-group flex flex-wrap gap-3 pt-4">
-          <?php if (is_array($project_terms) && !is_wp_error($project_terms) && !empty($project_terms)) : ?>
-            <?php foreach ($project_terms as $t) : ?>
-              <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-black text-paragraph-xsm">
-                <?php echo esc_html($t->name); ?>
-              </span>
-            <?php endforeach; ?>
-          <?php else : ?>
+          <?php foreach ($project_terms as $t) : ?>
             <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-black text-paragraph-xsm">
-              Uncategorized
+              <?php echo esc_html($t->name); ?>
             </span>
-          <?php endif; ?>
+          <?php endforeach; ?>
         </div>
+        <?php endif; ?>
 
       </div>
       <!-- /LEFT -->

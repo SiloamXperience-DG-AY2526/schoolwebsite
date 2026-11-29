@@ -183,7 +183,14 @@ $chip_class = function (bool $active) {
             <?php endwhile;
             wp_reset_postdata(); ?>
         <?php else: ?>
-            <p class="text-sm opacity-70">No news posts yet. Please check back soon.</p>
+            <?php
+            if (!empty($current_categories)) {
+                echo svlti_empty_state('No news posts in this category yet.', $base_url, 'Show all news', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+            } else {
+                $events_url = svlti_page_url('resources/events');
+                echo svlti_empty_state('No news posts yet. Please check back soon.', $events_url !== '' ? $events_url : home_url('/'), $events_url !== '' ? 'See upcoming events' : 'Go to the home page', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+            }
+            ?>
         <?php endif; ?>
         <!-- /wp:html -->
 
