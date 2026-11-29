@@ -66,7 +66,7 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
 
         <!-- About -->
         <div class="wp-block-group space-y-2">
-          <h3 class="wp-block-heading text-paragraph-normal text-elm-120 mb-2">About the opportunity</h3>
+          <h2 class="wp-block-heading text-paragraph-normal text-elm-120 mb-2">About the opportunity</h2>
           <p class="text-paragraph-normal text-neutral-120">
             <?php echo esc_html($excerpt); ?>
           </p>
@@ -75,7 +75,7 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <!-- Tasks -->
         <?php if (!empty($tasks)) : ?>
           <div class="wp-block-group space-y-2">
-            <h3 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Tasks</h3>
+            <h2 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Tasks</h2>
             <p class="text-neutral-120 text-paragraph-sm">
               <?php echo esc_html($tasks); ?>
             </p>
@@ -85,7 +85,7 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <!-- Time Commitment -->
         <?php if (!empty($slots)) : ?>
           <div class="wp-block-group space-y-2">
-            <h3 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Time Commitment</h3>
+            <h2 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Time Commitment</h2>
             <p class="text-neutral-120 text-paragraph-sm">
               <?php echo esc_html($slots); ?>
             </p>
@@ -96,12 +96,12 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <div class="wp-block-group flex flex-wrap gap-3 pt-4">
           <?php if (is_array($project_terms) && !is_wp_error($project_terms) && !empty($project_terms)) : ?>
             <?php foreach ($project_terms as $t) : ?>
-              <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-100 text-paragraph-xsm">
+              <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-black text-paragraph-xsm">
                 <?php echo esc_html($t->name); ?>
               </span>
             <?php endforeach; ?>
           <?php else : ?>
-            <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-100 text-paragraph-xsm">
+            <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-black text-paragraph-xsm">
               Uncategorized
             </span>
           <?php endif; ?>
