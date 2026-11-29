@@ -4,7 +4,8 @@
         "watch": "npx tailwindcss -i ./tailwind.css -o ./assets/css/main.css --watch",
         "lint": "prettier --check .",
         "dev:wp": "npx @wp-playground/cli server --port=9400 --blueprint=dev/blueprint.json --mount=.:/wordpress/wp-content/themes/svlti-theme",
-        "check:pages": "node dev/check-pages.mjs"
+        "check:pages": "node dev/check-pages.mjs",
+        "package": "node dev/package.mjs"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",

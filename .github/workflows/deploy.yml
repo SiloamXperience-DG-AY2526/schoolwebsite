@@ -1,10 +1,22 @@
 name: Deploy SVLTI Website
 
+# Manual only. GitHub Actions is OFF for this repo; enabling it is Rohan's decision.
+# Once enabled, run it from Actions > Deploy SVLTI Website > Run workflow. Leave
+# "dry_run" ticked the first time: rsync then lists what it WOULD upload and delete
+# without changing the server. See docs/DEPLOY.md.
+#
+# There is deliberately no `push:` trigger, so merging to master never deploys by
+# itself. To deploy on every merge later, add under `on:`
+#   push:
+#     branches: [master]
+# (a push run has no inputs, so it is a real deploy, not a dry run).
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: list the changes rsync would make, change nothing on the server'
+        type: boolean
+        default: true
 
 # Never run two deploys at once. A newer deploy waits for the running one
 # instead of cancelling it, so a half-finished rsync is never interrupted.
@@ -15,6 +27,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # The ONLY folder this workflow writes to (and deletes in). The guard step below
+  # refuses to run if it is changed to anything that is not this theme folder.
+  DEPLOY_PATH: /opt/bitnami/wordpress/wp-content/themes/svlti-theme/
+
 jobs:
   web-deploy:
     name: Deploy SVLTI Website
@@ -23,6 +40,13 @@ jobs:
     steps:
       - name: Get Latest Code
         uses: actions/checkout@v4
+
+      - name: Check the destination is the theme folder
+        run: |
+          case "$DEPLOY_PATH" in
+            */wp-content/themes/svlti-theme/) echo "Destination OK: $DEPLOY_PATH" ;;
+            *) echo "Refusing to deploy: DEPLOY_PATH must end in /wp-content/themes/svlti-theme/"; exit 1 ;;
+          esac
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -37,11 +61,14 @@ jobs:
         run: npm run build
 
       - name: Check built CSS exists
-        run: test -s assets/css/main.css
+        run: test -s assets/css/main.css && test -s assets/css/custom.min.css
 
-      # Only theme runtime files are uploaded. Setting rsync-options replaces
-      # the action's defaults, so --delete-after is deliberately NOT included:
-      # files removed from the repo are not removed from the server.
+      # Only theme runtime files are uploaded (everything dev-only is excluded).
+      # Setting rsync-options replaces the action's defaults.
+      # --delete-after removes files that were deleted from the repo (old templates and
+      # patterns would otherwise stay registered on the server). It only acts inside
+      # DEPLOY_PATH, which the guard step pins to the theme folder, and rsync never
+      # deletes excluded paths on the server. --dry-run is added when dry_run is ticked.
       - name: Sync Files
         uses: SamKirkland/web-deploy@v1
         with:
@@ -49,15 +76,20 @@ jobs:
           target-server: 54.169.31.68
           remote-user: bitnami
           private-ssh-key: ${{ secrets.SSH_KEY }}
-          destination-path: /opt/bitnami/wordpress/wp-content/themes/svlti-theme/
+          destination-path: ${{ env.DEPLOY_PATH }}
           rsync-options: >-
-            --archive --verbose --compress --human-readable
-            --include=readme.md
-            --include=readme.txt
+            ${{ inputs.dry_run && '--dry-run' || '' }}
+            --archive --verbose --compress --human-readable --itemize-changes
+            --delete-after
             --exclude=.git*
             --exclude=.github
+            --exclude=.editorconfig
+            --exclude=.prettier*
+            --exclude=.env*
             --exclude=node_modules
             --exclude=dev
+            --exclude=docs
+            --exclude=dist
             --exclude=report
             --exclude=reports
             --exclude=lighthouse-report
@@ -68,3 +100,7 @@ jobs:
             --exclude=package.json
             --exclude=package-lock.json
             --exclude=*.md
+            --exclude=*.zip
+            --exclude=*.tmp.php
+            --exclude=*.tmp.json
+            --exclude=*.log
