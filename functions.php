@@ -52,6 +52,22 @@ add_action('wp_head', 'svlti_avoid_duplicate_block_title', 0);
 
 
 
+/**
+ * custom.min.css (built by `npm run build`) when it was built from the current custom.css,
+ * otherwise custom.css itself, so an edit without a rebuild is never hidden by a stale file.
+ */
+function svlti_custom_css_file() {
+  $dir = get_template_directory() . '/assets/css/';
+  if (is_file($dir . 'custom.min.css')) {
+    $head = (string) file_get_contents($dir . 'custom.min.css', false, null, 0, 64);
+    $hash = md5(str_replace("\r", '', (string) file_get_contents($dir . 'custom.css')));
+    if (strpos($head, 'source-md5:' . $hash) !== false) {
+      return 'custom.min.css';
+    }
+  }
+  return 'custom.css';
+}
+
 function svlti_scripts() {
   // DM Sans is self-hosted (inline @font-face + preload in inc/performance.php).
 
@@ -63,11 +79,12 @@ function svlti_scripts() {
     filemtime(get_template_directory() . '/assets/css/main.css')
   );
 
+  $custom = svlti_custom_css_file();
   wp_enqueue_style(
     'custom-styles',
-    get_template_directory_uri() . '/assets/css/custom.css',
+    get_template_directory_uri() . '/assets/css/' . $custom,
     array(),
-    filemtime(get_template_directory() . '/assets/css/custom.css')
+    filemtime(get_template_directory() . '/assets/css/' . $custom)
   );
 
   // Header phone menu: tap-to-expand groups and Tab looping (see the file's header comment).
@@ -120,6 +137,7 @@ function svlti_feature_scripts() {
   $scripts = array(
     'svlti-filter-dropdown' => 'filter-dropdown.js', // patterns/courses/courses-grid.php
     'svlti-course-tabs'     => 'course-tabs.js',     // patterns/courses/course.php
+    'svlti-lazy-embed'      => 'lazy-embed.js',      // svlti_render_form() / svlti_render_map()
   );
   foreach ($scripts as $handle => $file) {
     wp_register_script(
@@ -259,9 +277,10 @@ function svlti_seed_tax() {
 add_action('init', 'svlti_seed_tax');
 
 
-// Accordion script (Policies, Conduct, Assessments, Fees)
+// Accordion script (Policies, Conduct, Assessments, Fees): registered here and enqueued by
+// svlti_accordion() / svlti_accordion_search(), so other pages do not download it.
 function svlti_accordion_script() {
-  wp_enqueue_script(
+  wp_register_script(
     'svlti-accordion',
     get_template_directory_uri() . '/assets/js/accordion.js',
     array(),
@@ -279,6 +298,7 @@ add_action('wp_enqueue_scripts', 'svlti_accordion_script');
  * @param int    $heading_level Heading level wrapping each toggle button.
  */
 function svlti_accordion(array $items, string $id, int $heading_level = 3) {
+  wp_enqueue_script('svlti-accordion');
   $h = max(2, min(6, $heading_level));
   echo '<div class="svlti-acc" id="' . esc_attr($id) . '" data-svlti-accordion>';
   foreach (array_values($items) as $i => $item) {
@@ -307,6 +327,7 @@ function svlti_accordion(array $items, string $id, int $heading_level = 3) {
  * Print a search box that filters the accordion with the given id.
  */
 function svlti_accordion_search(string $target_id, string $label) {
+  wp_enqueue_script('svlti-accordion');
   printf(
     '<div class="svlti-acc-search"><label for="%1$s-search">%2$s</label>'
     . '<input type="search" id="%1$s-search" data-svlti-acc-search="%1$s" autocomplete="off" />'

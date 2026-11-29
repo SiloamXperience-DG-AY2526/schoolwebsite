@@ -27,20 +27,6 @@ html {
     width: 100%;
 }
 
-/* IMAGE BLOCK */
-.is-style-default {
-    @apply block w-auto;
-}
-
-/* Vision pill transition */
-.fade-in {
-    @apply opacity-0 translate-y-5 transition-opacity transition-transform duration-700 ease-out;
-}
-
-.fade-in.visible {
-    @apply opacity-100 translate-y-0;
-}
-
 /* Header navigation dropdown */
 .wp-block-navigation__submenu-icon {
     display: none !important;
@@ -86,10 +72,6 @@ html {
 }
 
 /* Show submenu on hover */
-
-.navigation-link {
-    @apply px-4 py-2;
-}
 
 .navigation-link {
     list-style-type: none !important;
@@ -1829,4 +1811,36 @@ body { top: 0 !important; }
    focus ring do not cover the company name */
 .svlti-job-card {
     padding-top: 4rem;
+}
+
+/* Location map: Google Maps loads only when the visitor asks (click-to-load) */
+.svlti-map-facade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    background: #F0F0F2;
+    border-radius: 0.5rem;
+}
+
+.svlti-map-facade noscript {
+    width: 100%;
+}
+
+.svlti-map-facade__button {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    background: #1D715A;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.svlti-map-facade__button:hover {
+    background: #195D4B;
+}
+
+.svlti-map-facade + p {
+    margin-top: 0.75rem;
 }

@@ -306,8 +306,9 @@ function svlti_render_form( $key, $link_label = '' ) {
 	}
 	$embed = svlti_google_form_embed_url( $value );
 	if ( $embed ) {
+		// Native iframe lazy-loading: loads when near the viewport and needs no JS (no blank box when JS is off).
 		printf(
-			'<div class="svlti-form"><iframe src="%s" title="%s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%s</iframe><p><a class="underline" href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></div>',
+			'<div class="svlti-form"><iframe src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%3$s</iframe><p><a class="underline" href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></p></div>',
 			esc_url( $embed ),
 			esc_attr__( 'Form', 'svlti' ),
 			esc_html__( 'Loading form...', 'svlti' ),
@@ -331,7 +332,16 @@ function svlti_render_map() {
 		return;
 	}
 	if ( false !== strpos( $url, 'google.com/maps/embed' ) ) {
-		printf( '<iframe src="%s" title="%s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>', esc_url( $url ), esc_attr__( 'Map to the school', 'svlti' ) );
+		// Click-to-load: Google Maps is heavy, so it loads only when asked (assets/js/lazy-embed.js).
+		// Without JS the <noscript> iframe shows instead of the button.
+		wp_enqueue_script( 'svlti-lazy-embed' );
+		printf(
+			'<div class="svlti-map-facade" data-svlti-embed><button type="button" class="svlti-map-facade__button" data-svlti-embed-load data-src="%1$s" data-title="%2$s" data-height="360" hidden>%3$s</button><noscript><iframe src="%1$s" title="%2$s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div><p><a href="%1$s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%4$s</a></p>',
+			esc_url( $url ),
+			esc_attr__( 'Map to the school', 'svlti' ),
+			esc_html__( 'Show the map', 'svlti' ),
+			esc_html__( 'Open the map in a new tab', 'svlti' )
+		);
 		return;
 	}
 	printf( '<p><a href="%s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%s</a></p>', esc_url( $url ), esc_html__( 'View on Google Maps', 'svlti' ) );

@@ -50,10 +50,15 @@ if (is_array($brochure_file) && !empty($brochure_file['url'])) {
 // Featured image
 $cover_url = '';
 if (has_post_thumbnail($post_id)) {
-  $cover_url = get_the_post_thumbnail_url($post_id, 'full');
+  // 1536px is enough for a full-width cover and avoids serving a multi-MB original upload.
+  $cover_url = get_the_post_thumbnail_url($post_id, '1536x1536');
 }
 if (!$cover_url) {
   $cover_url = get_template_directory_uri() . '/assets/images/courses/company-logo.png';
+}
+// The cover is a CSS background (found late by the browser) and is the LCP element: preload it.
+if (function_exists('svlti_preload_lcp_image')) {
+  svlti_preload_lcp_image($cover_url);
 }
 
 // If excerpt empty, fall back to trimmed post content (plain text)

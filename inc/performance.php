@@ -36,6 +36,12 @@ add_action('init', function () {
     remove_action('wp_head', 'wp_oembed_add_host_js');
 });
 
+// Inline core block CSS up to 50 KB per page (default 20 KB) so the navigation block's stylesheet
+// is inlined instead of being one more render-blocking request.
+add_filter('styles_inline_size_limit', function () {
+    return 50000;
+});
+
 /* --------------------------------------------------------------- Images */
 
 /** [width, height] of a theme image from its URL, or null. */
@@ -55,9 +61,59 @@ function svlti_theme_image_size(string $src): ?array
     return $cache[$rel] = $size ? array((int) $size[0], (int) $size[1]) : null;
 }
 
+/**
+ * srcset for a theme image from the smaller copies written by dev/image-variants.mjs
+ * (name-480w.webp, name-800w.webp next to the original). Empty when there are none.
+ */
+function svlti_theme_image_srcset(string $src, int $width): string
+{
+    $base = get_template_directory_uri() . '/';
+    $rel = rawurldecode(strtok(substr($src, strlen($base)), '?#'));
+    $stem = preg_replace('/\.(webp|png|jpe?g)$/i', '', $rel);
+    if ($stem === $rel || preg_match('/-\d+w$/', $stem)) {
+        return '';
+    }
+    $dir = get_template_directory() . '/';
+    $set = array();
+    foreach (array(480, 800) as $w) {
+        if ($w < $width && is_file($dir . $stem . '-' . $w . 'w.webp')) {
+            $set[] = $base . str_replace('%2F', '/', rawurlencode($stem . '-' . $w . 'w.webp')) . ' ' . $w . 'w';
+        }
+    }
+    if (!$set) {
+        return '';
+    }
+    $set[] = strtok($src, '?#') . ' ' . $width . 'w';
+    return implode(', ', $set);
+}
+
+/** True only for the first caller per request: that image is treated as the LCP image. */
+function svlti_claim_lcp(): bool
+{
+    static $claimed = false;
+    if ($claimed) {
+        return false;
+    }
+    $claimed = true;
+    return true;
+}
+
+/**
+ * Preload a CSS background image that is the LCP element (e.g. the course cover). Call it from a
+ * pattern: block templates render before wp_head, so the link lands in <head>.
+ */
+function svlti_preload_lcp_image(string $url): void
+{
+    if ($url === '' || did_action('wp_head') || !svlti_claim_lcp()) {
+        return;
+    }
+    add_action('wp_head', function () use ($url) {
+        echo '<link rel="preload" as="image" href="' . esc_url($url) . '" fetchpriority="high">' . "\n";
+    }, 3);
+}
+
 function svlti_optimise_images($content)
 {
-    static $lcp_done = false;
     if (!is_string($content) || strpos($content, '<img') === false || is_admin()) {
         return $content;
     }
@@ -79,23 +135,31 @@ function svlti_optimise_images($content)
             $p->set_attribute('height', (string) $size[1]);
         }
 
-        if ($p->get_attribute('loading') !== null || $p->get_attribute('fetchpriority') !== null) {
-            continue;
-        }
-        if ($p->get_attribute('decoding') === null) {
-            $p->set_attribute('decoding', 'async');
+        // Responsive copies: the browser picks the smallest file that fills the slot.
+        $srcset = ($size && $p->get_attribute('srcset') === null) ? svlti_theme_image_srcset($src, $size[0]) : '';
+        if ($srcset !== '') {
+            $p->set_attribute('srcset', $srcset);
         }
 
-        $is_logo = stripos($src, 'logo') !== false;
-        if ($is_logo) {
-            continue; // header logo: eager by default
+        if ($p->get_attribute('loading') === null && $p->get_attribute('fetchpriority') === null) {
+            if ($p->get_attribute('decoding') === null) {
+                $p->set_attribute('decoding', 'async');
+            }
+            if (stripos($src, 'logo') !== false) {
+                // header logo: eager by default
+            } elseif ($size && $size[0] >= 300 && svlti_claim_lcp()) {
+                // first big image = LCP candidate
+                $p->set_attribute('fetchpriority', 'high');
+            } else {
+                $p->set_attribute('loading', 'lazy');
+            }
         }
-        if (!$lcp_done && $size && $size[0] >= 300) {
-            $lcp_done = true; // first big image = LCP candidate
-            $p->set_attribute('fetchpriority', 'high');
-            continue;
+
+        if ($srcset !== '' && $p->get_attribute('sizes') === null) {
+            // Never wider than the file itself; "auto" lets lazy images use their laid-out width.
+            $sizes = sprintf('(max-width: %1$dpx) 100vw, %1$dpx', $size[0]);
+            $p->set_attribute('sizes', $p->get_attribute('loading') === 'lazy' ? 'auto, ' . $sizes : $sizes);
         }
-        $p->set_attribute('loading', 'lazy');
     }
     return $p->get_updated_html();
 }
