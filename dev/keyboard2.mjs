@@ -39,11 +39,11 @@ for (const w of [1280, 375]) {
   await dialogTest(w, '/course/sample-course-1/', '[data-enrol-open], .svlti-enrol-btn, button[data-course-enrol]', 'course enrol dialog');
 }
 // accordions
-for (const path of ['/curriculum/fees/']) {
+for (const path of ['/curriculum/policies/', '/curriculum/student-conduct/']) {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(base + path, { waitUntil: 'load' });
-  const t = page.locator('.accordion-toggle, summary').first();
+  const t = page.locator('.svlti-acc__toggle, .accordion-toggle, summary').first();
   if (!(await t.count())) log(false, `accordion trigger not found on ${path}`);
   else {
     await t.focus();
