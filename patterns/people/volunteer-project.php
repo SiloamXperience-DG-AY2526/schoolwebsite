@@ -23,8 +23,10 @@ $slots    = get_field('slots', $post_id);
 $location = get_field('location', $post_id);
 
 // Optional CTA
+// Project's own link first, then the site-wide volunteer form (SVLTI Settings).
+// When neither is set the button is hidden rather than rendered as a dead link.
 $enroll_url = get_field('enroll_url', $post_id);
-if (!$enroll_url) $enroll_url = '#';
+if (!$enroll_url && function_exists('svlti_setting')) $enroll_url = svlti_setting('form_volunteer');
 
 // Featured image (fallback)
 $cover_url = '';
@@ -121,15 +123,17 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
           />
         </figure>
 
+        <?php if ($enroll_url) : ?>
         <!-- wp:buttons {"className":"self-end"} -->
         <div class="wp-block-buttons self-end">
-            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
-            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
-                <a class="wp-block-button__link wp-element-button">I want to Volunteer</a>
+            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
+            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
+                <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url($enroll_url); ?>">I want to Volunteer</a>
             </div>
             <!-- /wp:button -->
         </div>
         <!-- /wp:buttons -->
+        <?php endif; ?>
 
       </div>
       <!-- /RIGHT -->
