@@ -4,6 +4,8 @@
  * Slug: svlti/fees
  */
 
+defined('ABSPATH') || exit;
+
 // Fee details are edited on the Fees page (ACF: Fees Page). Empty rows are hidden.
 $page_id = get_queried_object_id();
 $rows = function ($name, $required_keys) use ($page_id) {

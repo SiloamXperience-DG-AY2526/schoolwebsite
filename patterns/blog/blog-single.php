@@ -5,6 +5,8 @@
  * Slug: svlti/blog-single
  */
 
+defined('ABSPATH') || exit;
+
 $post_id = get_queried_object_id();
 
 if (!$post_id) {

@@ -5,6 +5,8 @@
  * Slug: svlti/assessments-details
  */
 
+defined('ABSPATH') || exit;
+
 $assessment_types = [
     ['Quizzes and Tests', 'Short checks that show what your child has learned in class. These guide teachers on what to review and help you see where your child is gaining confidence.'],
     ['Projects', 'Hands-on tasks where students create or build something. Projects show how your child can apply ideas in real ways, not just remember them.'],

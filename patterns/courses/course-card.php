@@ -3,6 +3,8 @@
  * Title: Course Card
  * Slug: svlti/course-card
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full","layout":{"type":"constrained"}} -->

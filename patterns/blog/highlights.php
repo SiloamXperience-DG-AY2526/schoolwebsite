@@ -6,6 +6,8 @@
  * Categories: page
  */
 
+defined('ABSPATH') || exit;
+
 // Blog posts data
 $blog_posts = [
     [
@@ -81,12 +83,12 @@ $blog_posts = [
 
                         <?php foreach ($blog_posts as $post): ?>
                             <?php if ($post['type'] === 'vertical'): ?>
-                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col h-full <?php echo $post['span']; ?>","layout":{"type":"constrained"}} -->
+                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden flex flex-col h-full <?php echo esc_attr($post['span']); ?>","layout":{"type":"constrained"}} -->
                                 <div class="wp-block-group bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] flex flex-col justify-evenly h-full <?php echo esc_attr($post['span']); ?>">
 
                                     <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden flex-shrink-0"} -->
                                     <figure class="wp-block-image size-large w-full">
-                                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
+                                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
                                     </figure>
                                     <!-- /wp:image -->
 
@@ -117,12 +119,12 @@ $blog_posts = [
 
                             <?php elseif ($post['type'] === 'horizontal'): ?>
 
-                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden <?php echo $post['span']; ?> flex flex-col md:flex-row","layout":{"type":"constrained"}} -->
+                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden <?php echo esc_attr($post['span']); ?> flex flex-col md:flex-row","layout":{"type":"constrained"}} -->
                                 <div class="wp-block-group bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden <?php echo esc_attr($post['span']); ?> flex flex-col md:flex-row">
 
                                     <!-- wp:image {"className":"w-full md:w-1/2 h-64 md:h-auto object-cover"} -->
                                     <figure class="wp-block-image w-full md:w-1/2 h-64 md:h-auto object-cover">
-                                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
+                                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
                                     </figure>
                                     <!-- /wp:image -->
 
@@ -153,12 +155,12 @@ $blog_posts = [
 
                             <?php elseif ($post['type'] === 'tall'): ?>
 
-                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden <?php echo $post['span']; ?>","layout":{"type":"constrained"}} -->
+                                <!-- wp:group {"className":"bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] overflow-hidden <?php echo esc_attr($post['span']); ?>","layout":{"type":"constrained"}} -->
                                 <div class="wp-block-group bg-white rounded-[10px] shadow-[0_4px_4px_rgba(0,0,0,0.25)] flex flex-col justify-evenly <?php echo esc_attr($post['span']); ?>">
 
                                     <!-- wp:image {"className":"w-full object-cover rounded-t-[10px] h-[357px]"} -->
                                     <figure class="wp-block-image w-full object-cover rounded-t-[10px]">
-                                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
+                                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/blog/<?php echo esc_attr($post['image']); ?>" alt="<?php echo esc_attr($post['title']); ?>" />
                                     </figure>
                                     <!-- /wp:image -->
 

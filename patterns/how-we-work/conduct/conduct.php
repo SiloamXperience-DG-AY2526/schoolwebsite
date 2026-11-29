@@ -5,6 +5,8 @@
  * Slug: svlti/conduct-details
  */
 
+defined('ABSPATH') || exit;
+
 $minor_offences = [
     ['Disruptive behaviour', 'When a child talks out of turn or interrupts learning time, it can disturb others. Addressing this helps the child learn self-control and understand the importance of giving others space to focus.'],
     ['Lateness', 'Arriving late to class or activities can affect group progress. By noticing this, the child learns to value time, plan ahead, and respect the schedule of the community.'],

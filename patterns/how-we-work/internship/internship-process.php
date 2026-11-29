@@ -3,6 +3,8 @@
  * Title: Internship Guidance Grid
  * Slug: svlti/internship-process
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"text-center","layout":{"type":"constrained"}} -->
@@ -30,7 +32,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/eligibility-icon.png" alt="Eligibility icon" />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/eligibility-icon.png" alt="Eligibility icon" />
         </figure>
         <!-- /wp:image -->
 
@@ -90,7 +92,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/procedure-icon.png" alt="Application procedure icon" />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/procedure-icon.png" alt="Application procedure icon" />
         </figure>
         <!-- /wp:image -->
 
@@ -149,7 +151,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/placement-icon.png" alt="Placement icon" />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/placement-icon.png" alt="Placement icon" />
         </figure>
         <!-- /wp:image -->
 
@@ -208,7 +210,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/duration-icon.png" alt="Duration icon" />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/duration-icon.png" alt="Duration icon" />
         </figure>
         <!-- /wp:image -->
 
@@ -268,7 +270,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/supervision-icon.png" alt="Supervision icon" />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/supervision-icon.png" alt="Supervision icon" />
         </figure>
         <!-- /wp:image -->
 
@@ -327,7 +329,7 @@
       <div class="wp-block-group absolute inset-0 flex flex-col items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-0">
         <!-- wp:image {"sizeSlug":"full","className":"w-16 h-16 mb-4"} -->
         <figure class="wp-block-image size-full w-16 h-16 mb-4">
-          <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/evaluation-icon.png" alt="Evaluation icon"  />
+          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/evaluation-icon.png" alt="Evaluation icon"  />
         </figure>
         <!-- /wp:image -->
 

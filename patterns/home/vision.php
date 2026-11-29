@@ -5,6 +5,8 @@
  * Slug: svlti/vision
  * Categories: featured
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"relative flex flex-wrap items-center justify-between gap-10 px-6 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
@@ -19,7 +21,7 @@
         <!-- wp:image {"sizeSlug":"large","className":"w-[25rem] 2xl:w-[35rem] shadow-lg"} -->
         <figure class="wp-block-image size-large corner-images w-[25rem] 2xl:size-full shadow-lg">
             <img
-                src="<?php echo get_template_directory_uri(); ?>/assets/images/home/vision.webp"
+                src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/vision.webp"
                 alt="Children at The Learners' Village"
                 />
         </figure>

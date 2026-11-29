@@ -3,6 +3,8 @@
  * Title: Join Us Detail Card
  * Slug: svlti/join-us
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"max-w-7xl mx-auto px-6","layout":{"type":"constrained"}} -->
@@ -105,7 +107,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-96 rounded-xl overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-96 rounded-xl overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.webp"
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/listing/students.webp"
                         alt="Volunteer teaching students" />
                 </figure>
                 <!-- /wp:image -->

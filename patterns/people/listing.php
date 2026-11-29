@@ -3,6 +3,8 @@
  * Title: Volunteer Project Listing
  * Slug: svlti/listings
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"min-h-screen","layout":{"type":"constrained"}} -->
@@ -19,7 +21,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.webp" alt="Students" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/listing/students.webp" alt="Students" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -64,7 +66,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids.webp" alt="Kids" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/listing/kids.webp" alt="Kids" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -109,7 +111,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids-2.webp" alt="Kids-2" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/listing/kids-2.webp" alt="Kids-2" />
                 </figure>
                 <!-- /wp:image -->
 

@@ -3,6 +3,8 @@
  * Title: Meet the Team Grid
  * Slug: svlti/meet-the-team
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"py-12 sm:py-16 lg:py-20","layout":{"type":"constrained"}} -->
@@ -23,7 +25,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/anthony.webp" alt="Anthony" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/anthony.webp" alt="Anthony" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -46,7 +48,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/janette.webp" alt="Janette" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/janette.webp" alt="Janette" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -69,7 +71,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/antoinette.webp" alt="Antoinette" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/antoinette.webp" alt="Antoinette" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -98,7 +100,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/sreyleang.webp" alt="Sreyleang" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/sreyleang.webp" alt="Sreyleang" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -121,7 +123,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/channa.webp" alt="Channa" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/channa.webp" alt="Channa" />
                     </figure>
                     <!-- /wp:image -->
                 </div>

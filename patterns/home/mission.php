@@ -5,6 +5,8 @@
  * Slug: svlti/mission
  * Categories: featured
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"flex flex-wrap items-center justify-center gap-12 px-10 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
@@ -45,13 +47,13 @@
 
             <!-- wp:image {"sizeSlug":"large","className":"absolute -top-10 -left-10 w-[30rem] 2xl:w-[40rem] shadow-lg z-10"} -->
             <figure class="wp-block-image size-large absolute -top-10 -left-10 w-[30rem] 2xl:w-[40rem] shadow-lg z-10">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/mission-1.webp" alt="Students smiling" />
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/mission-1.webp" alt="Students smiling" />
             </figure>
             <!-- /wp:image -->
 
             <!-- wp:image {"sizeSlug":"large","className":"absolute -bottom-10 -right-10 w-[18rem] 2xl:w-[24rem] shadow-lg z-20"} -->
             <figure class="wp-block-image size-large absolute -bottom-10 -right-10 w-[18rem] 2xl:w-[24rem] shadow-lg z-20">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/mission-2.webp" alt="Children in classroom" />
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/mission-2.webp" alt="Children in classroom" />
             </figure>
             <!-- /wp:image -->
 

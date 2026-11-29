@@ -4,6 +4,8 @@
  * and the Enrol pop-up. Used by patterns/courses/course.php and courses-grid.php.
  */
 
+defined('ABSPATH') || exit;
+
 /** Allowed registration statuses: value => text shown to visitors. */
 function svlti_course_status_labels() {
 	return array(

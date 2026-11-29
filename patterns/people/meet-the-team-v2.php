@@ -3,6 +3,8 @@
  * Title: Meet the Team Grid
  * Slug: svlti/meet-the-team-v2
  */
+
+defined('ABSPATH') || exit;
 wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
 ?>
 
@@ -112,7 +114,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
 
                         <?php if ($show_contact) : ?>
                         <p class="team-modal__meta">
-                            <a href="mailto:<?= esc_attr($contact) ?>"><?= esc_html($contact) ?></a>
+                            <a href="<?= esc_url('mailto:' . $contact) ?>"><?= esc_html($contact) ?></a>
                         </p>
                         <?php endif; ?>
                     </div>
@@ -120,7 +122,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                 <?php $dialogs .= ob_get_clean(); ?>
             <?php endforeach; ?>
             </div>
-            <?= $dialogs ?>
+            <?= wp_kses($dialogs, svlti_kses_dialog_tags()) // built above from escaped parts ?>
         </section>
         <?php endforeach; ?>
 

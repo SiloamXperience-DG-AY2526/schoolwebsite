@@ -5,6 +5,8 @@
  * Categories: text
  * Description: A heading and expandable sections. Each section opens and closes with mouse, touch or keyboard (Tab, then Enter or Space). Add, remove or reorder sections in the editor.
  */
+
+defined('ABSPATH') || exit;
 ?>
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Frequently asked questions</h2>

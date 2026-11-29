@@ -7,6 +7,8 @@
  * Description: Starter copy for the Mission, Vision & Values page. Replace with SVLTI-approved wording in the page editor.
  */
 
+defined('ABSPATH') || exit;
+
 // Same six values as the home page Vision section (patterns/home/vision.php), with a short meaning for each.
 $values = [
     'Service-oriented'                => 'We look for ways to help, putting the needs of students, families and our community first.',

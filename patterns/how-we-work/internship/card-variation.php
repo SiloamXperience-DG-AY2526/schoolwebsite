@@ -3,6 +3,8 @@
  * Title: Internship Card Variation
  * Slug: svlti/internship-card-var
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"absolute inset-0 flex flex-col items-start justify-center p-8 bg-gradient-to-b from-eucalyptus-80 to-eucalyptus-100 text-left text-gray-900 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 rounded-xl","layout":{"type":"constrained"}} -->

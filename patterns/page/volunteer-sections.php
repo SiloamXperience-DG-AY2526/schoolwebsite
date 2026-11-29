@@ -4,6 +4,8 @@
  * Slug: svlti/volunteer-sections
  * Inserter: false
  */
+
+defined('ABSPATH') || exit;
 $email = function_exists( 'svlti_setting' ) ? svlti_setting( 'contact_email' ) : '';
 $form  = function_exists( 'svlti_setting' ) ? svlti_setting( 'form_volunteer' ) : '';
 $pdpa  = function_exists( 'svlti_setting' ) ? svlti_setting( 'volunteer_pdpa' ) : '';
@@ -26,10 +28,10 @@ if ( '' === $pdpa ) {
 			ob_start();
 			svlti_render_form( 'form_volunteer', __( 'Open the volunteer form', 'svlti' ) );
 			$out = ob_get_clean();
-			echo $out; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $out; // phpcs:ignore WordPress.Security.EscapeOutput -- svlti_render_form() escapes its own output (shortcode output is the form plugin's).
 			if ( false !== strpos( $out, '<iframe' ) ) :
 				?>
-				<p class="mt-3"><a class="underline" href="<?php echo esc_url( $form ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Open in new tab', 'svlti' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in new tab)', 'svlti' ); ?></span></a></p>
+				<p class="mt-3"><a class="underline" href="<?php echo esc_url( $form ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open in new tab', 'svlti' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in new tab)', 'svlti' ); ?></span></a></p>
 				<?php
 			endif;
 		}

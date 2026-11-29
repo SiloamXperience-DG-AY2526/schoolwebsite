@@ -4,17 +4,22 @@
  * Slug: svlti/project-grid
  */
 
-const SVLTI_PROJECT_POST_TYPE = 'volunteer-project'; 
-const SVLTI_PROJECT_TAXONOMY  = 'project-category';
+defined('ABSPATH') || exit;
+
+if (!defined('SVLTI_PROJECT_POST_TYPE')) {
+  define('SVLTI_PROJECT_POST_TYPE', 'volunteer-project');
+  define('SVLTI_PROJECT_TAXONOMY', 'project-category');
+}
 
 // Helpers
 if (!function_exists('svlti_projects_build_url')) {
   function svlti_projects_build_url(array $overrides = []): string {
+    // Only carry over the args this listing understands; never echo arbitrary query args back.
     $current = [];
-    foreach ($_GET as $k => $v) {
-      $current[$k] = is_array($v)
-        ? array_map('sanitize_text_field', wp_unslash($v))
-        : sanitize_text_field(wp_unslash($v));
+    foreach (['cat', 'paged'] as $k) {
+      if (isset($_GET[$k]) && is_scalar($_GET[$k]) && $_GET[$k] !== '') {
+        $current[$k] = $k === 'paged' ? absint(wp_unslash($_GET[$k])) : sanitize_title(wp_unslash($_GET[$k]));
+      }
     }
 
     // Apply overrides (support null to remove param)
@@ -31,7 +36,9 @@ if (!function_exists('svlti_projects_build_url')) {
       $current['paged'] = 1;
     }
 
-    return esc_url(add_query_arg($current));
+    // Start from the page URL without any query string so unknown args are dropped.
+    $base = get_queried_object_id() ? get_permalink(get_queried_object_id()) : home_url('/');
+    return add_query_arg($current, $base);
   }
 }
 
@@ -91,7 +98,10 @@ if (!function_exists('svlti_project_card_data')) {
 }
 
 // ---------- Current filter ----------
-$current_cat = isset($_GET['cat']) ? sanitize_title(wp_unslash($_GET['cat'])) : 'all';
+$current_cat = isset($_GET['cat']) && is_scalar($_GET['cat']) ? sanitize_title(wp_unslash($_GET['cat'])) : 'all';
+if ($current_cat === '') {
+  $current_cat = 'all';
+}
 
 // Get terms for pills
 $cat_terms = get_terms([
@@ -108,11 +118,11 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
 
   <!-- Pills -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 place-items-center mb-10">
-    <a href="<?= svlti_projects_build_url(['cat' => 'all']) ?>"
+    <a href="<?= esc_url(svlti_projects_build_url(['cat' => 'all'])) ?>"
        class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= ($current_cat === 'all' ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
+           <?= esc_attr($current_cat === 'all' ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
       All
     </a>
 
@@ -120,11 +130,11 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
       <?php foreach ($cat_terms as $term) :
         $active = ($current_cat === $term->slug);
       ?>
-        <a href="<?= svlti_projects_build_url(['cat' => $term->slug]) ?>"
+        <a href="<?= esc_url(svlti_projects_build_url(['cat' => $term->slug])) ?>"
            class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= $active ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition' ?>
+           <?= esc_attr($active ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>
            transition">
           <?= esc_html($term->name) ?>
         </a>
@@ -147,7 +157,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
 
           <figure>
             <?php if ($p['has_thumb']) : ?>
-              <?= $p['thumb_html']; ?>
+              <?= svlti_kses_image($p['thumb_html']) ?>
             <?php else : ?>
               <div class="w-full h-[220px]" style="background:#e5e7eb;"></div>
             <?php endif; ?>

@@ -4,6 +4,8 @@
  * Title: Fees Section
  * Slug: svlti/feedback
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex","orientation":"vertical"}} -->

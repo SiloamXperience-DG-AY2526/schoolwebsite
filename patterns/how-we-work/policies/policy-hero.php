@@ -4,6 +4,8 @@
  * Title: Our Policies Hero Section
  * Slug: svlti/policy-hero
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"relative w-full min-h-[90vh]","layout":{"type":"flex","flexWrap":"wrap"}} -->
@@ -36,7 +38,7 @@
 
     <!-- wp:image {"sizeSlug":"large","className":"shadow-lg z-10"} -->
     <figure class="wp-block-image corner-images size-medium absolute -top-4 right-4 w-[10rem] lg:w-[18rem] xl:w-[22rem] 2xl:w-[38rem] shadow-lg z-10">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/policy.webp" alt="Children in classroom" />
+        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/how-we-work/policy.webp" alt="Children in classroom" />
     </figure>
     <!-- /wp:image -->
 

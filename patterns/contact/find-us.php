@@ -8,6 +8,8 @@
  * Address, phone, email and map all come from SVLTI Settings. Anything left empty is hidden.
  */
 
+defined('ABSPATH') || exit;
+
 $svlti_address = svlti_setting( 'contact_address' );
 $svlti_map     = svlti_setting( 'contact_map_url' );
 $svlti_dir     = '';
@@ -70,7 +72,7 @@ if ( '' !== $svlti_address ) {
                             <div class="wp-block-group rounded-xl overflow-hidden">
                                 <!-- wp:image {"alt":"School","className":"w-full h-64 object-cover"} -->
                                 <figure class="wp-block-image w-full h-64 object-cover find-img">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/places/schoolv2.webp"
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/places/schoolv2.webp"
                                         alt="School" />
                                 </figure>
                                 <!-- /wp:image -->
@@ -104,7 +106,7 @@ if ( '' !== $svlti_address ) {
                             <div class="wp-block-group rounded-xl overflow-hidden">
                                 <!-- wp:image {"alt":"School","className":"w-full h-64 object-cover"} -->
                                 <figure class="wp-block-image w-full h-64 object-cover find-img">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/places/chong-doung-commune-hall.jpg"
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/places/chong-doung-commune-hall.jpg"
                                         alt="Campus Building" />
                                 </figure>
                                 <!-- /wp:image -->
@@ -119,7 +121,7 @@ if ( '' !== $svlti_address ) {
                             <div class="wp-block-group flex items-center gap-3">
                                 <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                                 <figure class="wp-block-image size-thumbnail w-[24px]">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/pin.png"
+                                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/pin.png"
                                         alt="pin" />
                                 </figure>
                                 <!-- /wp:image -->

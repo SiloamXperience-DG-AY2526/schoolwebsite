@@ -3,6 +3,8 @@
  * Title: Blog Page
  * Slug: svlti/blog
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <?php
@@ -94,7 +96,7 @@ $blogs_index_url = home_url('/resources/news/');
             <?php endif; ?>
             <?php if ($content): ?>
                 <div class="text-white text-base mt-4 mb-6">
-                    <?php echo apply_filters('the_content', $content); ?>
+                    <?php echo apply_filters('the_content', $content); // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content filters, same as post content ?>
                 </div>
             <?php endif; ?>
 
@@ -129,7 +131,7 @@ $blogs_index_url = home_url('/resources/news/');
 
                 <div class="wp-block-button is-style-outline">
                     <a class="wp-block-button__link inline-block border-2 border-white text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-white hover:text-gray-900 transition-all"
-                        href="<?php echo esc_url($brochure_url); ?>" target="_blank" rel="noopener">
+                        href="<?php echo esc_url($brochure_url); ?>" target="_blank" rel="noopener noreferrer">
                         Download Brochure
                     </a>
                 </div>

@@ -8,6 +8,8 @@
  * taxonomy), and a separate "Past events" list.
  */
 
+defined('ABSPATH') || exit;
+
 if (!function_exists('svlti_events_query')) {
     function svlti_events_query(string $when, string $type_slug = '', int $limit = 12, int $paged = 1): WP_Query
     {
@@ -82,7 +84,7 @@ if (!function_exists('svlti_render_event_cards')) {
             $closest = (!$past && $idx === 0) ? 'closest' : '';
             $idx++;
             ?>
-            <a href="<?= esc_url($d['permalink']) ?>" class="event-card <?= esc_attr($closest) ?> block no-underline p-4 rounded-lg shadow-sm border border-gray-100 bg-white hover:shadow-md transition-shadow<?= $past ? ' opacity-80' : '' ?>">
+            <a href="<?= esc_url($d['permalink']) ?>" class="event-card <?= esc_attr($closest) ?> block no-underline p-4 rounded-lg shadow-sm border border-gray-100 bg-white hover:shadow-md transition-shadow<?= esc_attr($past ? ' opacity-80' : '') ?>">
                 <div class="text-3xl font-bold text-black mb-2"><?= esc_html($d['date']) ?></div>
                 <div class="text-lg font-semibold text-black mb-2"><?= esc_html($d['month']) ?></div>
                 <h3 class="text-sm font-bold mb-2 text-black"><?= esc_html($d['title']) ?></h3>
@@ -106,7 +108,7 @@ if ($ev_type !== '' && !in_array($ev_type, wp_list_pluck($ev_terms, 'slug'), tru
     $ev_type = '';
 }
 
-$ev_paged    = max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) ? (int) $_GET['paged'] : 1);
+$ev_paged    = max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) && is_scalar($_GET['paged']) ? absint(wp_unslash($_GET['paged'])) : 1);
 $ev_upcoming = svlti_events_query('upcoming', $ev_type, 12, $ev_paged);
 $ev_past     = svlti_events_query('past', $ev_type, 6);
 $ev_base     = remove_query_arg(['paged', 'type']);

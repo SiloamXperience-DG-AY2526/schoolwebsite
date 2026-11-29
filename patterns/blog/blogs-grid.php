@@ -5,31 +5,11 @@
  * Slug: svlti/blogs-grid
  */
 
+defined('ABSPATH') || exit;
+
 if (!defined('SVLTI_BLOG_POST_TYPE')) {
     define('SVLTI_BLOG_POST_TYPE', 'blogs');
     define('SVLTI_BLOG_CATEGORY', 'blog-category');
-}
-
-// Helpers
-if (!function_exists('svlti_blogs_build_url')) {
-    function svlti_blogs_build_url(array $overrides = []): string
-    {
-        $current = [];
-        foreach ($_GET as $k => $v) {
-            $current[$k] = is_array($v)
-                ? array_map('sanitize_text_field', wp_unslash($v))
-                : sanitize_text_field(wp_unslash($v));
-        }
-
-        $merged = array_merge($current, $overrides);
-
-        // reset pagination if filter changes
-        if (isset($overrides['category'])) {
-            $merged['paged'] = 1;
-        }
-
-        return esc_url(add_query_arg($merged));
-    }
 }
 
 if (!function_exists('svlti_get_blogs_query')) {
@@ -113,7 +93,7 @@ if (is_wp_error($category_terms)) {
     $category_terms = [];
 }
 
-$paged = max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) ? (int) $_GET['paged'] : 1);
+$paged = max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) && is_scalar($_GET['paged']) ? absint(wp_unslash($_GET['paged'])) : 1);
 $blogs_q = svlti_get_blogs_query($current_categories, 9, $paged);
 
 $base_url   = remove_query_arg(['paged', 'category']);
@@ -133,11 +113,11 @@ $chip_class = function (bool $active) {
     <?php if (!empty($category_terms)) : ?>
         <nav class="flex flex-wrap gap-2 mb-8" aria-label="News categories">
             <a href="<?= esc_url($chip_url('')) ?>" class="<?= esc_attr($chip_class($current_category === '')) ?>"
-                <?= $current_category === '' ? 'aria-current="true"' : '' ?>>All</a>
+                <?php if ($current_category === '') : ?>aria-current="true"<?php endif; ?>>All</a>
             <?php foreach ($category_terms as $term) : ?>
                 <a href="<?= esc_url($chip_url($term->slug)) ?>"
                     class="<?= esc_attr($chip_class($current_category === $term->slug)) ?>"
-                    <?= $current_category === $term->slug ? 'aria-current="true"' : '' ?>><?= esc_html($term->name) ?></a>
+                    <?php if ($current_category === $term->slug) : ?>aria-current="true"<?php endif; ?>><?= esc_html($term->name) ?></a>
             <?php endforeach; ?>
         </nav>
     <?php endif; ?>
@@ -157,7 +137,7 @@ $chip_class = function (bool $active) {
 
                     <figure class="wp-block-image size-large h-full overflow-hidden">
                         <?php if ($c['has_thumb']): ?>
-                            <?= $c['thumb_html']; ?>
+                            <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
                             <div class="w-full h-full bg-gray-100"></div>
                         <?php endif; ?>

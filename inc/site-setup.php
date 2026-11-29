@@ -201,7 +201,7 @@ function svlti_site_setup_screen() {
 
 /** 301 old URLs to the new structure. */
 function svlti_old_url_redirects() {
-  $method = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+  $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_key(wp_unslash($_SERVER['REQUEST_METHOD']))) : 'GET';
   if (is_admin() || is_feed() || !in_array($method, array('GET', 'HEAD'), true)) {
     return;
   }

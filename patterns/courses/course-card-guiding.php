@@ -3,6 +3,8 @@
  * Title: Course Card - Guiding
  * Slug: svlti/course-card-guiding
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col h-full","layout":{"type":"constrained"}} -->
@@ -10,7 +12,7 @@
 
     <!-- wp:image {"sizeSlug":"large"} -->
     <figure class="wp-block-image size-large">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/courses/guiding.webp" alt="Guiding Course" />
+        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/courses/guiding.webp" alt="Guiding Course" />
     </figure>
     <!-- /wp:image -->
 

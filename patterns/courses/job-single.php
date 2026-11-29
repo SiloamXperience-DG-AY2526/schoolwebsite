@@ -4,6 +4,8 @@
  * Slug: svlti/job-single
  */
 
+defined('ABSPATH') || exit;
+
 $post_id = get_queried_object_id();
 if (!$post_id) {
   return;
@@ -46,6 +48,7 @@ if (is_array($company_logo) && !empty($company_logo['ID'])) {
   );
 }
 
+if (!function_exists('svlti_icon')) :
 function svlti_icon($name) {
   // tiny inline SVGs (no dependencies)
   if ($name === 'briefcase') {
@@ -62,6 +65,7 @@ function svlti_icon($name) {
   }
   return '';
 }
+endif;
 ?>
 
 <!-- wp:html -->
@@ -81,7 +85,7 @@ function svlti_icon($name) {
       <div class="flex items-center gap-4 mb-4">
         <?php if ($logo_html) : ?>
           <div class="shrink-0">
-            <?= $logo_html ?>
+            <?= svlti_kses_image($logo_html) ?>
           </div>
         <?php endif; ?>
 
@@ -104,28 +108,28 @@ function svlti_icon($name) {
       <div class="space-y-3 text-sm text-gray-700">
         <?php if ($company_name) : ?>
           <div class="flex items-center gap-3">
-            <span class="text-gray-500"><?= svlti_icon('briefcase') ?></span>
+            <span class="text-gray-500"><?= wp_kses(svlti_icon('briefcase'), svlti_kses_svg_tags()) ?></span>
             <span><?= esc_html($company_name) ?></span>
           </div>
         <?php endif; ?>
 
         <?php if ($location) : ?>
           <div class="flex items-center gap-3">
-            <span class="text-gray-500"><?= svlti_icon('pin') ?></span>
+            <span class="text-gray-500"><?= wp_kses(svlti_icon('pin'), svlti_kses_svg_tags()) ?></span>
             <span><?= esc_html($location) ?></span>
           </div>
         <?php endif; ?>
 
         <?php if ($salary) : ?>
           <div class="flex items-center gap-3">
-            <span class="text-gray-500"><?= svlti_icon('money') ?></span>
+            <span class="text-gray-500"><?= wp_kses(svlti_icon('money'), svlti_kses_svg_tags()) ?></span>
             <span><?= esc_html($salary) ?></span>
           </div>
         <?php endif; ?>
 
         <?php if ($duration) : ?>
           <div class="flex items-center gap-3">
-            <span class="text-gray-500"><?= svlti_icon('clock') ?></span>
+            <span class="text-gray-500"><?= wp_kses(svlti_icon('clock'), svlti_kses_svg_tags()) ?></span>
             <span><?= esc_html($duration) ?></span>
           </div>
         <?php endif; ?>

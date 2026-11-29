@@ -8,6 +8,8 @@
  * (form-builder shortcode, or a Google Form link). The response-time text in the panel is the page's own content.
  */
 
+defined('ABSPATH') || exit;
+
 $svlti_courses   = get_page_by_path( 'curriculum/courses' );
 $svlti_volunteer = get_page_by_path( 'get-involved/volunteer' );
 $svlti_donate    = get_page_by_path( 'get-involved/donate' );

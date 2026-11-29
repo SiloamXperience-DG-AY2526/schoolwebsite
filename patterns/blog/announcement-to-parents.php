@@ -5,6 +5,8 @@
  * Slug: svlti/announcementsToParents
  * Categories: page
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 

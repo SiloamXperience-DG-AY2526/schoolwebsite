@@ -5,6 +5,8 @@
  * Slug: svlti/highlightReflection
  * Categories: page
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 
@@ -56,7 +58,7 @@
 
         <!-- wp:image {"className":"w-1/2 h-full object-cover rounded-xl"} -->
         <figure class="wp-block-image h-full object-cover rounded-xl">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/group.webp" alt="Group" />
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/blog/group.webp" alt="Group" />
         </figure>
         <!-- /wp:image -->
 
