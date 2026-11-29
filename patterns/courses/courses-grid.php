@@ -142,117 +142,91 @@ $page_args = array_filter([
     'course_duration' => $duration ? $duration_filter : '',
 ], static fn($value) => $value !== '' && $value !== []);
 
-// Build label for the button
-if (empty($current_pillars)) {
-    $filter_label = 'All Pillars';
-} elseif (count($current_pillars) === 1) {
-    $matched = array_filter(
-        is_array($pillar_terms) ? $pillar_terms : [],
-        fn($t) => $t->slug === $current_pillars[0]
-    );
-    $filter_label = !empty($matched) ? reset($matched)->name : ucfirst($current_pillars[0]);
-} else {
-    $filter_label = count($current_pillars) . ' filters active';
-}
+// Button label: Filters, plus how many are active.
+$active_filters = count($current_pillars) + ($mode !== '' ? 1 : 0) + ($duration ? 1 : 0);
+$filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters';
 ?>
 
 <!-- wp:group {"className":"w-full py-8"} -->
 <div class="wp-block-group w-full py-8">
 
     <!-- wp:html -->
-    <div class="flex flex-wrap justify-between items-center mb-8 w-full">
-        <h1 class="text-3xl md:text-4xl font-bold text-[#2b8c77]">Courses</h1>
+    <h1 class="text-3xl md:text-4xl font-bold text-[#2b8c77] mb-6">Courses</h1>
 
-        <!-- Multi-select filter dropdown -->
-        <div class="svlti-courses-filter-wrap" style="position:relative; display:inline-block;">
-            <button type="button" class="custom-filter-btn px-4" aria-expanded="false" aria-haspopup="true"
-                id="svlti-courses-filter-btn" onclick="svltiCoursesToggleFilter(this)">
-                <?= esc_html($filter_label) ?>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                    style="width:14px;height:14px;margin-left:8px;transition:transform 0.2s;" aria-hidden="true">
-                    <path fill-rule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                        clip-rule="evenodd" />
-                </svg>
-            </button>
+    <form id="svlti-courses-filter-form" class="svlti-courses-controls mb-8 w-full" method="get" action="<?= esc_url($form_action) ?>" role="search" aria-label="Search and filter courses">
+        <?php foreach ($catalogue_args as $key => $value): ?>
+            <?php if (is_scalar($value)): ?>
+                <input type="hidden" name="<?= esc_attr($key) ?>" value="<?= esc_attr($value) ?>">
+            <?php endif; ?>
+        <?php endforeach; ?>
 
-            <form id="svlti-courses-filter-form" method="get" action="<?= esc_url($form_action) ?>" class="svlti-filter-dropdown hidden" style="
-                    position: absolute;
-                    top: calc(100% + 8px);
-                    right: 0;
-                    z-index: 9999;
-                    min-width: 220px;
-                    background: #fff;
-                    border-radius: 10px;
-                    box-shadow: 0 8px 24px rgba(0,0,0,0.13);
-                    border: 1px solid rgba(0,0,0,0.08);
-                    padding: 8px 0;
-                ">
-                <?php foreach ($catalogue_args as $key => $value): ?>
-                    <?php if (is_scalar($value)): ?>
-                        <input type="hidden" name="<?= esc_attr($key) ?>" value="<?= esc_attr($value) ?>">
-                    <?php endif; ?>
-                <?php endforeach; ?>
-                <div style="padding:8px 16px;display:grid;gap:8px;">
-                    <label for="svlti-course-search">Search courses</label>
-                    <input id="svlti-course-search" type="search" name="course_search" value="<?= esc_attr($keyword) ?>">
-                    <label for="svlti-course-duration">Duration</label>
-                    <select id="svlti-course-duration" name="course_duration">
-                        <option value="">Any duration</option>
-                        <?php foreach (array_keys($duration_options) as $label): ?>
-                            <option value="<?= esc_attr($label) ?>" <?php selected($duration_filter, $label); ?>><?= esc_html($label) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                    <label for="svlti-course-mode">Delivery mode</label>
-                    <select id="svlti-course-mode" name="course_mode">
-                        <option value="">Any mode</option>
-                        <?php foreach ($mode_options as $option): ?>
-                            <option value="<?= esc_attr($option) ?>" <?php selected($mode, $option); ?>><?= esc_html($option) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <!-- "All" resets pillar selection -->
-                <label class="svlti-filter-item"
-                    style="display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;font-size:0.875rem;color:#374151;transition:background 0.15s;">
-                    <input type="checkbox" name="svlti_all_pillars" id="svlti-pillar-all" value="1"
-                        onchange="svltiCoursesSelectAll(this)" <?= empty($current_pillars) ? 'checked' : '' ?>
-                        style="accent-color:#2b8c77;width:15px;height:15px;cursor:pointer;">
-                    <span
-                        style="font-weight:<?= empty($current_pillars) ? '600' : '400' ?>;color:<?= empty($current_pillars) ? '#2b8c77' : 'inherit' ?>;">All
-                        Pillars</span>
-                </label>
+        <div class="svlti-courses-bar">
+            <label for="svlti-course-search" class="screen-reader-text">Search courses</label>
+            <input id="svlti-course-search" class="svlti-courses-search" type="search" name="course_search"
+                value="<?= esc_attr($keyword) ?>" placeholder="Search courses">
+            <button type="submit" class="svlti-courses-submit">Search</button>
 
-                <div style="height:1px;background:#e5e7eb;margin:4px 0;"></div>
+            <div class="svlti-courses-filter-wrap">
+                <button type="button" class="custom-filter-btn px-4 svlti-courses-filter-btn" aria-expanded="false"
+                    aria-controls="svlti-courses-filter-panel" id="svlti-courses-filter-btn"
+                    onclick="svltiCoursesToggleFilter(this)">
+                    <?= esc_html($filter_label) ?>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        style="width:14px;height:14px;margin-left:8px;transition:transform 0.2s;" aria-hidden="true">
+                        <path fill-rule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
 
-                <?php if (!is_wp_error($pillar_terms) && !empty($pillar_terms)): ?>
-                    <?php foreach ($pillar_terms as $term):
-                        $checked = in_array($term->slug, $current_pillars, true);
-                        ?>
-                        <label class="svlti-filter-item"
-                            style="display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;font-size:0.875rem;color:#374151;transition:background 0.15s;">
-                            <input type="checkbox" name="pillar[]" value="<?= esc_attr($term->slug) ?>"
-                                onchange="svltICoursesCatChange(this)" <?= $checked ? 'checked' : '' ?>
-                                style="accent-color:#2b8c77;width:15px;height:15px;cursor:pointer;">
-                            <span
-                                style="font-weight:<?= $checked ? '600' : '400' ?>;color:<?= $checked ? '#2b8c77' : 'inherit' ?>;"><?= esc_html($term->name) ?></span>
+                <div id="svlti-courses-filter-panel" class="svlti-filter-dropdown hidden">
+                    <div class="svlti-filter-fields">
+                        <label for="svlti-course-duration">Duration</label>
+                        <select id="svlti-course-duration" name="course_duration">
+                            <option value="">Any duration</option>
+                            <?php foreach (array_keys($duration_options) as $label): ?>
+                                <option value="<?= esc_attr($label) ?>" <?php selected($duration_filter, $label); ?>><?= esc_html($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <label for="svlti-course-mode">Mode</label>
+                        <select id="svlti-course-mode" name="course_mode">
+                            <option value="">Any mode</option>
+                            <?php foreach ($mode_options as $option): ?>
+                                <option value="<?= esc_attr($option) ?>" <?php selected($mode, $option); ?>><?= esc_html($option) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <fieldset class="svlti-filter-subjects">
+                        <legend>Subject area</legend>
+                        <label class="svlti-filter-item">
+                            <input type="checkbox" name="svlti_all_pillars" id="svlti-pillar-all" value="1"
+                                onchange="svltiCoursesSelectAll(this)" <?= empty($current_pillars) ? 'checked' : '' ?>>
+                            <span>All subject areas</span>
                         </label>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                        <?php if (!is_wp_error($pillar_terms) && !empty($pillar_terms)): ?>
+                            <?php foreach ($pillar_terms as $term):
+                                $checked = in_array($term->slug, $current_pillars, true);
+                                ?>
+                                <label class="svlti-filter-item">
+                                    <input type="checkbox" name="pillar[]" value="<?= esc_attr($term->slug) ?>"
+                                        onchange="svltICoursesCatChange(this)" <?= $checked ? 'checked' : '' ?>>
+                                    <span><?= esc_html($term->name) ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </fieldset>
 
-                <div style="padding:8px 16px 4px;display:flex;gap:8px;">
-                    <button type="submit"
-                        style="flex:1;padding:8px 0;background:#2b8c77;color:#fff;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
-                        onmouseover="this.style.background='#247565'"
-                        onmouseout="this.style.background='#2b8c77'">Apply</button>
-                    <a href="<?= esc_url($catalogue_url) ?>"
-                        style="flex:1;text-align:center;padding:8px 0;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
-                        onmouseover="this.style.background='#e5e7eb'"
-                        onmouseout="this.style.background='#f3f4f6'">Clear</a>
+                    <div class="svlti-filter-actions">
+                        <button type="submit" class="svlti-filter-apply">Apply</button>
+                        <a href="<?= esc_url($catalogue_url) ?>" class="svlti-filter-clear">Clear</a>
+                    </div>
                 </div>
-            </form>
+            </div>
         </div>
-    </div>
+    </form>
     <!-- /wp:html -->
+
 
     <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6"} -->
     <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -275,6 +249,8 @@ if (empty($current_pillars)) {
                     </figure>
 
                     <div class="p-6 flex flex-col h-full">
+
+                        <p class="mb-3"><?= svlti_course_status_badge($post_id) ?></p>
 
                         <h2 class="text-xl font-bold text-gray-900 mb-3">
                             <?= esc_html($c['title']) ?>
@@ -378,50 +354,61 @@ if (empty($current_pillars)) {
 
 <script>
     (function () {
+        function panelParts() {
+            return {
+                panel: document.getElementById('svlti-courses-filter-panel'),
+                btn: document.getElementById('svlti-courses-filter-btn')
+            };
+        }
+
+        function setOpen(open, returnFocus) {
+            var p = panelParts();
+            if (!p.panel || !p.btn) return;
+            p.panel.classList.toggle('hidden', !open);
+            p.btn.setAttribute('aria-expanded', String(open));
+            var svg = p.btn.querySelector('svg');
+            if (svg) svg.style.transform = open ? 'rotate(180deg)' : '';
+            if (!open && returnFocus) p.btn.focus();
+        }
+
         window.svltiCoursesToggleFilter = function (btn) {
-            var form = document.getElementById('svlti-courses-filter-form');
-            var expanded = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!expanded));
-            form.classList.toggle('hidden');
-            var svg = btn.querySelector('svg');
-            if (svg) svg.style.transform = expanded ? '' : 'rotate(180deg)';
+            setOpen(btn.getAttribute('aria-expanded') !== 'true', false);
         };
 
         window.svltiCoursesSelectAll = function (allBox) {
             if (allBox.checked) {
                 document.querySelectorAll('#svlti-courses-filter-form input[name="pillar[]"]')
                     .forEach(function (cb) { cb.checked = false; });
+            } else if (!document.querySelector('#svlti-courses-filter-form input[name="pillar[]"]:checked')) {
+                allBox.checked = true;
             }
         };
 
         window.svltICoursesCatChange = function (cb) {
+            var allBox = document.getElementById('svlti-pillar-all');
+            if (!allBox) return;
             if (cb.checked) {
-                var allBox = document.getElementById('svlti-pillar-all');
-                if (allBox) allBox.checked = false;
-            } else {
-                var checked = document.querySelectorAll('#svlti-courses-filter-form input[name="pillar[]"]:checked');
-                if (checked.length === 0) {
-                    var allBox2 = document.getElementById('svlti-pillar-all');
-                    if (allBox2) allBox2.checked = true;
-                }
+                allBox.checked = false;
+            } else if (document.querySelectorAll('#svlti-courses-filter-form input[name="pillar[]"]:checked').length === 0) {
+                allBox.checked = true;
             }
         };
 
-        document.addEventListener('click', function (e) {
-            var wrap = document.querySelector('.svlti-courses-filter-wrap');
-            if (wrap && !wrap.contains(e.target)) {
-                var form = document.getElementById('svlti-courses-filter-form');
-                var btn = document.getElementById('svlti-courses-filter-btn');
-                if (form && !form.classList.contains('hidden')) {
-                    form.classList.add('hidden');
-                    if (btn) {
-                        btn.setAttribute('aria-expanded', 'false');
-                        var svg = btn.querySelector('svg');
-                        if (svg) svg.style.transform = '';
-                    }
-                }
+        // Escape closes the dropdown and puts focus back on its button.
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var p = panelParts();
+            if (p.panel && !p.panel.classList.contains('hidden')) {
+                e.preventDefault();
+                setOpen(false, true);
             }
         });
 
+        // Clicking outside closes it.
+        document.addEventListener('click', function (e) {
+            var wrap = document.querySelector('.svlti-courses-filter-wrap');
+            if (wrap && !wrap.contains(e.target)) setOpen(false, false);
+        });
     })();
 </script>
+
