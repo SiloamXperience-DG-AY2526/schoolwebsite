@@ -51,7 +51,7 @@ function svlti_settings_fields() {
 			'fields' => array(
 				'next_heading' => array( 'label' => __( '"What is Next" heading', 'svlti' ), 'type' => 'text' ),
 				'next_text'    => array( 'label' => __( '"What is Next" text', 'svlti' ), 'type' => 'textarea' ),
-				'next_button'  => array( 'label' => __( '"What is Next" button label', 'svlti' ), 'type' => 'text', 'help' => __( 'The button goes to the Donate payment link above.', 'svlti' ) ),
+				'next_button'  => array( 'label' => __( '"What is Next" button label', 'svlti' ), 'type' => 'text', 'help' => __( 'The button goes to the Events page and only shows once that page is published. Empty = "See Upcoming Events".', 'svlti' ) ),
 			),
 		),
 		'social'     => array(
