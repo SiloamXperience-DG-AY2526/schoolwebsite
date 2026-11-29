@@ -87,7 +87,7 @@
                 <div class="wp-block-buttons join-button flex justify-center lg:justify-start">
                     <!-- wp:button -->
                     <div class="wp-block-button hero-button cursor-pointer">
-                        <a href="/people/projects"
+                        <a href="/get-involved/volunteer"
                             class="wp-block-button__link">
                             Find out more
                         </a>

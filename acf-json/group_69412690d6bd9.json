@@ -217,9 +217,10 @@
         },
         {
             "key": "field_svlti_course_registration_status",
-            "label": "Registration Status",
+            "label": "Registration Status (old text, no longer shown)",
             "name": "course_registration_status",
             "type": "text",
+            "instructions": "Replaced by the Registration status dropdown below. Safe to leave empty.",
             "required": 0
         },
         {
@@ -284,6 +285,63 @@
             "name": "course_resources",
             "type": "textarea",
             "required": 0
+        },
+        {
+            "key": "field_svlti_registration_status",
+            "label": "Registration status",
+            "name": "registration_status",
+            "type": "select",
+            "instructions": "Open shows the Enroll button. Closed, Full and Coming soon hide the button and show the status instead.",
+            "required": 0,
+            "choices": {
+                "Open": "Open",
+                "Closed": "Closed",
+                "Full": "Full",
+                "Coming soon": "Coming soon"
+            },
+            "default_value": "Open",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0,
+            "return_format": "value"
+        },
+        {
+            "key": "field_svlti_registration_form_url",
+            "label": "Registration form link",
+            "name": "registration_form_url",
+            "type": "url",
+            "instructions": "Google Form link for this course. Leave empty to use the default course form from SVLTI Settings.",
+            "required": 0
+        },
+        {
+            "key": "field_svlti_registration_prefill_param",
+            "label": "Form course prefill parameter (optional)",
+            "name": "registration_prefill_param",
+            "type": "text",
+            "instructions": "Optional. To have the form fill in the course name automatically: in Google Forms choose the three-dot menu > Get pre-filled link, type any value into the course question, click Get link, and copy the part that looks like entry.123456789 from the link. Paste it here (for example entry.123456789). The course title is then passed into that question. Leave empty if unsure.",
+            "required": 0,
+            "placeholder": "entry.123456789"
+        },
+        {
+            "key": "field_svlti_next_intake",
+            "label": "Next intake",
+            "name": "next_intake",
+            "type": "date_picker",
+            "instructions": "Optional. Start date of the next intake. Hidden when empty.",
+            "required": 0,
+            "display_format": "d/m/Y",
+            "return_format": "Y-m-d",
+            "first_day": 1
+        },
+        {
+            "key": "field_svlti_places_left",
+            "label": "Places left",
+            "name": "places_left",
+            "type": "number",
+            "instructions": "Optional. Number of places still available. Hidden when empty.",
+            "required": 0,
+            "min": 0,
+            "step": 1
         }
     ],
     "location": [

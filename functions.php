@@ -1,4 +1,11 @@
 <?php
+require_once get_template_directory() . '/inc/courses.php';
+require_once get_template_directory() . '/inc/hub.php';
+require_once get_template_directory() . '/inc/site-setup.php';
+require_once get_template_directory() . '/inc/svlti-settings.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/language.php';
+
 // Register block pattern categories
 function svlti_register_pattern_categories() {
     register_block_pattern_category(
