@@ -101,14 +101,14 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
                     <?php endif; ?>
                     <nav class="ms-dialog__nav" aria-label="More milestones">
                         <?php if ($ms_prev) : ?>
-                        <button type="button" class="ms-dialog__step" data-ms-go="ms-dialog-<?php echo (int) $ms_prev; ?>">Previous: <?php echo esc_html(get_the_title($ms_prev)); ?></button>
+                        <button type="button" class="ms-dialog__step svlti-btn svlti-btn--secondary svlti-btn--sm" data-ms-go="ms-dialog-<?php echo (int) $ms_prev; ?>">Previous: <?php echo esc_html(get_the_title($ms_prev)); ?></button>
                         <?php else : ?>
-                        <button type="button" class="ms-dialog__step" disabled>Previous</button>
+                        <button type="button" class="ms-dialog__step svlti-btn svlti-btn--secondary svlti-btn--sm" disabled>Previous</button>
                         <?php endif; ?>
                         <?php if ($ms_next) : ?>
-                        <button type="button" class="ms-dialog__step" data-ms-go="ms-dialog-<?php echo (int) $ms_next; ?>">Next: <?php echo esc_html(get_the_title($ms_next)); ?></button>
+                        <button type="button" class="ms-dialog__step svlti-btn svlti-btn--secondary svlti-btn--sm" data-ms-go="ms-dialog-<?php echo (int) $ms_next; ?>">Next: <?php echo esc_html(get_the_title($ms_next)); ?></button>
                         <?php else : ?>
-                        <button type="button" class="ms-dialog__step" disabled>Next</button>
+                        <button type="button" class="ms-dialog__step svlti-btn svlti-btn--secondary svlti-btn--sm" disabled>Next</button>
                         <?php endif; ?>
                     </nav>
                 </div>

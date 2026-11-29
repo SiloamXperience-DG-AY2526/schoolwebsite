@@ -14,7 +14,7 @@ $intro   = function_exists( 'svlti_setting' ) ? svlti_setting( 'donate_intro' ) 
 if ( '' === $label ) {
 	$label = __( 'Donate', 'svlti' );
 }
-$btn = 'inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-medium bg-dark-green text-white hover:opacity-80 transition';
+$btn = 'svlti-btn svlti-btn--lg';
 ?>
 <!-- wp:html -->
 <div class="svlti-donate max-w-3xl">

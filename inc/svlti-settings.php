@@ -338,7 +338,7 @@ function svlti_render_map() {
 		// Without JS the <noscript> iframe shows instead of the button.
 		wp_enqueue_script( 'svlti-lazy-embed' );
 		printf(
-			'<div class="svlti-map-facade" data-svlti-embed><button type="button" class="svlti-map-facade__button" data-svlti-embed-load data-src="%1$s" data-title="%2$s" data-height="360" hidden>%3$s</button><noscript><iframe src="%1$s" title="%2$s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div><p><a href="%1$s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%4$s</a></p>%5$s',
+			'<div class="svlti-map-facade" data-svlti-embed><button type="button" class="svlti-map-facade__button svlti-btn" data-svlti-embed-load data-src="%1$s" data-title="%2$s" data-height="360" hidden>%3$s</button><noscript><iframe src="%1$s" title="%2$s" height="360" style="border:0;width:100%%" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript></div><p><a href="%1$s" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">%4$s</a></p>%5$s',
 			esc_url( $url ),
 			esc_attr__( 'Map to the school', 'svlti' ),
 			esc_html__( 'Show the map', 'svlti' ),

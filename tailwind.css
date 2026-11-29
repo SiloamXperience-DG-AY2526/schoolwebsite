@@ -6,6 +6,8 @@
    Tailwind text-* classes on a heading still win over these. (Fix from Asher, 5 Nov.) */
 @layer base {
   h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.2; }
+  h1, h2 { line-height: 1.1; letter-spacing: -0.02em; }
+  h3 { line-height: 1.15; letter-spacing: -0.01em; }
   h1 { font-size: var(--wp--preset--font-size--header-xxl); }
   h2 { font-size: var(--wp--preset--font-size--header-xl); }
   h3 { font-size: var(--wp--preset--font-size--header-lg); }

@@ -183,7 +183,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
 
             <div class="mt-auto flex justify-end">
               <a href="<?= esc_url($p['permalink']) ?>"
-                 class="inline-flex items-center justify-center px-5 py-2 rounded-md text-sm font-medium bg-[#247565] text-white hover:opacity-80 transition">
+                 class="svlti-btn svlti-btn--secondary svlti-btn--sm">
                 I’m interested
               </a>
             </div>

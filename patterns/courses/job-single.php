@@ -137,7 +137,7 @@ endif;
     <?php if ($apply_url) : ?>
     <div class="shrink-0 self-end">
       <a href="<?= esc_url($apply_url) ?>"
-         class="inline-flex items-center justify-center px-8 py-3 rounded-lg text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+         class="svlti-btn">
         Apply
       </a>
     </div>
