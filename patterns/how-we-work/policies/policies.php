@@ -58,7 +58,7 @@
 
         <!-- wp:image {"sizeSlug":"large","className":"md:w-1/2 shadow-md"} -->
         <figure class="wp-block-image policy-img md:w-1/2 shadow-md ml-auto">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/policy-1.png" alt="Teacher helping students" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/policy-1.webp" alt="Teacher helping students" />
         </figure>
         <!-- /wp:image -->
 
@@ -71,7 +71,7 @@
 
         <!-- wp:image {"sizeSlug":"large","className":"md:w-1/2 shadow-md"} -->
         <figure class="wp-block-image policy-img md:w-1/2 shadow-md ml-auto">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/uniform.png" alt="Teacher helping students" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/uniform.webp" alt="Teacher helping students" />
         </figure>
         <!-- /wp:image -->
 
@@ -138,7 +138,7 @@
 
         <!-- wp:image {"sizeSlug":"large","className":"policy-img md:w-1/2 shadow-md"} -->
         <figure class="wp-block-image policy-img size-large md:w-1/2 shadow-md ml-auto">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/inclusion.png" alt="Teacher helping students" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/inclusion.webp" alt="Teacher helping students" />
         </figure>
         <!-- /wp:image -->
 
@@ -151,7 +151,7 @@
 
         <!-- wp:image {"sizeSlug":"large","className":"policy-img md:w-1/2 shadow-md"} -->
         <figure class="wp-block-image policy-img size-large md:w-1/2 shadow-md ml-auto overflow-hidden">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/behaviour.png" alt="Teacher helping students" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/behaviour.webp" alt="Teacher helping students" />
         </figure>
         <!-- /wp:image -->
 
@@ -219,7 +219,7 @@
 
         <!-- wp:image {"sizeSlug":"large","className":"md:w-1/2 shadow-md"} -->
         <figure class="wp-block-image policy-img size-large md:w-1/2 shadow-md ml-auto">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/homework.png" alt="Teacher helping students" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/homework.webp" alt="Teacher helping students" />
         </figure>
         <!-- /wp:image -->
 

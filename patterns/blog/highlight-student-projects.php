@@ -56,7 +56,7 @@
 
         <!-- wp:image {"className":"w-2/3 h-full object-cover rounded-xl"} -->
         <figure class="wp-block-image h-full object-cover rounded-xl">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/student-project.png" alt="Farm" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/student-project.webp" alt="Farm" />
         </figure>
         <!-- /wp:image -->
 

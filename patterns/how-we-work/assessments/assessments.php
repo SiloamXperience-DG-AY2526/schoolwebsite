@@ -15,12 +15,12 @@
         <!-- wp:group {"className":"max-w-3xl","layout":{"type":"flex"}} -->
         <div class="wp-block-group flex-col items-end p-12 w-2/3 2xl:w-1/2 ml-auto">
 
-            <!-- wp:heading {"className":"text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] font-semibold mb-6"} -->
-            <h2 class="wp-block-heading text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] text-right font-semibold mb-6">
+            <!-- wp:heading {"level":1,"className":"text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] font-semibold mb-6"} -->
+            <h1 class="wp-block-heading text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] text-right font-semibold mb-6">
                 <span class="text-dark-green drop-shadow">Assessments</span>
                 <span class="drop-shadow text-white">&amp;</span>
                 <span class="text-dark-green drop-shadow"> Progression</span>
-            </h2>
+            </h1>
             <!-- /wp:heading -->
 
             <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed"} -->
@@ -38,7 +38,7 @@
     <!-- wp:image {"sizeSlug":"large","className":"absolute -top-4 left-4 w-[10rem] lg:w-[18rem] xl:w-[22rem] 2xl:w-[30rem] shadow-lg z-10"} -->
     <figure class="wp-block-image corner-images size-medium absolute -top-4 left-4 w-[10rem] lg:w-[18rem] xl:w-[22rem] 2xl:w-[30rem] shadow-lg z-10">
         <img
-            src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/assessment.png"
+            src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/assessment.webp"
             alt="Children in classroom" />
     </figure>
     <!-- /wp:image -->

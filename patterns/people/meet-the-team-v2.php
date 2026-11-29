@@ -3,6 +3,7 @@
  * Title: Meet the Team Grid
  * Slug: svlti/meet-the-team-v2
  */
+wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
 ?>
 
 <!-- wp:group {"className":"py-12 sm:py-16 lg:py-20","layout":{"type":"constrained"}} -->
