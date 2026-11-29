@@ -39,7 +39,7 @@
                 <div class="wp-block-buttons">
                     <!-- wp:button {"className":"join-button"} -->
                     <div class="wp-block-button join-button cursor-pointer 2xl:text-xl">
-                        <a href="/projects" class="wp-block-button__link">
+                        <a href="/get-involved/volunteer" class="wp-block-button__link">
                             Join us
                         </a>
                     </div>

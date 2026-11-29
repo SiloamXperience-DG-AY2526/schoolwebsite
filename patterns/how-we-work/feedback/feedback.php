@@ -186,7 +186,7 @@
         <div class="wp-block-buttons">
             <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
             <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
-                <a class="wp-block-button__link wp-element-button" href="/how-we-work/feedback-form"> Give feedback </a>
+                <a class="wp-block-button__link wp-element-button" href="/contact/general-inquiries"> Give feedback </a>
             </div>
             <!-- /wp:button -->
         </div>
@@ -197,4 +197,4 @@
 
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:group -->

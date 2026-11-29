@@ -1,4 +1,6 @@
 <?php
+require_once get_template_directory() . '/inc/site-setup.php';
+
 // Register block pattern categories
 function svlti_register_pattern_categories() {
     register_block_pattern_category(

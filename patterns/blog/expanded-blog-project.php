@@ -29,7 +29,7 @@
 
         <!-- wp:image {"className":"w-[22px] absolute left-4 top-4"} -->
         <figure class="wp-block-image w-[22px] absolute left-4 top-4">
-            <a href="/blog/highlights">
+            <a href="/resources/news">
                 <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/chevron.png" alt="chevron" />
             </a>
         </figure>
