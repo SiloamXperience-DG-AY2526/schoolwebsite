@@ -146,9 +146,9 @@ $jobs_q = new WP_Query($args);
               <?php endif; ?>
             </div>
 
-            <h3 class="text-xl font-bold leading-snug">
+            <h2 class="text-xl font-bold leading-snug">
               <?= esc_html(get_the_title($id)) ?>
-            </h3>
+            </h2>
           </div>
 
           <p class="text-sm text-gray-600 mb-5">

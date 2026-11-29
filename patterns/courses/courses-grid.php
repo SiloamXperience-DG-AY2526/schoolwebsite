@@ -151,7 +151,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 <div class="wp-block-group w-full py-8">
 
     <!-- wp:html -->
-    <h1 class="text-3xl md:text-4xl font-bold text-[#2b8c77] mb-6">Courses</h1>
+    <h1 class="text-3xl md:text-4xl font-bold text-[#247565] mb-6">Courses</h1>
 
     <form id="svlti-courses-filter-form" class="svlti-courses-controls mb-8 w-full" method="get" action="<?= esc_url($form_action) ?>" role="search" aria-label="Search and filter courses">
         <?php foreach ($catalogue_args as $key => $value): ?>

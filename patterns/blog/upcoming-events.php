@@ -80,7 +80,7 @@
     <!-- wp:html -->
     <?php foreach ($event_sections as $section_title => $events) : ?>
         <div class="wp-block-group mb-12">
-            <h3 class="mb-6 section-title" style="color: <?= $section_title === 'All Events' ? '#2CA585' : '#207860' ?>">
+            <h3 class="mb-6 section-title" style="color: <?= $section_title === 'All Events' ? '#207860' : '#207860' ?>">
                 <?= esc_html($section_title) ?>
             </h3>
 

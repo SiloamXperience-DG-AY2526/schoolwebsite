@@ -112,7 +112,7 @@ $ev_past     = svlti_events_query('past', $ev_type, 6);
 $ev_base     = remove_query_arg(['paged', 'type']);
 $ev_chip     = function (bool $active) {
     return 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border no-underline '
-        . ($active ? 'bg-[#2b8c77] text-white border-[#2b8c77]' : 'bg-white text-dark-green border-dark-green hover:bg-gray-50');
+        . ($active ? 'bg-[#247565] text-white border-[#247565]' : 'bg-white text-dark-green border-dark-green hover:bg-gray-50');
 };
 ?>
 

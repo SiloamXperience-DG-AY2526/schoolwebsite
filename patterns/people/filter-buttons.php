@@ -37,8 +37,8 @@
     }
 
     .svlti-filter-pill.is-active {
-        background-color: #2b8c77 !important;
-        border-color: #2b8c77 !important;
+        background-color: #247565 !important;
+        border-color: #247565 !important;
         color: #ffffff !important;
         box-shadow: 0 2px 8px rgba(43, 140, 119, 0.25);
     }

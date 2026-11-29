@@ -20,7 +20,7 @@ module.exports = {
         "light-green": "var(--wp--preset--color--light-green)",
         "light-blue": "var(--wp--preset--color--light-blue)",
         white: "var(--wp--preset--color--white)",
-        accent: "#1C8A6A",
+        accent: "#1D715A",
         eucalyptus: {
           70: "#7EDDC3",
           80: "#5AD3B3",
