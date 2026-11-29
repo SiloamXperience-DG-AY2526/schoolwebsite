@@ -1533,3 +1533,30 @@ html.svlti-dialog-open {
 .svlti-status-closed { background: #e5e7eb; color: #111827; }
 .svlti-status-full { background: #fef3c7; color: #78350f; }
 .svlti-status-soon { background: #dbeafe; color: #1e3a8a; }
+
+/* Language switcher (header bar + phone menu panel) */
+.svlti-lang { display: inline-flex; align-items: center; gap: 6px; }
+.svlti-lang__label { display: inline-flex; align-items: center; }
+.svlti-lang__select {
+    min-height: 40px;
+    max-width: 9.5rem;
+    padding: 6px 8px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+}
+.svlti-lang__select:focus-visible { outline: 3px solid var(--wp--preset--color--eucalyptus-110, #207860); outline-offset: 2px; }
+.svlti-lang--menu { display: none; }
+/* Google's own banner and tooltip would shift the layout */
+.skiptranslate iframe.goog-te-banner-frame, body > .skiptranslate { display: none !important; }
+body { top: 0 !important; }
+@media (max-width: 767px) {
+    .svlti-lang-in-menu .site-header__actions .svlti-lang { display: none; }
+    .svlti-lang-in-menu .wp-block-navigation__responsive-container.is-menu-open .svlti-lang--menu {
+        display: inline-flex;
+        margin: 24px;
+    }
+}
