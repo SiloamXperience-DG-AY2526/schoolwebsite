@@ -35,10 +35,17 @@ const browser = await chromium.launch();
 
 async function open(path, width = 1280) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
-  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(`${path} @${width}: ${m.text()}`); });
-  page.on('pageerror', (e) => consoleErrors.push(`${path} @${width}: ${e.message}`));
+  // Errors are buffered until the page is known to exist, so skipped (404) optional
+  // pages don't count as console errors.
+  const pending = [];
+  let live = false;
+  const log = (msg) => (live ? consoleErrors : pending).push(`${path} @${width}: ${msg}`);
+  page.on('console', (m) => { if (m.type() === 'error') log(m.text()); });
+  page.on('pageerror', (e) => log(e.message));
   const res = await page.goto(base + path, { waitUntil: 'load' });
   if (!res || res.status() !== 200) { await page.close(); return null; }
+  live = true;
+  consoleErrors.push(...pending);
   return page;
 }
 
