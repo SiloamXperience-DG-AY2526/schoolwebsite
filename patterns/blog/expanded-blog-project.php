@@ -29,7 +29,7 @@
 
         <!-- wp:image {"className":"w-[22px] absolute left-4 top-4"} -->
         <figure class="wp-block-image w-[22px] absolute left-4 top-4">
-            <a href="/resources/news">
+            <a href="/resources/news" aria-label="Back to news">
                 <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/chevron.png" alt="" aria-hidden="true" />
             </a>
         </figure>
