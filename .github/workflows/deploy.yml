@@ -3,7 +3,7 @@ name: Deploy SVLTI Website
 # Manual only. GitHub Actions is OFF for this repo; enabling it is Rohan's decision.
 # Once enabled, run it from Actions > Deploy SVLTI Website > Run workflow. Leave
 # "dry_run" ticked the first time: rsync then lists what it WOULD upload and delete
-# without changing the server. See docs/DEPLOY.md.
+# without changing the server. (docs/DEPLOY.md, the full runbook, is added by the E08 docs PR.)
 #
 # There is deliberately no `push:` trigger, so merging to master never deploys by
 # itself. To deploy on every merge later, add under `on:`
