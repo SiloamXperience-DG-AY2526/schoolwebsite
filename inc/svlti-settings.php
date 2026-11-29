@@ -298,10 +298,12 @@ function svlti_render_form( $key, $link_label = '' ) {
 	$embed = svlti_google_form_embed_url( $value );
 	if ( $embed ) {
 		printf(
-			'<div class="svlti-form"><iframe src="%s" title="%s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%s</iframe></div>',
+			'<div class="svlti-form"><iframe src="%s" title="%s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%s</iframe><p><a class="underline" href="%s" target="_blank" rel="noopener noreferrer">%s</a></p></div>',
 			esc_url( $embed ),
 			esc_attr__( 'Form', 'svlti' ),
-			esc_html__( 'Loading form...', 'svlti' )
+			esc_html__( 'Loading form...', 'svlti' ),
+			esc_url( $value ),
+			esc_html__( 'Open in new tab', 'svlti' )
 		);
 		return true;
 	}
