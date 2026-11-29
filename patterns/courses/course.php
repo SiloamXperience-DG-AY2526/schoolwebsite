@@ -91,7 +91,7 @@ $tabs = [
 
   <!-- Back arrow -->
   <div class="wp-block-group absolute left-4 top-4 w-[22px] z-20">
-    <a href="<?php echo esc_url($courses_index_url); ?>" class="block" aria-label="Back to courses">
+    <a href="<?php echo esc_url($courses_index_url); ?>" class="svlti-back-link" aria-label="Back to courses">
       <svg xmlns="http://www.w3.org/2000/svg" width="9" height="16" viewBox="0 0 9 16" fill="none">
         <path d="M8 15L1 8L8 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
