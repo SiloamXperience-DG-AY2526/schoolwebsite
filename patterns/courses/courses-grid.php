@@ -322,7 +322,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 
                         <div class="mt-auto">
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="block text-center bg-[#2b8c77] text-white text-sm font-medium rounded-md py-2 hover:bg-[#247565] transition-colors">
+                                class="block text-center bg-[#247565] text-white text-sm font-medium rounded-md py-2 hover:bg-[#1a604d] transition-colors">
                                 View course details
                             </a>
                         </div>
