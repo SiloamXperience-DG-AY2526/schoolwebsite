@@ -14,7 +14,7 @@ if (!$post_id) {
     return;
 }
 
-$author_name = get_field('author', $post_id);
+$author_name = svlti_field('author', $post_id);
 if (!$author_name) {
     $author_id = get_post_field('post_author', $post_id);
     $author_name = get_the_author_meta('display_name', $author_id);

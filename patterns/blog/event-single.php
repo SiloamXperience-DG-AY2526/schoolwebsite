@@ -8,9 +8,9 @@
 defined('ABSPATH') || exit;
 
 $post_id = get_queried_object_id();
-$start_raw = $post_id ? get_field('event_start', $post_id, false) : '';
-$end_raw   = $post_id ? get_field('event_end', $post_id, false) : '';
-$location  = $post_id ? get_field('event_location', $post_id) : '';
+$start_raw = $post_id ? svlti_field('event_start', $post_id, false) : '';
+$end_raw   = $post_id ? svlti_field('event_end', $post_id, false) : '';
+$location  = $post_id ? svlti_field('event_location', $post_id) : '';
 $start_ts  = $start_raw ? strtotime($start_raw) : 0;
 $end_ts    = $end_raw ? strtotime($end_raw) : 0;
 $when = '';

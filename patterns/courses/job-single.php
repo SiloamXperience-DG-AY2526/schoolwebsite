@@ -14,22 +14,19 @@ if (!$post_id) {
 $job_title    = get_the_title($post_id);
 $job_content  = apply_filters('the_content', get_post_field('post_content', $post_id));
 
-$excerpt      = get_field('excerpt', $post_id);
-$location     = get_field('location', $post_id);
-$salary       = get_field('salary', $post_id);
+$excerpt      = svlti_field('excerpt', $post_id);
+$location     = svlti_field('location', $post_id);
+$salary       = svlti_field('salary', $post_id);
 
-$dur1         = get_field('duration_pt_1', $post_id);
-$dur2         = get_field('duration_pt_2', $post_id);
+$dur1         = svlti_field('duration_pt_1', $post_id);
+$dur2         = svlti_field('duration_pt_2', $post_id);
 $duration     = trim((string) $dur1 . ' ' . (string) $dur2);
 
-$company_name = get_field('company_name', $post_id);
-$company_logo = function_exists('get_field') ? get_field('company_logo', $post_id) : null;
+$company_name = svlti_field('company_name', $post_id);
+$company_logo = svlti_field('company_logo', $post_id);
 
 // optional (if you add it later)
-$apply_url = '';
-if (function_exists('get_field')) {
-  $apply_url = (string) (get_field('apply_url', $post_id) ?: get_field('application_link', $post_id) ?: '');
-}
+$apply_url = (string) (svlti_field('apply_url', $post_id) ?: svlti_field('application_link', $post_id) ?: '');
 
 $logo_html = '';
 if (is_array($company_logo) && !empty($company_logo['ID'])) {

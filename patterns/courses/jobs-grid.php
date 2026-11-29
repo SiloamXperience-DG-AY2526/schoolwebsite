@@ -129,12 +129,12 @@ $jobs_q = new WP_Query($args);
         $id = get_the_ID();
 
         // ACF fields for card
-        $company   = get_field('company_name', $id);
-        $dur_val   = get_field('duration_pt_1', $id);
-        $dur_unit  = get_field('duration_pt_2', $id);
+        $company   = svlti_field('company_name', $id);
+        $dur_val   = svlti_field('duration_pt_1', $id);
+        $dur_unit  = svlti_field('duration_pt_2', $id);
         $duration  = trim((string) $dur_val . ' ' . (string) $dur_unit); // combine
-        $salary    = get_field('salary', $id);
-        $location  = get_field('location', $id);
+        $salary    = svlti_field('salary', $id);
+        $location  = svlti_field('location', $id);
         $loc_terms = get_the_terms($id, SVLTI_TAX_LOCATION);
         $loc_name  = (!is_wp_error($loc_terms) && !empty($loc_terms)) ? $loc_terms[0]->name : '';
       ?>

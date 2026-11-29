@@ -16,28 +16,28 @@ if (!$post_id) {
 }
 
 // ACF & WP fields
-$title = get_field('course_title', $post_id) ?: get_the_title($post_id); // unused
+$title = svlti_field('course_title', $post_id) ?: get_the_title($post_id); // unused
 $post_title = get_the_title($post_id);
 
 
-$cert    = get_field('certification', $post_id);
-$excerpt = get_field('excerpt', $post_id); // unused
+$cert    = svlti_field('certification', $post_id);
+$excerpt = svlti_field('excerpt', $post_id); // unused
 $content = get_post_field('post_content', $post_id);
-$prereq  = get_field('prerequisites', $post_id);
+$prereq  = svlti_field('prerequisites', $post_id);
 
-$dur1 = get_field('duration_pt_1', $post_id);
-$dur2 = get_field('duration_pt_2', $post_id);
+$dur1 = svlti_field('duration_pt_1', $post_id);
+$dur2 = svlti_field('duration_pt_2', $post_id);
 $duration = trim((string)$dur1 . ' ' . (string)$dur2);
 
-$learning_mode = get_field('learning_mode', $post_id);
-$assessment    = get_field('assessment_type', $post_id);
+$learning_mode = svlti_field('learning_mode', $post_id);
+$assessment    = svlti_field('assessment_type', $post_id);
 
-$next_intake_raw = get_field('next_intake', $post_id);
+$next_intake_raw = svlti_field('next_intake', $post_id);
 $next_intake = $next_intake_raw ? date_i18n(get_option('date_format'), strtotime((string) $next_intake_raw)) : '';
-$places_left = get_field('places_left', $post_id);
+$places_left = svlti_field('places_left', $post_id);
 
 // ACF file field can return array OR URL depending on your setting
-$brochure_file = get_field('brochure_file', $post_id);
+$brochure_file = svlti_field('brochure_file', $post_id);
 $brochure_url = '';
 if (is_array($brochure_file) && !empty($brochure_file['url'])) {
   $brochure_url = $brochure_file['url'];
@@ -65,18 +65,18 @@ $courses_page = get_page_by_path('courses');
 $courses_index_url = $courses_page ? get_permalink($courses_page) : home_url('/curriculum/courses/');
 $summary = [
   'Registration status' => svlti_course_status($post_id) === 'Open' ? svlti_course_status_label($post_id) : '',
-  'Schedule' => get_field('course_schedule', $post_id),
-  'Location' => get_field('course_location', $post_id),
-  'Availability' => get_field('course_availability', $post_id),
+  'Schedule' => svlti_field('course_schedule', $post_id),
+  'Location' => svlti_field('course_location', $post_id),
+  'Availability' => svlti_field('course_availability', $post_id),
   'Next intake' => $next_intake,
   'Places left' => ($places_left === '' || $places_left === null || $places_left === false) ? '' : (string) $places_left,
-  'Fees' => get_field('course_fees', $post_id),
+  'Fees' => svlti_field('course_fees', $post_id),
 ];
 $tabs = [
   'about' => ['About', $content ? apply_filters('the_content', $content) : ''],
-  'topics' => ['Course Topics', get_field('course_topics', $post_id)],
-  'assessment' => ['Assessment', get_field('course_assessment_details', $post_id)],
-  'resources' => ['Learning Resources', get_field('course_resources', $post_id)],
+  'topics' => ['Course Topics', svlti_field('course_topics', $post_id)],
+  'assessment' => ['Assessment', svlti_field('course_assessment_details', $post_id)],
+  'resources' => ['Learning Resources', svlti_field('course_resources', $post_id)],
 ];
 ?>
 
@@ -178,7 +178,7 @@ $tabs = [
       <?php endif; ?>
       <?php if ($id === 'about') : ?>
         <?php foreach (['course_outcomes' => 'What You’ll Learn', 'course_skills' => 'Skills You’ll Gain'] as $field => $heading) :
-          $value = get_field($field, $post_id);
+          $value = svlti_field($field, $post_id);
           if (!$value) continue; ?>
           <h3 class="font-bold mt-4"><?php echo esc_html($heading); ?></h3>
           <?php echo wpautop(esc_html($value)); ?>

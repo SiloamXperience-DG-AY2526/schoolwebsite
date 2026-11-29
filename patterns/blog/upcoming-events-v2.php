@@ -49,9 +49,9 @@ if (!function_exists('svlti_events_query')) {
 if (!function_exists('svlti_format_event_card_data')) {
     function svlti_format_event_card_data($post_id)
     {
-        $start_raw = get_field('event_start', $post_id, false);
-        $end_raw   = get_field('event_end', $post_id, false);
-        $loc       = get_field('event_location', $post_id);
+        $start_raw = svlti_field('event_start', $post_id, false);
+        $end_raw   = svlti_field('event_end', $post_id, false);
+        $loc       = svlti_field('event_location', $post_id);
 
         $start_ts = $start_raw ? strtotime($start_raw) : 0;
         $end_ts   = $end_raw ? strtotime($end_raw) : 0;

@@ -70,7 +70,7 @@ if (!function_exists('svlti_project_card_data')) {
     $title = get_the_title($post_id);
 
     // Prefer an ACF excerpt field if you have one; fallback to WP excerpt / trimmed content
-    $acf_excerpt = function_exists('get_field') ? get_field('excerpt', $post_id) : '';
+    $acf_excerpt = svlti_field('excerpt', $post_id);
     $excerpt = $acf_excerpt ?: get_the_excerpt($post_id);
     if (!$excerpt) {
       $excerpt = wp_trim_words(wp_strip_all_tags(get_post_field('post_content', $post_id)), 22);

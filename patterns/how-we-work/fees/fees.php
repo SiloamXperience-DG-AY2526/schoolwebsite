@@ -10,8 +10,9 @@ defined('ABSPATH') || exit;
 $page_id = get_queried_object_id();
 $rows = function ($name, $required_keys) use ($page_id) {
     $out = [];
-    $data = function_exists('get_field') ? get_field($name, $page_id) : [];
+    $data = svlti_field($name, $page_id);
     foreach ((array) $data as $row) {
+        if (!is_array($row)) continue; // e.g. ACF inactive: raw meta is a row count
         foreach ($required_keys as $k) {
             if (trim((string) ($row[$k] ?? '')) === '') continue 2;
         }
