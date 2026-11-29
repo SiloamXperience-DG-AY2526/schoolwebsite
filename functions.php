@@ -102,6 +102,34 @@ function svlti_team_modal_script() {
 }
 add_action('wp_enqueue_scripts', 'svlti_team_modal_script');
 
+/**
+ * Feature scripts in assets/js/, registered once (deferred, versioned by file time).
+ * Patterns enqueue the handle they need with wp_enqueue_script(), so a script only
+ * loads on pages that show its feature. Block templates (.html) can't, so those are
+ * enqueued here by page.
+ */
+function svlti_feature_scripts() {
+  $scripts = array(
+    'svlti-filter-dropdown' => 'filter-dropdown.js', // patterns/courses/courses-grid.php, patterns/blog/highlight-buttons.php
+    'svlti-pill-filter'     => 'pill-filter.js',     // patterns/people/filter-buttons.php
+    'svlti-course-tabs'     => 'course-tabs.js',     // patterns/courses/course.php
+    'svlti-guiding'         => 'guiding.js',         // templates/page-guiding.html
+  );
+  foreach ($scripts as $handle => $file) {
+    wp_register_script(
+      $handle,
+      get_template_directory_uri() . '/assets/js/' . $file,
+      array(),
+      filemtime(get_template_directory() . '/assets/js/' . $file),
+      array('in_footer' => true, 'strategy' => 'defer')
+    );
+  }
+  if (is_page('guiding')) {
+    wp_enqueue_script('svlti-guiding');
+  }
+}
+add_action('wp_enqueue_scripts', 'svlti_feature_scripts');
+
 // Milestones: end year cannot be earlier than start year
 add_filter('acf/validate_value/name=end_year', function ($valid, $value, $field, $input_name) {
   if ($valid !== true || $value === '' || $value === null) {

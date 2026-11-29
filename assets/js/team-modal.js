@@ -12,7 +12,8 @@ document.addEventListener('click', function (e) {
 
   var closer = e.target.closest('[data-team-close]');
   if (closer) {
-    closer.closest('dialog').close();
+    var box = closer.closest('dialog');
+    if (box) box.close();
     return;
   }
 

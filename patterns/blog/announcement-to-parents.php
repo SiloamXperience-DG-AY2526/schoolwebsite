@@ -42,51 +42,10 @@ defined('ABSPATH') || exit;
     ?>
 
 
-    <div class="accordion-container space-y-4 w-full flex flex-col items-start">
-        <?php foreach ($announcements as $announcement): ?>
-            <div class="accordion-item border-b-2 border-eucalyptus-120 overflow-hidden w-full transition-colors duration-300">
-                <button class="accordion-toggle w-full text-left font-semibold text-lg py-4 px-6 flex justify-between items-center text-black">
-                    <?php echo esc_html($announcement['title']); ?>
-                    <span class="icon text-2xl leading-none">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-                            <path d="M18 23.1L9 14.1L11.1 12L18 18.9L24.9 12L27 14.1L18 23.1Z" fill="#1D1B20" />
-                        </svg>
-                    </span>
-                </button>
-                <div class="accordion-content hidden px-6 py-5 text-eucalyptus-120">
-                    <?php echo esc_html($announcement['content']); ?>
-                </div>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-
-
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const accordions = document.querySelectorAll(".accordion-toggle");
-
-            accordions.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const content = btn.nextElementSibling;
-                    const parent = btn.parentElement;
-                    const icon = btn.querySelector(".icon");
-                    const expanded = !content.classList.contains("hidden");
-
-                    document.querySelectorAll(".accordion-content").forEach(el => el.classList.add("hidden"));
-                    document.querySelectorAll(".icon").forEach(i => i.classList.remove("rotate-180"));
-                    document.querySelectorAll(".accordion-toggle").forEach(t => t.classList.remove("text-white"));
-
-                    if (!expanded) {
-                        content.classList.remove("hidden");
-                        btn.classList.add("text-black");
-                        icon.classList.add("rotate-180")
-                    }
-                });
-            });
-        });
-    </script>
+    <?php
+    // Shared accordion (functions.php + assets/js/accordion.js).
+    svlti_accordion(array_map(fn($a) => [$a['title'], $a['content']], $announcements), 'svlti-announcements', 2);
+    ?>
     <!-- /wp:html -->
 
 </div>

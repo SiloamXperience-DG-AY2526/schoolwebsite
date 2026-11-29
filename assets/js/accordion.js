@@ -3,7 +3,8 @@
 (function () {
   function setOpen(button, open) {
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
-    button.closest('[data-svlti-acc-item]').classList.toggle('is-open', open);
+    var item = button.closest('[data-svlti-acc-item]');
+    if (item) item.classList.toggle('is-open', open);
     var panel = document.getElementById(button.getAttribute('aria-controls'));
     if (panel) panel.hidden = !open;
   }
@@ -12,6 +13,7 @@
     var button = e.target.closest('.svlti-acc__toggle');
     if (!button) return;
     var accordion = button.closest('[data-svlti-accordion]');
+    if (!accordion) return;
     var wasOpen = button.getAttribute('aria-expanded') === 'true';
     accordion.querySelectorAll('.svlti-acc__toggle[aria-expanded="true"]').forEach(function (b) {
       setOpen(b, false);
@@ -25,6 +27,7 @@
     if (!input) return;
     var targetId = input.getAttribute('data-svlti-acc-search');
     var accordion = document.getElementById(targetId);
+    if (!accordion) return;
     var status = document.getElementById(targetId + '-status');
     var query = input.value.trim().toLowerCase();
     var matches = 0;

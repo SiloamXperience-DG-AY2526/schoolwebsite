@@ -7,6 +7,8 @@
 
 defined('ABSPATH') || exit;
 
+wp_enqueue_script('svlti-filter-dropdown'); // filter panel (assets/js/filter-dropdown.js)
+
 
 const SVLTI_COURSE_POST_TYPE = 'course';
 const SVLTI_PILLAR_TAXONOMY = 'course-pillar';
@@ -168,10 +170,9 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                 value="<?= esc_attr($keyword) ?>" placeholder="Search courses">
             <button type="submit" class="svlti-courses-submit">Search</button>
 
-            <div class="svlti-courses-filter-wrap">
+            <div class="svlti-courses-filter-wrap" data-svlti-filter>
                 <button type="button" class="custom-filter-btn px-4 svlti-courses-filter-btn" aria-expanded="false"
-                    aria-controls="svlti-courses-filter-panel" id="svlti-courses-filter-btn"
-                    onclick="svltiCoursesToggleFilter(this)">
+                    aria-controls="svlti-courses-filter-panel" id="svlti-courses-filter-btn" data-svlti-filter-toggle>
                     <?= esc_html($filter_label) ?>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                         style="width:14px;height:14px;margin-left:8px;transition:transform 0.2s;" aria-hidden="true">
@@ -181,7 +182,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                     </svg>
                 </button>
 
-                <div id="svlti-courses-filter-panel" class="svlti-filter-dropdown hidden">
+                <div id="svlti-courses-filter-panel" class="svlti-filter-dropdown hidden" data-svlti-filter-panel>
                     <div class="svlti-filter-fields">
                         <label for="svlti-course-duration">Duration</label>
                         <select id="svlti-course-duration" name="course_duration">
@@ -203,7 +204,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                         <legend>Subject area</legend>
                         <label class="svlti-filter-item">
                             <input type="checkbox" name="svlti_all_pillars" id="svlti-pillar-all" value="1"
-                                onchange="svltiCoursesSelectAll(this)" <?php checked(empty($current_pillars)); ?>>
+                                data-svlti-filter-all <?php checked(empty($current_pillars)); ?>>
                             <span>All subject areas</span>
                         </label>
                         <?php if (!is_wp_error($pillar_terms) && !empty($pillar_terms)): ?>
@@ -212,7 +213,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                                 ?>
                                 <label class="svlti-filter-item">
                                     <input type="checkbox" name="pillar[]" value="<?= esc_attr($term->slug) ?>"
-                                        onchange="svltICoursesCatChange(this)" <?php checked($checked); ?>>
+                                        data-svlti-filter-option <?php checked($checked); ?>>
                                     <span><?= esc_html($term->name) ?></span>
                                 </label>
                             <?php endforeach; ?>
@@ -354,63 +355,4 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 </div>
 <!-- /wp:group -->
 
-<script>
-    (function () {
-        function panelParts() {
-            return {
-                panel: document.getElementById('svlti-courses-filter-panel'),
-                btn: document.getElementById('svlti-courses-filter-btn')
-            };
-        }
-
-        function setOpen(open, returnFocus) {
-            var p = panelParts();
-            if (!p.panel || !p.btn) return;
-            p.panel.classList.toggle('hidden', !open);
-            p.btn.setAttribute('aria-expanded', String(open));
-            var svg = p.btn.querySelector('svg');
-            if (svg) svg.style.transform = open ? 'rotate(180deg)' : '';
-            if (!open && returnFocus) p.btn.focus();
-        }
-
-        window.svltiCoursesToggleFilter = function (btn) {
-            setOpen(btn.getAttribute('aria-expanded') !== 'true', false);
-        };
-
-        window.svltiCoursesSelectAll = function (allBox) {
-            if (allBox.checked) {
-                document.querySelectorAll('#svlti-courses-filter-form input[name="pillar[]"]')
-                    .forEach(function (cb) { cb.checked = false; });
-            } else if (!document.querySelector('#svlti-courses-filter-form input[name="pillar[]"]:checked')) {
-                allBox.checked = true;
-            }
-        };
-
-        window.svltICoursesCatChange = function (cb) {
-            var allBox = document.getElementById('svlti-pillar-all');
-            if (!allBox) return;
-            if (cb.checked) {
-                allBox.checked = false;
-            } else if (document.querySelectorAll('#svlti-courses-filter-form input[name="pillar[]"]:checked').length === 0) {
-                allBox.checked = true;
-            }
-        };
-
-        // Escape closes the dropdown and puts focus back on its button.
-        document.addEventListener('keydown', function (e) {
-            if (e.key !== 'Escape') return;
-            var p = panelParts();
-            if (p.panel && !p.panel.classList.contains('hidden')) {
-                e.preventDefault();
-                setOpen(false, true);
-            }
-        });
-
-        // Clicking outside closes it.
-        document.addEventListener('click', function (e) {
-            var wrap = document.querySelector('.svlti-courses-filter-wrap');
-            if (wrap && !wrap.contains(e.target)) setOpen(false, false);
-        });
-    })();
-</script>
 
