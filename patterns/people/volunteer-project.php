@@ -123,8 +123,8 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
 
         <!-- wp:buttons {"className":"self-end"} -->
         <div class="wp-block-buttons self-end">
-            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
-            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
+            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
+            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
                 <a class="wp-block-button__link wp-element-button">I want to Volunteer</a>
             </div>
             <!-- /wp:button -->
