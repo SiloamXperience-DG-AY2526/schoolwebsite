@@ -16,6 +16,8 @@ require_once get_template_directory() . '/inc/hub.php';
 require_once get_template_directory() . '/inc/site-setup.php';
 require_once get_template_directory() . '/inc/svlti-settings.php';
 require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/schema.php';
+require_once get_template_directory() . '/inc/privacy.php';
 require_once get_template_directory() . '/inc/language.php';
 require_once get_template_directory() . '/inc/performance.php';
 
@@ -369,6 +371,40 @@ function svlti_kses_dialog_tags() {
   ));
   $tags['img'] = array_merge(isset($tags['img']) ? $tags['img'] : array(), svlti_kses_image_tags()['img']);
   return $tags;
+}
+
+/**
+ * Friendly empty state for a listing: one sentence and (when a URL is given) one link, so a listing
+ * never leaves a blank area. Everything is escaped here.
+ *
+ * @param string $message    Sentence shown to visitors.
+ * @param string $link_url   Where the link goes ('' = no link).
+ * @param string $link_label Link text.
+ * @param string $class      Extra classes (e.g. a grid column span).
+ */
+function svlti_empty_state($message, $link_url = '', $link_label = '', $class = '') {
+  $html = '<div class="svlti-empty-state ' . esc_attr($class) . '">'
+    . '<p class="svlti-empty-state__text">' . esc_html($message) . '</p>';
+  if ($link_url !== '' && $link_label !== '') {
+    $html .= '<p class="svlti-empty-state__action"><a class="svlti-empty-state__link" href="' . esc_url($link_url) . '">' . esc_html($link_label) . '</a></p>';
+  }
+  return $html . '</div>';
+}
+
+/** Terms worth showing to visitors: drops WP_Error and any "Uncategorized" placeholder term. */
+function svlti_visible_terms($terms) {
+  if (!is_array($terms)) {
+    return array();
+  }
+  return array_values(array_filter($terms, static function ($term) {
+    return $term instanceof WP_Term && $term->slug !== 'uncategorized' && strtolower(trim($term->name)) !== 'uncategorized';
+  }));
+}
+
+/** Permalink of a published page by path (e.g. 'contact/general-inquiries'), or '' if there is none. */
+function svlti_page_url($path) {
+  $page = get_page_by_path($path);
+  return ($page && $page->post_status === 'publish') ? (string) get_permalink($page) : '';
 }
 
 /** Allowed tags for the small inline SVG icons the theme builds itself. */

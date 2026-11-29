@@ -1844,3 +1844,85 @@ body { top: 0 !important; }
 .svlti-map-facade + p {
     margin-top: 0.75rem;
 }
+
+/* Empty states for listings (svlti_empty_state()) */
+.svlti-empty-state {
+    padding: 1.5rem;
+    border: 1px dashed #9cc3b7;
+    border-radius: 0.75rem;
+    background: #f4f9f7;
+    color: #1f2937;
+}
+
+.svlti-empty-state__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.svlti-empty-state__action {
+    margin: 0.5rem 0 0;
+}
+
+.svlti-empty-state__link {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: #195D4B;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.svlti-empty-state__link:hover {
+    text-decoration: none;
+}
+
+/* Footer privacy policy link, note under Google embeds, search form (404 / search templates) */
+.svlti-privacy-link a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: inherit;
+    text-decoration: underline;
+}
+
+.svlti-embed-privacy {
+    max-width: 65ch;
+}
+
+.svlti-search {
+    max-width: 40rem;
+}
+
+.svlti-search .wp-block-search__input {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #6b7280;
+    border-radius: 0.375rem;
+}
+
+.svlti-search .wp-block-search__button {
+    min-height: 44px;
+    margin-left: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: #1D715A;
+    color: #fff;
+    font-weight: 600;
+}
+
+.svlti-search .wp-block-search__button:hover {
+    background: #195D4B;
+}
+
+.svlti-search-results .wp-block-post-title a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.svlti-footer-legal > p {
+    margin: 0;
+}
+
+.svlti-embed-privacy {
+    margin-bottom: 0.75rem;
+}

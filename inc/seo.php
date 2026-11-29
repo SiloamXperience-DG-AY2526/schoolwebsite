@@ -86,3 +86,80 @@ add_action('wp', function () {
         }
     }, 1);
 });
+
+/**
+ * Share image for the current request: featured image on singular pages, otherwise the Site Logo
+ * (then the site icon). '' when none is set; the tags are then simply left out.
+ *
+ * @return array{0:string,1:int,2:int} [url, width, height]
+ */
+function svlti_share_image(): array
+{
+    $ids = [];
+    if (is_singular() && has_post_thumbnail(get_queried_object_id())) {
+        $ids[] = (int) get_post_thumbnail_id(get_queried_object_id());
+    }
+    $ids[] = (int) get_theme_mod('custom_logo');
+    $ids[] = (int) get_option('site_logo');
+    $ids[] = (int) get_option('site_icon');
+    foreach (array_filter($ids) as $id) {
+        $img = wp_get_attachment_image_src($id, 'large');
+        if ($img) {
+            return [(string) $img[0], (int) $img[1], (int) $img[2]];
+        }
+    }
+    return ['', 0, 0];
+}
+
+/** Open Graph + Twitter card tags. Only printed when no SEO plugin is active (Rank Math / Yoast print their own). */
+function svlti_print_social_meta(): void
+{
+    if (is_404()) {
+        return;
+    }
+    $site = wp_strip_all_tags(get_bloginfo('name'));
+    $title = wp_strip_all_tags(wp_get_document_title());
+    $desc = function_exists('svlti_meta_description') ? svlti_meta_description() : '';
+    $url = svlti_current_canonical();
+    if ($url === '') {
+        $url = is_search() ? get_search_link() : home_url(add_query_arg([]));
+    }
+    [$image, $width, $height] = svlti_share_image();
+    $type = is_singular() && !is_page() ? 'article' : 'website';
+
+    $tags = [
+        'og:locale' => str_replace('-', '_', get_bloginfo('language')),
+        'og:type' => $type,
+        'og:site_name' => $site,
+        'og:title' => $title,
+        'og:description' => $desc,
+        'og:url' => $url,
+        'og:image' => $image,
+        'og:image:width' => $width ? (string) $width : '',
+        'og:image:height' => $height ? (string) $height : '',
+    ];
+    foreach ($tags as $property => $content) {
+        if ($content !== '') {
+            $value = in_array($property, ['og:url', 'og:image'], true) ? esc_url($content) : esc_attr($content);
+            echo '<meta property="' . esc_attr($property) . '" content="' . $value . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+        }
+    }
+    $twitter = [
+        'twitter:card' => $image !== '' ? 'summary_large_image' : 'summary',
+        'twitter:title' => $title,
+        'twitter:description' => $desc,
+        'twitter:image' => $image,
+    ];
+    foreach ($twitter as $name => $content) {
+        if ($content !== '') {
+            $value = $name === 'twitter:image' ? esc_url($content) : esc_attr($content);
+            echo '<meta name="' . esc_attr($name) . '" content="' . $value . '" />' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+        }
+    }
+}
+
+add_action('wp', function () {
+    if (!svlti_seo_plugin_active()) {
+        add_action('wp_head', 'svlti_print_social_meta', 5);
+    }
+});

@@ -130,6 +130,7 @@ function svlti_course_render_enrol( $post_id, $button_class ) {
 			<div class="svlti-enrol-dialog__body">
 				<?php if ( '' !== $e['embed'] ) : ?>
 					<iframe title="<?php echo esc_attr( sprintf( __( 'Registration form for %s', 'svlti' ), $title ) ); ?>" data-src="<?php echo esc_url( $e['embed'] ); ?>" width="100%" height="700" style="border:0;max-width:100%"><?php esc_html_e( 'Loading form...', 'svlti' ); ?></iframe>
+					<?php echo function_exists( 'svlti_embed_privacy_note' ) ? svlti_embed_privacy_note() : ''; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
 				<?php else : ?>
 					<div class="svlti-form"><?php echo do_shortcode( $e['shortcode'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 				<?php endif; ?>
