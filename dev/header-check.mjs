@@ -10,7 +10,9 @@ import fs from 'node:fs';
 const args = process.argv.slice(2);
 const shots = (args.find((a) => a.startsWith('--shots=')) || '').slice(8);
 const [base = 'http://127.0.0.1:9400', ...rest] = args.filter((a) => !a.startsWith('--'));
-const paths = rest.length ? rest : ['/', '/about/our-story/', '/curriculum/courses/', '/contact/location/'];
+// Git Bash rewrites a bare "/" argument into "C:/Program Files/Git/"; undo that.
+const fixMsys = (p) => p.replace(/^\/?[A-Za-z]:\/Program Files\/Git/, '') || '/';
+const paths = rest.length ? rest.map(fixMsys) :['/', '/about/our-story/', '/curriculum/courses/', '/contact/location/'];
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch();
 let fail = 0;
