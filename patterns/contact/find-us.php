@@ -78,7 +78,7 @@
 
                                 <?php if ( svlti_has_setting( 'contact_phone' ) || svlti_has_setting( 'contact_email' ) ) : ?>
                                 <!-- wp:html -->
-                                <?php echo svlti_contact_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                                <?php echo svlti_contact_shortcode( array( 'address' => 'no' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                                 <!-- /wp:html -->
                                 <?php endif; ?>
 

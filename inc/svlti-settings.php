@@ -327,7 +327,8 @@ function svlti_render_map() {
 }
 
 /** Footer: [svlti_contact] prints email, phone and address; [svlti_social] prints the social links. Empty means nothing. */
-function svlti_contact_shortcode() {
+function svlti_contact_shortcode( $atts = array() ) {
+	$atts = shortcode_atts( array( 'address' => 'yes' ), $atts, 'svlti_contact' );
 	$rows = '';
 	if ( svlti_has_setting( 'contact_email' ) ) {
 		$e     = svlti_setting( 'contact_email' );
@@ -337,7 +338,7 @@ function svlti_contact_shortcode() {
 		$p     = svlti_setting( 'contact_phone' );
 		$rows .= '<li><a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $p ) ) . '">' . esc_html( $p ) . '</a></li>';
 	}
-	if ( svlti_has_setting( 'contact_address' ) ) {
+	if ( 'no' !== $atts['address'] && svlti_has_setting( 'contact_address' ) ) {
 		$rows .= '<li>' . nl2br( esc_html( svlti_setting( 'contact_address' ) ) ) . '</li>';
 	}
 	return '' === $rows ? '' : '<ul class="svlti-footer-contact text-paragraph-sm list-none p-0 m-0 flex flex-col gap-1">' . $rows . '</ul>';
