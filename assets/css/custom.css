@@ -1918,3 +1918,11 @@ body { top: 0 !important; }
     color: inherit;
     text-decoration: underline;
 }
+
+.svlti-footer-legal > p {
+    margin: 0;
+}
+
+.svlti-embed-privacy {
+    margin-bottom: 0.75rem;
+}
