@@ -122,7 +122,7 @@ $chip_url   = function (string $slug) use ($base_url) {
 };
 $chip_class = function (bool $active) {
     return 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border no-underline '
-        . ($active ? 'bg-[#2b8c77] text-white border-[#2b8c77]' : 'bg-white text-dark-green border-dark-green hover:bg-gray-50');
+        . ($active ? 'bg-[#207860] text-white border-[#207860]' : 'bg-white text-dark-green border-dark-green hover:bg-gray-50');
 };
 ?>
 
@@ -183,7 +183,7 @@ $chip_class = function (bool $active) {
                         <div class="mt-10">
                             <div class="flex items-center gap-2 mb-4 text-xs font-bold tracking-widest uppercase">
                                 <?php if (!empty($c['author_name'])): ?>
-                                    <span class="text-[#2b8c77]">
+                                    <span class="text-[#207860]">
                                         <?= esc_html($c['author_name']) ?>
                                     </span>
                                     <span class="text-gray-300">|</span>
@@ -193,7 +193,7 @@ $chip_class = function (bool $active) {
                                 </span>
                             </div>
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="block text-center bg-[#2b8c77] text-white text-sm font-medium rounded-md py-2 hover:bg-[#247565] transition-colors">
+                                class="block text-center bg-[#207860] text-white text-sm font-medium rounded-md py-2 hover:bg-[#1a604d] transition-colors">
                                 Read ->
                             </a>
                         </div>

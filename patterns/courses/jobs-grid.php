@@ -66,7 +66,7 @@ $jobs_q = new WP_Query($args);
       <div class="text-lg font-semibold">Looking for …</div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <select name="function" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="function" aria-label="Function" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Functions</option>
           <?php foreach ($function_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($function, $t->slug, false) ?>>
@@ -75,7 +75,7 @@ $jobs_q = new WP_Query($args);
           <?php endforeach; ?>
         </select>
 
-        <select name="type" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="type" aria-label="Type" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Types</option>
           <?php foreach ($type_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($type, $t->slug, false) ?>>
@@ -84,7 +84,7 @@ $jobs_q = new WP_Query($args);
           <?php endforeach; ?>
         </select>
 
-        <select name="location" class="w-full border border-gray-300 rounded-lg px-4 py-3">
+        <select name="location" aria-label="Location" class="w-full border border-gray-300 rounded-lg px-4 py-3">
           <option value="">All Locations</option>
           <?php foreach ($loc_terms as $t) : ?>
             <option value="<?= esc_attr($t->slug) ?>" <?= selected($location, $t->slug, false) ?>>
@@ -99,29 +99,19 @@ $jobs_q = new WP_Query($args);
           type="search"
           name="q"
           value="<?= esc_attr($keyword) ?>"
-          placeholder="Search jobs..."
+          aria-label="Search internships and jobs" placeholder="Search jobs..."
           class="md:col-span-2 w-full border border-gray-300 rounded-lg px-4 py-3"
         />
 
         <div class="flex gap-3">
-          <button type="submit" class="px-8 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+          <button type="submit" class="px-8 py-3 rounded-full bg-[#207860] text-white font-medium">
             Search
           </button>
 
-          <!-- wp:buttons -->
-          <div>
-          <!-- wp:button {"className":"bg-[#2b8c77] text-white hover:bg-[#237a66]"} -->
-                  <div class="wp-block-button">
-                    <a href="/courses/create-listing"
-                      class="wp-block-button__link wp-element-button bg-[#2b8c77] text-white hover:bg-[#237a66]"
-                    >I'm an Employer</a>
-                  </div>
-                  <!-- /wp:button -->
-                  </div>
-                <!-- /wp:buttons -->
+          
 
           <!-- <a href="<?= esc_url(remove_query_arg(['function','type','location','q'])) ?>"
-             class="px-8 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+             class="px-8 py-3 rounded-full bg-[#207860] text-white font-medium">
             Reset
           </a> -->
         </div>
@@ -152,7 +142,7 @@ $jobs_q = new WP_Query($args);
               <?php if (has_post_thumbnail($id)) : ?>
                 <?= get_the_post_thumbnail($id, 'thumbnail', ['class' => 'w-full h-full object-cover']) ?>
               <?php else : ?>
-                <span class="text-xs text-gray-400">Logo</span>
+                
               <?php endif; ?>
             </div>
 
@@ -223,7 +213,7 @@ $jobs_q = new WP_Query($args);
           <!-- /wp:group -->
 
           <a href="<?= esc_url(get_permalink($id)) ?>"
-             class="mt-6 block text-center px-6 py-3 rounded-full bg-[#2b8c77] text-white font-medium">
+             class="mt-6 block text-center px-6 py-3 rounded-full bg-[#207860] text-white font-medium">
             Learn More
           </a>
         </div>
