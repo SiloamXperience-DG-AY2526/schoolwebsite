@@ -55,6 +55,23 @@ for (const p of paths) {
       const page = await ctx.newPage();
       const resp = await page.goto(base + p, { waitUntil: 'load', timeout: 60000 });
       await page.waitForTimeout(300);
+      // Scroll once through the page, as a visitor would, so scroll reveals (assets/js/motion.js) and
+      // lazy images run, then wait for entrance animations to finish before measuring.
+      await page.evaluate(async () => {
+        const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+        const step = Math.max(200, window.innerHeight * 0.8);
+        for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await pause(30);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const running = document
+          .getAnimations()
+          .filter((a) => a.effect && a.effect.getComputedTiming().endTime !== Infinity)
+          .map((a) => a.finished.catch(() => {}));
+        await Promise.race([Promise.all(running), pause(2500)]);
+      });
       if (w === WIDTHS[0]) {
         row.status = resp ? resp.status() : 'none';
         row.h1 = await page.locator('h1').count();

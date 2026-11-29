@@ -23,8 +23,8 @@ $values = [
 <!-- wp:group {"className":"flex flex-col w-full gap-12"} -->
 <div class="wp-block-group flex flex-col w-full gap-12">
 
-    <!-- wp:group {"className":"flex flex-wrap items-center gap-12"} -->
-    <div class="wp-block-group flex flex-wrap items-center gap-12">
+    <!-- wp:group {"className":"flex flex-wrap items-center gap-12 reveal"} -->
+    <div class="wp-block-group flex flex-wrap items-center gap-12 reveal">
         <!-- wp:group {"className":"flex-1 min-w-[280px]"} -->
         <div class="wp-block-group flex-1 min-w-[280px]">
             <!-- wp:heading {"level":2,"className":"text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6"} -->
@@ -55,8 +55,8 @@ $values = [
     </div>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"flex flex-wrap items-center gap-12"} -->
-    <div class="wp-block-group flex flex-wrap items-center gap-12">
+    <!-- wp:group {"className":"flex flex-wrap items-center gap-12 reveal"} -->
+    <div class="wp-block-group flex flex-wrap items-center gap-12 reveal">
         <!-- wp:image {"sizeSlug":"large","className":"min-w-[280px] md:w-[45%] shadow-lg"} -->
         <figure class="wp-block-image size-large corner-images min-w-[280px] md:w-[45%] shadow-lg">
             <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/vision.webp" alt="Children at The Learners' Village" />
@@ -88,12 +88,12 @@ $values = [
 
     <!-- wp:group {"className":"bg-light-blue rounded-2xl p-6 2xl:p-8"} -->
     <div class="wp-block-group bg-light-blue rounded-2xl p-6 2xl:p-8">
-        <!-- wp:heading {"level":2,"className":"text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6 text-center"} -->
-        <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6 text-center">Our Values</h2>
+        <!-- wp:heading {"level":2,"className":"text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6 text-center reveal"} -->
+        <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6 text-center reveal">Our Values</h2>
         <!-- /wp:heading -->
 
-        <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6","style":{"spacing":{"margin":{"top":"0"}}}} -->
-        <div class="wp-block-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style="margin-top:0">
+        <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger","style":{"spacing":{"margin":{"top":"0"}}}} -->
+        <div class="wp-block-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-stagger" style="margin-top:0">
             <?php foreach ($values as $value => $meaning) : ?>
                 <!-- wp:group {"className":"bg-white rounded-2xl p-6 shadow-md","style":{"spacing":{"margin":{"top":"0"}}}} -->
                 <div class="wp-block-group bg-white rounded-2xl p-6 shadow-md" style="margin-top:0">

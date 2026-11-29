@@ -16,8 +16,8 @@ defined('ABSPATH') || exit;
     <div class="wp-html absolute top-[5%] left-[20%] w-[85%] h-[85%] bg-light-green z-10"></div>
     <!-- /wp:html -->
 
-    <!-- wp:group {"className":"flex justify-center items-center flex-1 min-w-[280px] md:w-[45%] z-20","layout":{"type":"constrained"}} -->
-    <div class="wp-block-group flex justify-center items-center flex-1 min-w-[280px] md:w-[45%] z-20">
+    <!-- wp:group {"className":"flex justify-center items-center flex-1 min-w-[280px] md:w-[45%] z-20 reveal","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group flex justify-center items-center flex-1 min-w-[280px] md:w-[45%] z-20 reveal">
         <!-- wp:image {"sizeSlug":"large","className":"w-[25rem] 2xl:w-[35rem] shadow-lg"} -->
         <figure class="wp-block-image size-large corner-images w-[25rem] 2xl:size-full shadow-lg">
             <img
@@ -30,8 +30,8 @@ defined('ABSPATH') || exit;
     <!-- /wp:group -->
 
 
-    <!-- wp:group {"className":"flex-1 min-w-[280px] md:w-[50%] z-20","layout":{"type":"constrained"}} -->
-    <div class="wp-block-group flex-1 min-w-[280px] md:w-[50%] z-20">
+    <!-- wp:group {"className":"flex-1 min-w-[280px] md:w-[50%] z-20 reveal","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group flex-1 min-w-[280px] md:w-[50%] z-20 reveal">
         <!-- wp:heading {"className":"text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6"} -->
         <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-6xl font-bold text-brand mb-6">Our Vision</h2>
         <!-- /wp:heading -->

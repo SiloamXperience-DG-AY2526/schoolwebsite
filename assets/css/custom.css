@@ -1734,3 +1734,156 @@ body { top: 0 !important; }
 .svlti-embed-privacy {
     margin-bottom: 0.75rem;
 }
+
+/* ------------------------------------------------------------------ MOTION (D02)
+   Tokens from v2/DESIGN.md. Only transform and opacity animate (no layout shift).
+   Hidden states apply only under html.js, which inc/motion.php sets before paint and never
+   under reduced motion, so no-JS and reduced-motion visitors see everything at once.
+   Motion tokens (--ease-out, --dur-*) are defined in components.css (D01). */
+/* Scroll reveals: assets/js/motion.js adds .is-revealed once an element enters the viewport */
+html.js [data-reveal]:not(.reveal-done),
+html.js .reveal:not(.reveal-done),
+html.js [data-reveal-stagger] > :not(.reveal-done),
+html.js .reveal-stagger > :not(.reveal-done) {
+    /* .01, not 0: content already on screen still counts for Largest Contentful Paint */
+    opacity: .01;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
+}
+
+html.js [data-reveal].is-revealed:not(.reveal-done),
+html.js .reveal.is-revealed:not(.reveal-done),
+html.js [data-reveal-stagger] > .is-revealed:not(.reveal-done),
+html.js .reveal-stagger > .is-revealed:not(.reveal-done) {
+    opacity: 1;
+    transform: none;
+}
+
+/* Once the entrance has finished, motion.js adds .reveal-done and the rules above stop applying,
+   so cards get their own hover transforms and transitions back. */
+
+/* Printing must never drop content that has not been scrolled into view yet */
+@media print {
+    html.js [data-reveal],
+    html.js .reveal,
+    html.js [data-reveal-stagger] > *,
+    html.js .reveal-stagger > * {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* If motion.js never runs (blocked or failed), show everything after 3 s */
+html.js:not(.motion-ready) [data-reveal],
+html.js:not(.motion-ready) .reveal,
+html.js:not(.motion-ready) [data-reveal-stagger] > *,
+html.js:not(.motion-ready) .reveal-stagger > * {
+    animation: svlti-reveal-fallback 1ms 3s forwards;
+}
+
+@keyframes svlti-reveal-fallback {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Hero entrance on load (home and hub pages): headline, then text, then buttons, 80 ms apart.
+   Starts at opacity .01, not 0, so the headline still counts for Largest Contentful Paint. */
+@keyframes svlti-hero-in {
+    from {
+        opacity: .01;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+html.js .hero-section > h1,
+html.js .hero-section > p,
+html.js .hero-section > .wp-block-buttons,
+html.js .svlti-page--hub > .wp-block-post-title,
+html.js .svlti-page--hub > .svlti-hub-image,
+html.js .svlti-page--hub > .wp-block-post-content,
+html.js .svlti-page--hub > .svlti-hub-ctas {
+    animation: svlti-hero-in var(--dur-enter) var(--ease-out) both;
+}
+
+html.js .hero-section > p,
+html.js .svlti-page--hub > .svlti-hub-image {
+    animation-delay: 80ms;
+}
+
+html.js .hero-section > .wp-block-buttons,
+html.js .svlti-page--hub > .wp-block-post-content {
+    animation-delay: 160ms;
+}
+
+html.js .svlti-page--hub > .svlti-hub-ctas {
+    animation-delay: 240ms;
+}
+
+/* Navigation progress bar (motion.js adds it on internal link clicks) */
+.svlti-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100000;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #207860, #206378);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.svlti-progress.is-loading {
+    opacity: 1;
+    animation: svlti-progress 8s cubic-bezier(.1, .7, .3, 1) forwards;
+}
+
+@keyframes svlti-progress {
+    0% {
+        transform: scaleX(0);
+    }
+    15% {
+        transform: scaleX(.4);
+    }
+    100% {
+        transform: scaleX(.92);
+    }
+}
+
+/* Cross-document view transitions: a short fade between pages, header held still */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: var(--ease-out);
+}
+
+.site-header {
+    view-transition-name: svlti-header;
+}
+
+::view-transition-group(svlti-header),
+::view-transition-old(svlti-header),
+::view-transition-new(svlti-header) {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .svlti-progress {
+        display: none;
+    }
+}

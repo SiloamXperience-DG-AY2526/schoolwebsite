@@ -44,9 +44,9 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
             if (empty($grouped[$level])) continue;
         ?>
         <section class="team-tier" aria-labelledby="team-tier-<?= esc_attr($level) ?>">
-            <h2 id="team-tier-<?= esc_attr($level) ?>" class="team-tier__title"><?= esc_html($tier_label) ?></h2>
+            <h2 data-reveal id="team-tier-<?= esc_attr($level) ?>" class="team-tier__title"><?= esc_html($tier_label) ?></h2>
 
-            <div class="team-tier__row">
+            <div class="team-tier__row" data-reveal-stagger>
             <?php
             $dialogs = '';
             foreach ($grouped[$level] as $post_id) :

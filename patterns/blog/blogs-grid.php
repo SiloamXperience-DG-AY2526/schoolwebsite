@@ -123,8 +123,8 @@ $chip_class = function (bool $active) {
     <?php endif; ?>
     <!-- /wp:html -->
 
-    <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6"} -->
-    <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger"} -->
+    <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
 
         <!-- wp:html -->
         <?php if ($blogs_q->have_posts()): ?>
