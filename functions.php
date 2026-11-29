@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/privacy.php';
 require_once get_template_directory() . '/inc/language.php';
 require_once get_template_directory() . '/inc/performance.php';
 require_once get_template_directory() . '/inc/motion.php';
+require_once get_template_directory() . '/inc/navigation.php';
 
 // Register block pattern categories
 function svlti_register_pattern_categories() {
