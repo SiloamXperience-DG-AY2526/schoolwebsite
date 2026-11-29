@@ -5,13 +5,17 @@
  * Categories: featured, jobs
  */
 
-const SVLTI_JOB_POST_TYPE = 'job';          
-const SVLTI_TAX_FUNCTION  = 'job-function';
-const SVLTI_TAX_TYPE      = 'job-type';    
-const SVLTI_TAX_LOCATION  = 'job-location';
+if (!defined('SVLTI_JOB_POST_TYPE')) {
+  define('SVLTI_JOB_POST_TYPE', 'job');
+  define('SVLTI_TAX_FUNCTION', 'job-function');
+  define('SVLTI_TAX_TYPE', 'job-type');
+  define('SVLTI_TAX_LOCATION', 'job-location');
+}
 
-function svlti_get_qs($key, $default = '') {
-  return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : $default;
+if (!function_exists('svlti_get_qs')) {
+  function svlti_get_qs($key, $default = '') {
+    return isset($_GET[$key]) && !is_array($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : $default;
+  }
 }
 
 $keyword   = svlti_get_qs('q', '');
@@ -46,6 +50,7 @@ $args = [
   'posts_per_page' => 9,
   's'              => $keyword ?: '',     // keyword search (title/content)
   'tax_query'      => $tax_query,
+  'paged'          => max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) ? (int) $_GET['paged'] : 1),
 ];
 
 $jobs_q = new WP_Query($args);
@@ -53,8 +58,6 @@ $jobs_q = new WP_Query($args);
 
 <!-- wp:group {"className":"w-full py-10"} -->
 <div class="wp-block-group w-full py-10">
-
-  <h2 class="text-4xl font-bold text-[#2b8c77] mb-6">Internships and Job Opportunities</h2>
 
   <!-- FILTER BAR -->
   <div class="bg-white border border-gray-200 rounded-xl p-6 mb-10">
@@ -226,9 +229,23 @@ $jobs_q = new WP_Query($args);
         </div>
       <?php endwhile; wp_reset_postdata(); ?>
     <?php else : ?>
-      <p class="text-sm text-gray-600">No jobs found.</p>
+      <p class="text-sm text-gray-600 md:col-span-3"><?= ($keyword || $function || $type || $location) ? 'No opportunities match your search. Try different filters.' : 'No internships or jobs are listed right now. Please check back soon.' ?></p>
     <?php endif; ?>
   </div>
+
+  <?php
+  $jobs_pages = (int) $jobs_q->max_num_pages;
+  if ($jobs_pages > 1) :
+    $jbase = remove_query_arg('paged');
+    $jbase .= (strpos($jbase, '?') === false ? '?' : '&') . 'paged=%#%';
+    echo '<nav class="svlti-pagination mt-10 flex flex-wrap gap-2 justify-center" aria-label="Opportunity pages">';
+    echo wp_kses_post(paginate_links([
+      'base' => $jbase, 'format' => '', 'total' => $jobs_pages,
+      'current' => (int) $jobs_q->get('paged'), 'prev_text' => 'Previous', 'next_text' => 'Next',
+    ]));
+    echo '</nav>';
+  endif;
+  ?>
 
 </div>
 <!-- /wp:group -->
