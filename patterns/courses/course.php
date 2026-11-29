@@ -60,7 +60,7 @@ if (!$excerpt) {
 
 // Courses index link (adjust if needed)
 $courses_page = get_page_by_path('courses');
-$courses_index_url = $courses_page ? get_permalink($courses_page) : home_url('/courses');
+$courses_index_url = $courses_page ? get_permalink($courses_page) : home_url('/curriculum/courses/');
 $summary = [
   'Registration status' => get_field('course_registration_status', $post_id),
   'Schedule' => get_field('course_schedule', $post_id),

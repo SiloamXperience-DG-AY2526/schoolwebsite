@@ -26,7 +26,7 @@ if (!$author_name) {
     <div class="wp-block-group p-10">
 
         <!-- wp:html -->
-        <a href="<?= esc_url(home_url('/blog')) ?>" class="inline-block mb-4">
+        <a href="<?= esc_url(home_url('/resources/news/')) ?>" class="inline-block mb-4">
             <button class="text-neutral-120 hover:text-eucalyptus-110 transition-colors cursor-pointer" type="button">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 19L8 12L15 5" stroke="#207860" stroke-width="2" stroke-linecap="round"
