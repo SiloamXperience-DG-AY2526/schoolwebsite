@@ -56,8 +56,8 @@ $tree = array(
 		array( 'News', 'news' ),
 	) ),
 	array( 'Contact Us', 'contact', 'hub', array(
-		array( 'General Inquiries', 'general-inquiries' ),
-		array( 'Our Location', 'location' ),
+		array( 'General Inquiries', 'general-inquiries', 'contact' ),
+		array( 'Our Location', 'location', 'find-us' ),
 	) ),
 );
 foreach ( $tree as $top ) {
