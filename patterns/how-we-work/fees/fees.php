@@ -4,24 +4,23 @@
  * Slug: svlti/fees
  */
 
-// [Placeholder] Real fees, schedule and funding details to come from SVLTI (content due 20 Nov).
-$fee_rows = [
-    ['[Course name]', '[TBC]', '[Tuition, materials, certification]'],
-    ['[Course name]', '[TBC]', '[Tuition, materials, certification]'],
-];
-
-$schedule_rows = [
-    ['[First instalment]', '[Start of term, TBC]'],
-    ['[Second instalment]', '[Mid-term, TBC]'],
-];
-
-$fee_faqs = [
-    ['How can I make a payment?', 'Payments can be made via bank transfer, cheque, or through the school’s online payment portal.'],
-    ['Can fees be paid in instalments?', 'Yes, instalment plans are available upon request. Please contact our administration office to arrange a schedule that suits your family.'],
-    ['When are school fees due?', 'School fees are usually due at the start of each term. Paying on time helps the school plan for resources and activities for all children.'],
-    ['What should I do if I have difficulty paying on time?', 'Please contact the school’s finance team as soon as possible. We aim to support families by finding flexible arrangements where needed.'],
-    ['Are there additional costs besides school fees?', 'Additional costs may include uniforms, field trips, and optional extracurricular activities. These will be communicated in advance.'],
-];
+// Fee details are edited on the Fees page (ACF: Fees Page). Empty rows are hidden.
+$page_id = get_queried_object_id();
+$rows = function ($name, $required_keys) use ($page_id) {
+    $out = [];
+    $data = function_exists('get_field') ? get_field($name, $page_id) : [];
+    foreach ((array) $data as $row) {
+        foreach ($required_keys as $k) {
+            if (trim((string) ($row[$k] ?? '')) === '') continue 2;
+        }
+        $out[] = $row;
+    }
+    return $out;
+};
+$fee_rows      = $rows('fee_rows', ['course', 'amount']);
+$schedule_rows = $rows('fee_schedule', ['instalment', 'due']);
+$fee_faqs      = array_map(fn($r) => [$r['question'], $r['answer']], $rows('fee_faqs', ['question', 'answer']));
+$has_anything  = $fee_rows || $schedule_rows || $fee_faqs;
 ?>
 
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex","orientation":"vertical"}} -->
@@ -45,6 +44,11 @@ $fee_faqs = [
   <!-- wp:html -->
   <div class="flex flex-col gap-10 w-full">
 
+    <?php if (!$has_anything) : ?>
+    <p class="text-gray-800 font-medium">Fee details will be published soon.</p>
+    <?php endif; ?>
+
+    <?php if ($fee_rows) : ?>
     <section aria-labelledby="fees-breakdown">
       <h3 id="fees-breakdown" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Fee breakdown</h3>
       <div class="svlti-table-wrap">
@@ -54,14 +58,16 @@ $fee_faqs = [
             <tr><th scope="col">Course</th><th scope="col">Fee</th><th scope="col">What it covers</th></tr>
           </thead>
           <tbody>
-            <?php foreach ($fee_rows as [$course, $fee, $covers]) : ?>
-            <tr><td><?= esc_html($course) ?></td><td><?= esc_html($fee) ?></td><td><?= esc_html($covers) ?></td></tr>
+            <?php foreach ($fee_rows as $r) : ?>
+            <tr><td><?= esc_html($r['course']) ?></td><td><?= esc_html($r['amount']) ?></td><td><?= esc_html($r['covers'] ?? '') ?></td></tr>
             <?php endforeach; ?>
           </tbody>
         </table>
       </div>
     </section>
+    <?php endif; ?>
 
+    <?php if ($schedule_rows) : ?>
     <section aria-labelledby="fees-schedule">
       <h3 id="fees-schedule" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Payment schedule</h3>
       <div class="svlti-table-wrap">
@@ -71,18 +77,21 @@ $fee_faqs = [
             <tr><th scope="col">Instalment</th><th scope="col">Due</th></tr>
           </thead>
           <tbody>
-            <?php foreach ($schedule_rows as [$instalment, $due]) : ?>
-            <tr><td><?= esc_html($instalment) ?></td><td><?= esc_html($due) ?></td></tr>
+            <?php foreach ($schedule_rows as $r) : ?>
+            <tr><td><?= esc_html($r['instalment']) ?></td><td><?= esc_html($r['due']) ?></td></tr>
             <?php endforeach; ?>
           </tbody>
         </table>
       </div>
     </section>
+    <?php endif; ?>
 
+    <?php if ($fee_faqs) : ?>
     <section aria-labelledby="fees-faq">
       <h3 id="fees-faq" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Payments and financial help</h3>
       <?php svlti_accordion($fee_faqs, 'svlti-fee-faqs', 4); ?>
     </section>
+    <?php endif; ?>
 
   </div>
   <!-- /wp:html -->
