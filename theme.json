@@ -18,13 +18,19 @@
         { "slug": "light-blue", "color": "#C9EDFC", "name": "Light Blue" },
         { "slug": "white", "color": "#ffffff", "name": "White" },
 
+        { "slug": "eucalyptus-10", "color": "#E8F5F1", "name": "Eucalyptus 10 (tint)" },
+        { "slug": "eucalyptus-20", "color": "#CFEFE8", "name": "Eucalyptus 20 (tint)" },
+        { "slug": "eucalyptus-30", "color": "#A6DCCB", "name": "Eucalyptus 30 (tint)" },
         { "slug": "eucalyptus-70", "color": "#7EDDC3", "name": "Eucalyptus 70" },
         { "slug": "eucalyptus-80", "color": "#5AD3B3", "name": "Eucalyptus 80" },
         { "slug": "eucalyptus-90", "color": "#36C9A2", "name": "Eucalyptus 90" },
         { "slug": "eucalyptus-100", "color": "#2CA585", "name": "Eucalyptus 100" },
         { "slug": "eucalyptus-110", "color": "#207860", "name": "Eucalyptus 110 (Primary)" },
+        { "slug": "eucalyptus-115", "color": "#247565", "name": "Eucalyptus 115" },
         { "slug": "eucalyptus-120", "color": "#195D4B", "name": "Eucalyptus 120" },
+        { "slug": "eucalyptus-130", "color": "#174C3F", "name": "Eucalyptus 130 (shade)" },
 
+        { "slug": "elm-10", "color": "#EAF4F8", "name": "Elm 10 (tint)" },
         { "slug": "elm-60", "color": "#C2F0FD", "name": "Elm 60" },
         { "slug": "elm-70", "color": "#7EC7DD", "name": "Elm 70" },
         { "slug": "elm-80", "color": "#5AB7D3", "name": "Elm 80" },
@@ -60,15 +66,17 @@
         { "slug": "paragraph-xsm", "size": "12px", "name": "Paragraph XS" },
         { "slug": "paragraph-sm", "size": "14px", "name": "Paragraph S" },
         { "slug": "paragraph-normal", "size": "16px", "name": "Paragraph" },
-        { "slug": "paragraph-lg", "size": "20px", "name": "Paragraph L" },
+        { "slug": "paragraph-lg", "size": "clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem)", "name": "Paragraph L" },
         { "slug": "button-sm", "size": "16px", "name": "Button S" },
         { "slug": "button-lg", "size": "20px", "name": "Button L" },
-        { "slug": "header-sm", "size": "20px", "name": "Heading S" },
-        { "slug": "header-normal", "size": "24px", "name": "Heading" },
-        { "slug": "header-lg", "size": "32px", "name": "Heading L" },
-        { "slug": "header-xl", "size": "40px", "name": "Heading XL" },
-        { "slug": "header-xxl", "size": "48px", "name": "Heading 2XL" },
-        { "slug": "header-xxxl", "size": "64px", "name": "Heading 3XL" }
+        { "slug": "header-sm", "size": "clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem)", "name": "Heading S" },
+        { "slug": "header-normal", "size": "clamp(1.3125rem, 1.2391rem + 0.3261vw, 1.5rem)", "name": "Heading" },
+        { "slug": "header-md", "size": "clamp(1.5rem, 1.4022rem + 0.4348vw, 1.75rem)", "name": "Heading M" },
+        { "slug": "header-lg", "size": "clamp(1.625rem, 1.4783rem + 0.6522vw, 2rem)", "name": "Heading L" },
+        { "slug": "header-xl", "size": "clamp(1.875rem, 1.6304rem + 1.087vw, 2.5rem)", "name": "Heading XL" },
+        { "slug": "header-xxl", "size": "clamp(2.125rem, 1.7826rem + 1.5217vw, 3rem)", "name": "Heading 2XL" },
+        { "slug": "header-xxxl", "size": "clamp(2.5rem, 1.913rem + 2.6087vw, 4rem)", "name": "Heading 3XL" },
+        { "slug": "display", "size": "clamp(2.75rem, 2.0652rem + 3.0435vw, 4.5rem)", "name": "Display" }
       ]
     },
     "spacing": {
@@ -81,7 +89,32 @@
         { "slug": "50", "size": "24px", "name": "24px" },
         { "slug": "60", "size": "32px", "name": "32px" },
         { "slug": "70", "size": "48px", "name": "48px" },
-        { "slug": "80", "size": "64px", "name": "64px" }
+        { "slug": "80", "size": "64px", "name": "64px" },
+        { "slug": "90", "size": "clamp(4rem, 2.4348rem + 6.9565vw, 8rem)", "name": "Section (fluid, 64-128px)" }
+      ]
+    },
+    "shadow": {
+      "presets": [
+        {
+          "slug": "sm",
+          "shadow": "0 1px 2px rgba(16, 40, 34, 0.06), 0 1px 3px rgba(16, 40, 34, 0.08)",
+          "name": "Small"
+        },
+        {
+          "slug": "md",
+          "shadow": "0 4px 12px rgba(16, 40, 34, 0.08), 0 2px 4px rgba(16, 40, 34, 0.04)",
+          "name": "Medium"
+        },
+        {
+          "slug": "lg",
+          "shadow": "0 12px 32px rgba(16, 40, 34, 0.10), 0 4px 8px rgba(16, 40, 34, 0.04)",
+          "name": "Large"
+        },
+        {
+          "slug": "xl",
+          "shadow": "0 24px 60px rgba(16, 40, 34, 0.14), 0 8px 16px rgba(16, 40, 34, 0.06)",
+          "name": "Extra large"
+        }
       ]
     }
   },
@@ -103,7 +136,10 @@
           "lineHeight": "1.2"
         },
         "border": {
-          "radius": "9999px"
+          "radius": "9999px",
+          "width": "2px",
+          "style": "solid",
+          "color": "transparent"
         },
         "spacing": {
           "padding": {
@@ -119,12 +155,12 @@
             "text": "var(--wp--preset--color--white)"
           }
         },
-        ":focus": {
+        ":focus-visible": {
           "outline": {
-            "color": "var(--wp--preset--color--elm-100)",
+            "color": "var(--wp--preset--color--eucalyptus-120)",
             "offset": "2px",
             "style": "solid",
-            "width": "2px"
+            "width": "3px"
           }
         }
       },
@@ -142,7 +178,8 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--sans)",
           "fontWeight": "700",
-          "lineHeight": "1.2"
+          "lineHeight": "1.15",
+          "letterSpacing": "-0.01em"
         }
       },
       "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--header-xxl)" } },

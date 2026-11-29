@@ -9,6 +9,7 @@ build/
 dev/report/
 assets/css/main.css
 assets/css/custom.min.css
+assets/css/components.min.css
 package-lock.json
 
 # Written by ACF (Field Groups / Post Types sync); keep its formatting

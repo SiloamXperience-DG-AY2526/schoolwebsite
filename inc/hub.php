@@ -106,7 +106,7 @@ function svlti_hub_extras_shortcode() {
         continue;
       }
       $items .= '<li class="svlti-hub-cta ' . esc_attr($cta[2]) . '"><span class="svlti-hub-cta__text">' . esc_html($cta[1]) . '</span>'
-        . '<a class="svlti-hub-cta__button" href="' . esc_url(get_permalink($target)) . '">' . esc_html($cta[0]) . '</a></li>';
+        . '<a class="svlti-hub-cta__button svlti-btn svlti-btn--inverse" href="' . esc_url(get_permalink($target)) . '">' . esc_html($cta[0]) . '</a></li>';
     }
     if ($items !== '') {
       $html .= '<ul class="svlti-hub-ctas">' . $items . '</ul>';

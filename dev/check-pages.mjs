@@ -9,8 +9,12 @@ const args = process.argv.slice(2);
 const useLH = args.includes('--lighthouse');
 const pos = args.filter((a) => !a.startsWith('--'));
 const base = (pos[0] && /^https?:/.test(pos[0]) ? pos.shift() : 'http://127.0.0.1:9400').replace(/\/$/, '');
-const WIDTHS = [320, 375, 768, 1280];
-const outDir = path.resolve('dev/report');
+// --widths=390,1280 overrides the default widths (axe runs at 1280, or the widest width given).
+const wArg = args.find((a) => a.startsWith('--widths='));
+const WIDTHS = wArg ? wArg.slice(9).split(',').map(Number).filter(Boolean) : [320, 375, 768, 1280];
+// --out=dev/report-before keeps a second report (and its screenshots) apart from the default one.
+const oArg = args.find((a) => a.startsWith('--out='));
+const outDir = path.resolve(oArg ? oArg.slice(6) : 'dev/report');
 const shotDir = path.join(outDir, 'screenshots');
 fs.mkdirSync(shotDir, { recursive: true });
 
@@ -76,7 +80,7 @@ for (const p of paths) {
       }
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (over > 1) row.overflow.push(`${w}px (+${over})`);
-      if (w === 1280) {
+      if (w === Math.max(...WIDTHS)) {
         const res = await new AxeBuilder({ page }).analyze();
         row.serious = res.violations.filter((v) => v.impact === 'serious').length;
         row.critical = res.violations.filter((v) => v.impact === 'critical').length;

@@ -37,8 +37,8 @@ defined('ABSPATH') || exit;
 
     <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
     <div class="wp-block-buttons">
-        <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
-        <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
+        <!-- wp:button {"className":"hero-button"} -->
+        <div class="wp-block-button hero-button">
             <a class="wp-block-button__link wp-element-button" href="#mission"> Learn more </a>
         </div>
         <!-- /wp:button -->

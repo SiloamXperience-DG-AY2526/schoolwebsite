@@ -5,9 +5,12 @@
 import { execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-const src = 'assets/css/custom.css';
-const out = 'assets/css/custom.min.css';
-execSync(`npx tailwindcss -i ./${src} -o ./${out} --minify`, { stdio: 'inherit' });
-const hash = crypto.createHash('md5').update(fs.readFileSync(src, 'utf8').replace(/\r/g, '')).digest('hex');
-fs.writeFileSync(out, `/*! source-md5:${hash} */\n` + fs.readFileSync(out, 'utf8').trim() + '\n');
-console.log(`${out}: ${fs.statSync(out).size} bytes (source ${fs.statSync(src).size})`);
+// components.css (D01 tokens and button system) gets the same treatment.
+for (const name of ['custom', 'components']) {
+  const src = `assets/css/${name}.css`;
+  const out = `assets/css/${name}.min.css`;
+  execSync(`npx tailwindcss -i ./${src} -o ./${out} --minify`, { stdio: 'inherit' });
+  const hash = crypto.createHash('md5').update(fs.readFileSync(src, 'utf8').replace(/\r/g, '')).digest('hex');
+  fs.writeFileSync(out, `/*! source-md5:${hash} */\n` + fs.readFileSync(out, 'utf8').trim() + '\n');
+  console.log(`${out}: ${fs.statSync(out).size} bytes (source ${fs.statSync(src).size})`);
+}

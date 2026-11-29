@@ -124,8 +124,8 @@ $project_terms = taxonomy_exists($project_tax) ? svlti_visible_terms(get_the_ter
         <?php if ($enroll_url) : ?>
         <!-- wp:buttons {"className":"self-end"} -->
         <div class="wp-block-buttons self-end">
-            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
-            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
+            <!-- wp:button {"className":"hero-button"} -->
+            <div class="wp-block-button hero-button">
                 <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url($enroll_url); ?>">I want to Volunteer</a>
             </div>
             <!-- /wp:button -->

@@ -151,12 +151,12 @@ $tabs = [
       <div class="wp-block-buttons flex gap-4 mt-8">
 
         <div class="wp-block-button">
-          <?php svlti_course_render_enrol($post_id, 'wp-block-button__link inline-block bg-blue-600 text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-blue-700 transition-colors'); ?>
+          <?php svlti_course_render_enrol($post_id, 'wp-block-button__link svlti-btn svlti-btn--inverse'); ?>
         </div>
 
         <?php if ($brochure_url) : ?>
-          <div class="wp-block-button is-style-outline">
-            <a class="wp-block-button__link inline-block border-2 border-white text-white px-6 py-2 rounded-full font-medium no-underline hover:bg-white hover:text-gray-900 transition-all"
+          <div class="wp-block-button">
+            <a class="wp-block-button__link svlti-btn svlti-btn--inverse-outline"
                 href="<?php echo esc_url($brochure_url); ?>" target="_blank" rel="noopener noreferrer">
               Download Brochure
             </a>

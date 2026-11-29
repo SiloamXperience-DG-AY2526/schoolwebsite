@@ -110,7 +110,7 @@ $jobs_q = new WP_Query($args);
         />
 
         <div class="flex gap-3">
-          <button type="submit" class="px-8 py-3 rounded-full bg-[#207860] text-white font-medium">
+          <button type="submit" class="svlti-btn">
             Search
           </button>
 
@@ -219,7 +219,7 @@ $jobs_q = new WP_Query($args);
           <!-- /wp:group -->
 
           <a href="<?= esc_url(get_permalink($id)) ?>"
-             class="mt-6 block text-center px-6 py-3 rounded-full bg-[#207860] text-white font-medium">
+             class="svlti-btn svlti-btn--secondary svlti-btn--block mt-6">
             Learn More
           </a>
         </div>

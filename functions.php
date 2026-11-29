@@ -40,6 +40,7 @@ function svlti_setup() {
     'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap',
     'assets/css/main.css',
     'assets/css/custom.css',
+    'assets/css/components.css',
     'assets/css/editor.css',
   ]);
 }
@@ -56,19 +57,20 @@ add_action('wp_head', 'svlti_avoid_duplicate_block_title', 0);
 
 
 /**
- * custom.min.css (built by `npm run build`) when it was built from the current custom.css,
- * otherwise custom.css itself, so an edit without a rebuild is never hidden by a stale file.
+ * <name>.min.css (built by `npm run build`) when it was built from the current <name>.css,
+ * otherwise <name>.css itself, so an edit without a rebuild is never hidden by a stale file.
+ * Used for custom.css and components.css.
  */
-function svlti_custom_css_file() {
+function svlti_custom_css_file($name = 'custom') {
   $dir = get_template_directory() . '/assets/css/';
-  if (is_file($dir . 'custom.min.css')) {
-    $head = (string) file_get_contents($dir . 'custom.min.css', false, null, 0, 64);
-    $hash = md5(str_replace("\r", '', (string) file_get_contents($dir . 'custom.css')));
+  if (is_file($dir . $name . '.min.css')) {
+    $head = (string) file_get_contents($dir . $name . '.min.css', false, null, 0, 64);
+    $hash = md5(str_replace("\r", '', (string) file_get_contents($dir . $name . '.css')));
     if (strpos($head, 'source-md5:' . $hash) !== false) {
-      return 'custom.min.css';
+      return $name . '.min.css';
     }
   }
-  return 'custom.css';
+  return $name . '.css';
 }
 
 function svlti_scripts() {
@@ -88,6 +90,15 @@ function svlti_scripts() {
     get_template_directory_uri() . '/assets/css/' . $custom,
     array(),
     filemtime(get_template_directory() . '/assets/css/' . $custom)
+  );
+
+  // Design tokens and the button system (D01). After custom.css so it wins at equal specificity.
+  $components = svlti_custom_css_file('components');
+  wp_enqueue_style(
+    'svlti-components',
+    get_template_directory_uri() . '/assets/css/' . $components,
+    array('custom-styles'),
+    filemtime(get_template_directory() . '/assets/css/' . $components)
   );
 
   // Header phone menu: tap-to-expand groups and Tab looping (see the file's header comment).

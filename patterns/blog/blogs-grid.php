@@ -173,7 +173,7 @@ $chip_class = function (bool $active) {
                                 </span>
                             </div>
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="block text-center bg-[#207860] text-white text-sm font-medium rounded-md py-2 hover:bg-[#1a604d] transition-colors">
+                                class="svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
                                 Read ->
                             </a>
                         </div>

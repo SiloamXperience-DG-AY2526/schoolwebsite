@@ -1,0 +1,284 @@
+/*
+ * SVLTI design tokens and shared components (D01).
+ *
+ * Colours, the type scale, spacing and shadow presets live in theme.json. This file adds the
+ * radius, shadow, motion and focus tokens as CSS custom properties and builds the one button
+ * system the whole site uses. It loads after custom.css (functions.php).
+ *
+ * Tailwind mirrors: rounded-ui-*, shadow-ui-*, ease-ui-out, duration-micro|ui|enter (tailwind.config.js).
+ */
+
+:root {
+  /* Brand (theme.json palette) plus the tints and shades used by components */
+  --svlti-brand: var(--wp--preset--color--brand, #1d715a);
+  --svlti-brand-strong: var(--wp--preset--color--eucalyptus-120, #195d4b);
+  --svlti-brand-deep: var(--wp--preset--color--eucalyptus-130, #174c3f);
+  --svlti-brand-tint: var(--wp--preset--color--eucalyptus-10, #e8f5f1);
+  --svlti-muted-bg: var(--wp--preset--color--neutral-20, #e0e0e4);
+  --svlti-muted-ink: var(--wp--preset--color--neutral-120, #515160);
+
+  /* Radius scale */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadow scale: the values are defined once, as theme.json shadow presets */
+  --shadow-sm: var(--wp--preset--shadow--sm);
+  --shadow-md: var(--wp--preset--shadow--md);
+  --shadow-lg: var(--wp--preset--shadow--lg);
+  --shadow-xl: var(--wp--preset--shadow--xl);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 250ms;
+  --dur-enter: 600ms;
+
+  /* Focus ring: 7.7:1 on white, 3:1+ on the light-blue page gradient */
+  --focus-ring: var(--svlti-brand-strong);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+}
+
+/* =====================================================================
+   Button system
+
+   One family: primary (solid brand), secondary (outline), ghost (text),
+   plus inverse versions for dark panels and photos. Every variant has
+   hover (colour step + 1px lift), active (press), focus-visible (3px ring
+   with offset), disabled and loading states, and is at least 44px tall.
+
+   Markup: class="svlti-btn" (primary), add svlti-btn--secondary,
+   svlti-btn--ghost, svlti-btn--inverse or svlti-btn--inverse-outline for the
+   other variants, and svlti-btn--sm / --lg / --block for size and width.
+   Loading: set aria-busy="true" (and disable the control).
+   Core Button blocks get the primary look, the block's Outline style gets
+   secondary. Variants only set --btn-* variables; the shared rules read them.
+   ===================================================================== */
+
+:is(.svlti-btn, .wp-block-button__link, .wp-element-button, .hero-button a, .join-button a, .wpforms-submit) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid var(--btn-border, var(--svlti-brand));
+  border-radius: var(--radius-full);
+  background: var(--btn-bg, var(--svlti-brand));
+  color: var(--btn-fg, #fff);
+  font-family: inherit;
+  font-size: var(--btn-font-size, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+/* Hover: one colour step and a small lift */
+:is(.svlti-btn, .wp-block-button__link, .wp-element-button, .hero-button a, .join-button a, .wpforms-submit):hover {
+  border-color: var(--btn-border-hover, var(--svlti-brand-strong));
+  background: var(--btn-bg-hover, var(--svlti-brand-strong));
+  color: var(--btn-fg-hover, #fff);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--btn-shadow-hover, var(--shadow-md));
+}
+
+/* Active: a short press */
+:is(.svlti-btn, .wp-block-button__link, .wp-element-button, .hero-button a, .join-button a, .wpforms-submit):active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+/* Focus: 3px ring, with the 2px gap filled by --btn-ring-gap (white unless the button sits on a dark panel) */
+:is(
+  .svlti-btn,
+  .wp-block-button__link,
+  .wp-element-button,
+  .hero-button a,
+  .join-button a,
+  .wpforms-submit
+):focus-visible {
+  outline: var(--focus-ring-width) solid var(--btn-ring, var(--focus-ring));
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--btn-ring-gap, #fff);
+}
+
+/* Disabled (native or aria-disabled): muted and flat. #515160 on #E0E0E4 is 5.9:1 */
+:is(.svlti-btn, .wp-block-button__link, .wp-element-button, .hero-button a, .join-button a, .wpforms-submit):is(
+  :disabled,
+  [aria-disabled='true']
+) {
+  border-color: var(--svlti-muted-bg);
+  background: var(--svlti-muted-bg);
+  color: var(--svlti-muted-ink);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading: the label is hidden (it stays in the accessibility tree) and a spinner shows in its place */
+:is(
+  .svlti-btn,
+  .wp-block-button__link,
+  .wp-element-button,
+  .hero-button a,
+  .join-button a,
+  .wpforms-submit
+)[aria-busy='true'] {
+  color: transparent;
+  pointer-events: none;
+  cursor: progress;
+  transform: none;
+}
+
+:is(
+    .svlti-btn,
+    .wp-block-button__link,
+    .wp-element-button,
+    .hero-button a,
+    .join-button a,
+    .wpforms-submit
+  )[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 1.125em;
+  height: 1.125em;
+  margin: auto;
+  border: 2px solid var(--btn-fg, #fff);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: svlti-spin 0.7s linear infinite;
+}
+
+@keyframes svlti-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Variants (variables only) ---- */
+
+/* Secondary: brand outline, tonal fill on hover */
+.svlti-btn--secondary,
+.wp-block-button.is-style-outline > .wp-block-button__link {
+  --btn-bg: transparent;
+  --btn-fg: var(--svlti-brand-strong);
+  --btn-border: var(--svlti-brand);
+  --btn-bg-hover: var(--svlti-brand-tint);
+  --btn-fg-hover: var(--svlti-brand-strong);
+  --btn-border-hover: var(--svlti-brand-strong);
+  --btn-shadow-hover: var(--shadow-sm);
+}
+
+/* Core's outline style pins background-color: transparent with a strong selector */
+.wp-block-button.is-style-outline > .wp-block-button__link:not(.has-background):hover {
+  background-color: var(--btn-bg-hover);
+}
+
+/* Ghost: text only, tint on hover */
+.svlti-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--svlti-brand-strong);
+  --btn-border: transparent;
+  --btn-bg-hover: var(--svlti-brand-tint);
+  --btn-fg-hover: var(--svlti-brand-strong);
+  --btn-border-hover: transparent;
+  --btn-shadow-hover: none;
+}
+
+/* Inverse: white button on dark green / teal panels and photos, with a white focus ring */
+.svlti-btn--inverse {
+  --btn-bg: #fff;
+  --btn-fg: var(--svlti-brand-strong);
+  --btn-border: #fff;
+  --btn-bg-hover: var(--svlti-brand-tint);
+  --btn-fg-hover: var(--svlti-brand-deep);
+  --btn-border-hover: var(--svlti-brand-tint);
+  --btn-ring: #fff;
+  --btn-ring-gap: transparent;
+}
+
+/* Inverse outline: white outline on dark panels, fills white on hover */
+.svlti-btn--inverse-outline {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-border: #fff;
+  --btn-bg-hover: #fff;
+  --btn-fg-hover: var(--svlti-brand-strong);
+  --btn-border-hover: #fff;
+  --btn-ring: #fff;
+  --btn-ring-gap: transparent;
+}
+
+/* ---- Sizes and layout ---- */
+
+.svlti-btn.svlti-btn--sm {
+  --btn-font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+.svlti-btn.svlti-btn--lg,
+.hero-button a,
+.join-button a,
+.svlti-form button.wpforms-submit {
+  --btn-font-size: 1.0625rem;
+  min-height: 52px;
+  padding: 0.75rem 2rem;
+}
+
+.svlti-btn.svlti-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* ---- Context ---- */
+
+/* Header Donate keeps its heart icon and stays on one line */
+.site-header .site-header__donate .wp-block-button__link {
+  white-space: nowrap;
+}
+
+/* WPForms submit sits centred under the form */
+.svlti-form .wpforms-submit-container {
+  text-align: center;
+}
+
+/* Courses search bar: the Filters toggle matches the height of the search field and button */
+.svlti-courses-filter-wrap > .svlti-btn {
+  height: 100%;
+}
+
+/* Milestones dialog steps keep their left-aligned two-up layout */
+.ms-dialog__step.svlti-btn {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.svlti-btn, .wp-block-button__link, .wp-element-button, .hero-button a, .join-button a, .wpforms-submit):is(
+    :hover,
+    :active
+  ) {
+    transform: none;
+  }
+}

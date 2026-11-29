@@ -168,10 +168,10 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
             <label for="svlti-course-search" class="screen-reader-text">Search courses</label>
             <input id="svlti-course-search" class="svlti-courses-search" type="search" name="course_search"
                 value="<?= esc_attr($keyword) ?>" placeholder="Search courses">
-            <button type="submit" class="svlti-courses-submit">Search</button>
+            <button type="submit" class="svlti-courses-submit svlti-btn">Search</button>
 
             <div class="svlti-courses-filter-wrap" data-svlti-filter>
-                <button type="button" class="custom-filter-btn px-4 svlti-courses-filter-btn" aria-expanded="false"
+                <button type="button" class="svlti-courses-filter-btn svlti-btn svlti-btn--secondary" aria-expanded="false"
                     aria-controls="svlti-courses-filter-panel" id="svlti-courses-filter-btn" data-svlti-filter-toggle>
                     <?= esc_html($filter_label) ?>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -221,8 +221,8 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                     </fieldset>
 
                     <div class="svlti-filter-actions">
-                        <button type="submit" class="svlti-filter-apply">Apply</button>
-                        <a href="<?= esc_url($catalogue_url) ?>" class="svlti-filter-clear">Clear</a>
+                        <button type="submit" class="svlti-filter-apply svlti-btn svlti-btn--sm">Apply</button>
+                        <a href="<?= esc_url($catalogue_url) ?>" class="svlti-filter-clear svlti-btn svlti-btn--ghost svlti-btn--sm">Clear</a>
                     </div>
                 </div>
             </div>
@@ -325,7 +325,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 
                         <div class="mt-auto">
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="block text-center bg-[#247565] text-white text-sm font-medium rounded-md py-2 hover:bg-[#1a604d] transition-colors">
+                                class="svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
                                 View course details
                             </a>
                         </div>
