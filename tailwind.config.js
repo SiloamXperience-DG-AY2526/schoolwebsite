@@ -7,6 +7,7 @@ module.exports = {
     "./parts/**/*.{php,html}",
     "./patterns/**/*.{php,html}",
     "./inc/**/*.php",
+    "./assets/js/**/*.js",
   ],
   theme: {
     extend: {

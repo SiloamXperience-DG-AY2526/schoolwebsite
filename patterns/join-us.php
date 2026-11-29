@@ -105,7 +105,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-96 rounded-xl overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-96 rounded-xl overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.png"
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.webp"
                         alt="Volunteer teaching students" />
                 </figure>
                 <!-- /wp:image -->

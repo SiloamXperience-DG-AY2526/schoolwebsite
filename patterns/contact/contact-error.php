@@ -18,7 +18,7 @@
             
             <!-- wp:image {"sizeSlug":"full","className":"mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg"} -->
             <figure class="wp-block-image size-full mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/cross.png" alt="Cross" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/cross.png" alt="" aria-hidden="true" />
             </figure>
             <!-- /wp:image -->
 

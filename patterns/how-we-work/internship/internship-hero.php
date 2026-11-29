@@ -35,7 +35,7 @@
 
     <!-- wp:image {"sizeSlug":"large","className":"shadow-lg z-10"} -->
     <figure class="wp-block-image size-large corner-images absolute -top-4 left-4 w-[10rem] lg:w-[18rem] xl:w-[22rem] 2xl:w-[38rem] shadow-lg z-10">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/internship.png" alt="Children in classroom" />
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/how-we-work/internship.webp" alt="Children in classroom" />
     </figure>
     <!-- /wp:image -->
 

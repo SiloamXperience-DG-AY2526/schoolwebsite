@@ -32,7 +32,7 @@ if (has_post_thumbnail($post_id)) {
   $cover_url = get_the_post_thumbnail_url($post_id, 'large');
 }
 if (!$cover_url) {
-  $cover_url = get_template_directory_uri() . '/assets/images/listing/students.png';
+  $cover_url = get_template_directory_uri() . '/assets/images/listing/students.webp';
 }
 
 // About text fallback

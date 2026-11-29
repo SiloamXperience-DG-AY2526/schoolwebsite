@@ -672,6 +672,14 @@ html {
     outline-offset: 2px;
 }
 
+/* Course detail Enroll button (patterns/courses/course.php). Adding the
+   header part to single-course loads core's button CSS on this page, and its
+   word-break: break-word split "Enroll" into "Enrol / l" on phones. This
+   restores the browser default so it matches the page before the header. */
+.single-course .wp-block-buttons .wp-block-button__link {
+    word-break: normal;
+}
+
 /* =====================================================================
    SITE HEADER (Asher) - matches PRD "Toggle Improvement" Figures 1-5.
    Everything is scoped to .site-header so it does not change other menus.
@@ -1546,4 +1554,31 @@ html.svlti-dialog-open {
 /* Dialog heading takes focus on open so Escape works; no ring needed on a non-interactive heading */
 .svlti-enrol-dialog__title:focus {
     outline: none;
+}
+
+/* Language switcher (header bar + phone menu panel) */
+.svlti-lang { display: inline-flex; align-items: center; gap: 6px; }
+.svlti-lang__label { display: inline-flex; align-items: center; }
+.svlti-lang__select {
+    min-height: 40px;
+    max-width: 9.5rem;
+    padding: 6px 8px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+}
+.svlti-lang__select:focus-visible { outline: 3px solid var(--wp--preset--color--eucalyptus-110, #207860); outline-offset: 2px; }
+.svlti-lang--menu { display: none; }
+/* Google's own banner and tooltip would shift the layout */
+.skiptranslate iframe.goog-te-banner-frame, body > .skiptranslate { display: none !important; }
+body { top: 0 !important; }
+@media (max-width: 767px) {
+    .svlti-lang-in-menu .site-header__actions .svlti-lang { display: none; }
+    .svlti-lang-in-menu .wp-block-navigation__responsive-container.is-menu-open .svlti-lang--menu {
+        display: inline-flex;
+        margin: 24px;
+    }
 }

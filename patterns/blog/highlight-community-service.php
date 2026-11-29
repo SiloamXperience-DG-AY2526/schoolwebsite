@@ -29,7 +29,7 @@
         <div class="wp-block-group bg-white w-3/5 rounded-xl flex flex-col overflow-hidden">
             <!-- wp:image {"className":"w-full h-64 md:h-full"} -->
             <figure class="wp-block-image w-full h-64 md:h-full">
-                <img class="w-full h-full object-cover rounded-xl" src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/cherish.png" alt="cherish" />
+                <img class="w-full h-full object-cover rounded-xl" src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/cherish.webp" alt="cherish" />
             </figure>
             <!-- /wp:image -->
 
@@ -57,7 +57,7 @@
         <div class="wp-block-group bg-white w-full rounded-xl flex overflow-hidden">
             <!-- wp:image {"className":"w-1/2 h-full object-cover"} -->
             <figure class="wp-block-image w-1/2 h-full object-cover">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/speaker.png" alt="speaker" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/speaker.webp" alt="speaker" />
             </figure>
             <!-- /wp:image -->
 
@@ -88,7 +88,7 @@
     <div class="wp-block-group bg-white w-full rounded-xl flex overflow-hidden">
         <!-- wp:image {"className":"w-2/5 object-cover"} -->
         <figure class="wp-block-image w-2/5 object-cover">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/teach.png" alt="teach" />
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/teach.webp" alt="teach" />
         </figure>
         <!-- /wp:image -->
 
