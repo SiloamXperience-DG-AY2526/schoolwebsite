@@ -1,0 +1,49 @@
+# Prettier checks every file not listed here (npm run lint).
+# New files must pass. Format a file with: npx prettier --write <file>
+
+# Dependencies and build output
+node_modules/
+vendor/
+dist/
+build/
+dev/report/
+assets/css/main.css
+package-lock.json
+
+# Written by ACF (Field Groups / Post Types sync); keep its formatting
+acf-json/
+
+# WordPress block markup: Prettier would reflow the block comments, which the
+# Site Editor then reports as invalid blocks. Never auto-format these.
+templates/
+parts/
+
+# Legacy files that predate the formatting standard. They are listed so the
+# lint passes without rewriting whole files (and their line endings) in one go.
+# When you substantially edit one, format it in its own commit and remove it here.
+assets/css/custom.css
+assets/css/editor.css
+assets/css/milestones.css
+assets/js/accordion.js
+assets/js/course-enrol.js
+assets/js/course-tabs.js
+assets/js/filter-dropdown.js
+assets/js/header-menu.js
+assets/js/language-switcher.js
+assets/js/milestones.js
+assets/js/team-modal.js
+dev/axe-detail.mjs
+dev/blueprint-a11y.json
+dev/blueprint-norm.json
+dev/blueprint-perf.json
+dev/blueprint.json
+dev/check-pages.mjs
+dev/js-behaviour.mjs
+dev/keyboard.mjs
+dev/keyboard2.mjs
+dev/lh-detail.mjs
+dev/scroll-check.mjs
+HANDOVER.md
+wordpress-dashboard-guide.md
+tailwind.config.js
+tailwind.css

@@ -1,4 +1,33 @@
+# Dependencies and build output
 node_modules/
-.vscode/
+vendor/
 build/
+dist/
+*.zip
+
+# Harness output and scratch probes
 dev/report/
+*.tmp.php
+*.tmp.json
+
+# Secrets: never commit these
+.env
+.env.*
+*.key
+*.pem
+auth.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,6 +1,8 @@
 <?php
 /**
- * Title: Index
+ * Classic fallback required by WordPress. This is a block theme, so pages are
+ * rendered from templates/index.html and the other files in templates/; this
+ * file only runs if block templates are unavailable.
  */
 get_header();
 ?>

@@ -1,4 +1,12 @@
 <?php
+/**
+ * SVLTI theme bootstrap. Loads the helpers in inc/ (plugin fallbacks, security, courses,
+ * hub pages, site setup, settings, SEO, performance, language switcher), enqueues the
+ * theme CSS and scripts in assets/, registers the feature scripts patterns ask for, and
+ * holds theme-wide helpers (ACF validation, default taxonomy terms, the accordion
+ * and kses helpers). Content and layout live in templates/, parts/ and patterns/.
+ */
+
 defined('ABSPATH') || exit;
 
 require_once get_template_directory() . '/inc/plugins.php';
