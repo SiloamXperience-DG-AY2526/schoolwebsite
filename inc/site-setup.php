@@ -14,30 +14,31 @@ if (!defined('ABSPATH')) {
  * the file exists and the page has no template yet. Pages with a matching
  * templates/page-{slug}.html (milestones, our-people, courses, internships)
  * are picked up by WordPress by slug, so they need no template set.
+ * 'intro' (optional, hubs) is a one-line starter paragraph, editable as page content.
  * 'pattern' (optional) is a registered pattern used as starter content when the
  * page is first created.
  */
 function svlti_setup_pages() {
   return array(
-    'about'                       => array('title' => 'About Us', 'template' => 'hub'),
+    'about'                       => array('title' => 'About Us', 'template' => 'hub', 'intro' => 'Learn about our school, our mission and the people behind it.'),
     'about/our-story'             => array('title' => 'Our Story', 'pattern' => 'svlti/our-story'),
     'about/mission-vision-values' => array('title' => 'Mission, Vision & Values', 'pattern' => 'svlti/mission-vision-values'),
     'about/milestones'            => array('title' => 'Milestones'),
     'about/our-people'            => array('title' => 'Our People'),
-    'get-involved'                => array('title' => 'Get Involved', 'template' => 'hub'),
+    'get-involved'                => array('title' => 'Get Involved', 'template' => 'hub', 'intro' => 'There are many ways to support our students. Choose how you would like to help.'),
     'get-involved/donate'         => array('title' => 'Donate'),
     'get-involved/volunteer'      => array('title' => 'Volunteer'),
-    'curriculum'                  => array('title' => 'Student Curriculum', 'template' => 'hub'),
+    'curriculum'                  => array('title' => 'Student Curriculum', 'template' => 'hub', 'intro' => 'Find out what our students learn, how we assess them and what it costs.'),
     'curriculum/courses'          => array('title' => 'Course Catalogue'),
     'curriculum/policies'         => array('title' => 'Policies', 'template' => 'how-we-work'),
     'curriculum/student-conduct'  => array('title' => 'Student Conduct', 'template' => 'conduct'),
     'curriculum/assessments'      => array('title' => 'Assessments', 'template' => 'assessments'),
     'curriculum/fees'             => array('title' => 'Fees', 'template' => 'fees'),
-    'resources'                   => array('title' => 'Resources', 'template' => 'hub'),
+    'resources'                   => array('title' => 'Resources', 'template' => 'hub', 'intro' => 'Internships, events and news for students, families and partners.'),
     'resources/internships'       => array('title' => 'Internship Opportunities'),
     'resources/events'            => array('title' => 'Events'),
     'resources/news'              => array('title' => 'News', 'template' => 'blog'),
-    'contact'                     => array('title' => 'Contact Us', 'template' => 'hub'),
+    'contact'                     => array('title' => 'Contact Us', 'template' => 'hub', 'intro' => 'Get in touch with the school, or find out where we are.'),
     'contact/general-inquiries'   => array('title' => 'General Inquiries', 'template' => 'contact'),
     'contact/location'            => array('title' => 'Our Location', 'template' => 'find-us'),
   );
@@ -84,7 +85,9 @@ function svlti_site_setup_run() {
   $rows = array();
   $theme_dir = get_template_directory();
 
+  $order = 0;
   foreach (svlti_setup_pages() as $path => $def) {
+    $order += 10; // sitemap order; hub cards sort by this
     $existing = get_page_by_path($path, OBJECT, 'page');
     $slug = basename($path);
     $parent_path = dirname($path);
@@ -105,12 +108,18 @@ function svlti_site_setup_run() {
           $content = $pattern['content'];
         }
       }
+      if ($content === '' && !empty($def['intro'])) {
+        $content = "<!-- wp:paragraph {\"className\":\"svlti-hub-intro\"} -->
+<p class=\"svlti-hub-intro\">" . esc_html($def['intro']) . "</p>
+<!-- /wp:paragraph -->";
+      }
       $id = wp_insert_post(array(
         'post_type'    => 'page',
         'post_status'  => 'publish',
         'post_title'   => $def['title'],
         'post_name'    => $slug,
         'post_parent'  => $parent_id,
+        'menu_order'   => $order,
         'post_content' => $content,
       ), true);
       if (is_wp_error($id)) {

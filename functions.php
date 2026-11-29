@@ -1,4 +1,5 @@
 <?php
+require_once get_template_directory() . '/inc/hub.php';
 require_once get_template_directory() . '/inc/site-setup.php';
 require_once get_template_directory() . '/inc/svlti-settings.php';
 
