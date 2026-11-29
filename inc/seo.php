@@ -33,6 +33,8 @@ function svlti_current_canonical(): string
         $url = is_home() && !is_front_page() ? get_permalink(get_option('page_for_posts')) : home_url('/');
     } elseif (is_post_type_archive()) {
         $url = get_post_type_archive_link(get_query_var('post_type'));
+    } elseif (is_author()) {
+        $url = get_author_posts_url(get_queried_object_id());
     } elseif (is_category() || is_tag() || is_tax()) {
         $url = get_term_link(get_queried_object());
     } else {
