@@ -6,8 +6,8 @@
 
 $ms_status_labels = [
     'completed'   => 'Completed',
-    'in_progress' => 'In progress',
-    'disruption'  => 'Period of disruption',
+    'in_progress' => 'In Progress',
+    'disruption'  => 'Period of Disruption',
     'planned'     => 'Planned',
 ];
 
@@ -24,8 +24,14 @@ $ms_query = new WP_Query([
 ]);
 $ms_ids = wp_list_pluck($ms_query->posts, 'ID');
 
-// "What's Next" link only shows when the Events page exists.
-$ms_events_page = get_page_by_path('blog/upcoming-events');
+// "What's Next": text comes from SVLTI Settings > Milestones. The Events link only shows when that page is published.
+$ms_next_heading = function_exists('svlti_setting') ? svlti_setting('next_heading') : '';
+$ms_next_text    = function_exists('svlti_setting') ? svlti_setting('next_text') : '';
+$ms_next_button  = function_exists('svlti_setting') ? svlti_setting('next_button') : '';
+$ms_events_page  = get_page_by_path('resources/events');
+if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
+    $ms_events_page = null;
+}
 ?>
 
 <!-- wp:html -->
@@ -59,7 +65,7 @@ $ms_events_page = get_page_by_path('blog/upcoming-events');
             ?>
             <li class="ms-item ms-<?php echo esc_attr($ms_state); ?>">
                 <span class="ms-marker" aria-hidden="true"></span>
-                <button type="button" class="ms-card" data-ms-open="<?php echo esc_attr($ms_dlg); ?>" aria-haspopup="dialog">
+                <button type="button" class="ms-card" id="ms-card-<?php echo (int) $ms_id; ?>" data-ms-open="<?php echo esc_attr($ms_dlg); ?>" aria-haspopup="dialog">
                     <span class="ms-period"><?php echo esc_html($ms_period); ?></span>
                     <span class="ms-name"><?php echo esc_html($ms_title); ?></span>
                     <span class="ms-status"><?php echo esc_html($ms_status_labels[$ms_state]); ?></span>
@@ -94,9 +100,13 @@ $ms_events_page = get_page_by_path('blog/upcoming-events');
                     <nav class="ms-dialog__nav" aria-label="More milestones">
                         <?php if ($ms_prev) : ?>
                         <button type="button" class="ms-dialog__step" data-ms-go="ms-dialog-<?php echo (int) $ms_prev; ?>">Previous: <?php echo esc_html(get_the_title($ms_prev)); ?></button>
-                        <?php else : ?><span></span><?php endif; ?>
+                        <?php else : ?>
+                        <button type="button" class="ms-dialog__step" disabled>Previous</button>
+                        <?php endif; ?>
                         <?php if ($ms_next) : ?>
                         <button type="button" class="ms-dialog__step" data-ms-go="ms-dialog-<?php echo (int) $ms_next; ?>">Next: <?php echo esc_html(get_the_title($ms_next)); ?></button>
+                        <?php else : ?>
+                        <button type="button" class="ms-dialog__step" disabled>Next</button>
                         <?php endif; ?>
                     </nav>
                 </div>
@@ -112,13 +122,15 @@ $ms_events_page = get_page_by_path('blog/upcoming-events');
 </section>
 <!-- /wp:html -->
 
+<?php if ($ms_next_heading !== '' || $ms_next_text !== '') : ?>
 <!-- wp:html -->
-<section class="ms-next" aria-labelledby="ms-next-title">
+<section class="ms-next"<?php echo $ms_next_heading !== '' ? ' aria-labelledby="ms-next-title"' : ' aria-label="What is next"'; ?>>
     <p class="ms-next-eyebrow">What's next</p>
-    <h2 id="ms-next-title" class="ms-next-title">Building the full campus</h2>
-    <p class="ms-next-text">Classrooms, dormitories, a multipurpose hall and training workshops, a permanent home for hundreds of learners each year.</p>
+    <?php if ($ms_next_heading !== '') : ?><h2 id="ms-next-title" class="ms-next-title"><?php echo esc_html($ms_next_heading); ?></h2><?php endif; ?>
+    <?php if ($ms_next_text !== '') : ?><p class="ms-next-text"><?php echo nl2br(esc_html($ms_next_text)); ?></p><?php endif; ?>
     <?php if ($ms_events_page) : ?>
-    <a class="ms-next-btn" href="<?php echo esc_url(get_permalink($ms_events_page)); ?>">See upcoming events</a>
+    <a class="ms-next-btn" href="<?php echo esc_url(get_permalink($ms_events_page)); ?>"><?php echo esc_html($ms_next_button !== '' ? $ms_next_button : 'See Upcoming Events'); ?></a>
     <?php endif; ?>
 </section>
 <!-- /wp:html -->
+<?php endif; ?>
