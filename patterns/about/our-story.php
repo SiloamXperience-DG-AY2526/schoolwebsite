@@ -4,6 +4,7 @@
  * Title: Our Story Section
  * Slug: svlti/our-story
  * Categories: featured
+ * Description: Starter copy for the Our Story page. Replace with SVLTI-approved wording in the page editor.
  */
 ?>
 
@@ -12,10 +13,6 @@
 
     <!-- wp:group {"className":"bg-light-blue rounded-2xl p-12"} -->
     <div class="wp-block-group bg-light-blue rounded-2xl p-12">
-        <!-- wp:heading {"level":1,"className":"text-[36px] xl:text-[48px] 2xl:text-[60px] font-bold text-dark-green mb-6"} -->
-        <h1 class="wp-block-heading text-[36px] xl:text-[48px] 2xl:text-[60px] font-bold text-dark-green mb-6">Our Story</h1>
-        <!-- /wp:heading -->
-
         <!-- wp:paragraph {"className":"text-gray-800 max-w-3xl 2xl:text-xl"} -->
         <p class="text-gray-800 max-w-3xl 2xl:text-xl">
             Siloam Vocational &amp; Life Skills Training Institute (SVLTI) helps young people in rural Cambodia
@@ -131,7 +128,9 @@
             From our first classes to the courses we run today, these are some of the moments that have shaped SVLTI.
         </p>
         <!-- /wp:paragraph -->
-        <!-- Milestone timeline pattern (Theo) goes here once it is merged. -->
+        <!-- wp:paragraph {"className":"text-gray-800 max-w-3xl mx-auto 2xl:text-xl"} -->
+        <p class="text-gray-800 max-w-3xl mx-auto 2xl:text-xl"><a href="/about/milestones/">See our full timeline of milestones</a></p>
+        <!-- /wp:paragraph -->
     </div>
     <!-- /wp:group -->
 

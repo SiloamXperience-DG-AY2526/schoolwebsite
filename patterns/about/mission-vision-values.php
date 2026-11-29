@@ -4,6 +4,7 @@
  * Title: Mission, Vision & Values Section
  * Slug: svlti/mission-vision-values
  * Categories: featured
+ * Description: Starter copy for the Mission, Vision & Values page. Replace with SVLTI-approved wording in the page editor.
  */
 
 // Same six values as the home page Vision section (patterns/home/vision.php), with a short meaning for each.
@@ -19,16 +20,6 @@ $values = [
 
 <!-- wp:group {"className":"flex flex-col w-full gap-12"} -->
 <div class="wp-block-group flex flex-col w-full gap-12">
-
-    <!-- wp:group {"className":"flex flex-col gap-3 text-center"} -->
-    <div class="wp-block-group flex flex-col gap-3 text-center">
-        <!-- wp:heading {"level":1,"className":"text-[36px] xl:text-[48px] 2xl:text-[60px] font-bold text-[#333333]"} -->
-        <h1 class="wp-block-heading text-[36px] xl:text-[48px] 2xl:text-[60px] font-bold text-[#333333]">
-            Mission, Vision <span class="text-dark-green">&amp; Values</span>
-        </h1>
-        <!-- /wp:heading -->
-    </div>
-    <!-- /wp:group -->
 
     <!-- wp:group {"className":"flex flex-wrap items-center gap-12"} -->
     <div class="wp-block-group flex flex-wrap items-center gap-12">
@@ -104,8 +95,13 @@ $values = [
             <?php foreach ($values as $value => $meaning) : ?>
                 <!-- wp:group {"className":"bg-white rounded-2xl p-6 shadow-md","style":{"spacing":{"margin":{"top":"0"}}}} -->
                 <div class="wp-block-group bg-white rounded-2xl p-6 shadow-md" style="margin-top:0">
-                    <h3 class="text-xl font-semibold text-dark-green mb-2"><?php echo esc_html($value); ?></h3>
+                    <!-- wp:heading {"level":3,"className":"text-xl font-semibold text-dark-green mb-2"} -->
+                    <h3 class="wp-block-heading text-xl font-semibold text-dark-green mb-2"><?php echo esc_html($value); ?></h3>
+                    <!-- /wp:heading -->
+
+                    <!-- wp:paragraph {"className":"text-gray-800 2xl:text-xl"} -->
                     <p class="text-gray-800 2xl:text-xl"><?php echo esc_html($meaning); ?></p>
+                    <!-- /wp:paragraph -->
                 </div>
                 <!-- /wp:group -->
             <?php endforeach; ?>
