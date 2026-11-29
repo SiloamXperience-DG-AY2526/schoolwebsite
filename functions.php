@@ -30,6 +30,34 @@ function svlti_avoid_duplicate_block_title() {
 }
 add_action('wp_head', 'svlti_avoid_duplicate_block_title', 0);
 
+// These home-page pattern images sit below the hero and bypass content image optimisation.
+function svlti_lazy_load_home_images($block_content) {
+  if (!is_front_page()) {
+    return $block_content;
+  }
+
+  $image = new WP_HTML_Tag_Processor($block_content);
+  if (!$image->next_tag('IMG')) {
+    return $block_content;
+  }
+
+  $base = get_template_directory_uri() . '/assets/images/home/';
+  $sources = array('mission-1.png', 'mission-1.webp', 'mission-2.png', 'vision.png', 'vision.webp');
+  $src = $image->get_attribute('src');
+  if (!in_array($src, array_map(static function ($name) use ($base) {
+    return $base . $name;
+  }, $sources), true) || $image->get_attribute('loading') !== null || $image->get_attribute('fetchpriority') === 'high') {
+    return $block_content;
+  }
+
+  $image->set_attribute('loading', 'lazy');
+  if ($image->get_attribute('decoding') === null) {
+    $image->set_attribute('decoding', 'async');
+  }
+  return $image->get_updated_html();
+}
+add_filter('render_block_core/image', 'svlti_lazy_load_home_images');
+
 
 function svlti_scripts() {
   // Google Fonts import
@@ -63,6 +91,23 @@ function svlti_scripts() {
     filemtime(get_template_directory() . '/assets/js/header-menu.js'),
     array('in_footer' => true, 'strategy' => 'defer')
   );
+
+  // Milestones page: styles and detail dialog script (only on the Milestones page)
+  if (is_page('milestones')) {
+    wp_enqueue_style(
+      'svlti-milestones',
+      get_template_directory_uri() . '/assets/css/milestones.css',
+      array('svlti-main'),
+      filemtime(get_template_directory() . '/assets/css/milestones.css')
+    );
+    wp_enqueue_script(
+      'svlti-milestones',
+      get_template_directory_uri() . '/assets/js/milestones.js',
+      array(),
+      filemtime(get_template_directory() . '/assets/js/milestones.js'),
+      array('in_footer' => true, 'strategy' => 'defer')
+    );
+  }
 }
 add_action('wp_enqueue_scripts', 'svlti_scripts');
 
@@ -77,6 +122,18 @@ function svlti_team_modal_script() {
   );
 }
 add_action('wp_enqueue_scripts', 'svlti_team_modal_script');
+
+// Milestones: end year cannot be earlier than start year
+add_filter('acf/validate_value/name=end_year', function ($valid, $value, $field, $input_name) {
+  if ($valid !== true || $value === '' || $value === null) {
+    return $valid;
+  }
+  $start = isset($_POST['acf']['field_6988649504cee']) ? $_POST['acf']['field_6988649504cee'] : '';
+  if ($start !== '' && (int) $value < (int) $start) {
+    return 'End year cannot be earlier than the start year.';
+  }
+  return $valid;
+}, 10, 4);
 
 // Register default terms for all taxonomies
 function svlti_seed_tax() {

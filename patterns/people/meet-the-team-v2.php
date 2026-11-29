@@ -12,12 +12,11 @@
     <div class="wp-block-group max-w-6xl mx-auto px-4 sm:px-6">
 
         <?php
-        // Tiers come from the Team "Level" field (team_level). Anyone without one is a team member.
-        $tiers = [
-            'head'   => 'Head',
-            'deputy' => 'Deputies',
-            'member' => 'Team Members',
-        ];
+        // Group names and their order come from the Team "Level" field choices
+        // (edit in ACF > Team Member > Level). Anyone without a level goes in the last group.
+        $level_field = function_exists('get_field_object') ? get_field_object('field_79e0f3242f5d6') : null;
+        $tiers = (is_array($level_field) && !empty($level_field['choices'])) ? $level_field['choices'] : ['member' => 'Team'];
+        $last_tier = array_key_last($tiers);
         $grouped = array_fill_keys(array_keys($tiers), []);
 
         $team_query = new WP_Query([
@@ -30,7 +29,7 @@
 
         foreach ($team_query->posts as $member) {
             $level = get_field('team_level', $member->ID);
-            $grouped[isset($tiers[$level]) ? $level : 'member'][] = $member->ID;
+            $grouped[isset($tiers[$level]) ? $level : $last_tier][] = $member->ID;
         }
         wp_reset_postdata();
 
