@@ -70,7 +70,7 @@ if ( '' !== $svlti_address ) {
                             <div class="wp-block-group rounded-xl overflow-hidden">
                                 <!-- wp:image {"alt":"School","className":"w-full h-64 object-cover"} -->
                                 <figure class="wp-block-image w-full h-64 object-cover find-img">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/places/schoolv2.png"
+                                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/places/schoolv2.webp"
                                         alt="School" />
                                 </figure>
                                 <!-- /wp:image -->

@@ -51,7 +51,7 @@
 
             <!-- wp:image {"sizeSlug":"large","className":"absolute -bottom-10 -right-10 w-[18rem] 2xl:w-[24rem] shadow-lg z-20"} -->
             <figure class="wp-block-image size-large absolute -bottom-10 -right-10 w-[18rem] 2xl:w-[24rem] shadow-lg z-20">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/mission-2.png" alt="Children in classroom" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/mission-2.webp" alt="Children in classroom" />
             </figure>
             <!-- /wp:image -->
 
