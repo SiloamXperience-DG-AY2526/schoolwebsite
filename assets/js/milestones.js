@@ -36,7 +36,8 @@
 
     var closer = e.target.closest('[data-ms-close]');
     if (closer) {
-      closer.closest('dialog').close();
+      var box = closer.closest('dialog');
+      if (box) box.close();
       return;
     }
 
@@ -46,7 +47,7 @@
       var target = step.getAttribute('data-ms-go');
       // Moving to another milestone: keep the original card as the place focus returns to.
       skipReturn = true;
-      current.close();
+      if (current) current.close();
       openDialog(target, null);
       var nextCard = document.querySelector('[data-ms-open="' + target + '"]');
       if (nextCard) opener = nextCard;

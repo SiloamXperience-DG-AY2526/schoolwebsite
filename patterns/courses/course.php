@@ -5,6 +5,8 @@
  */
 
 defined('ABSPATH') || exit;
+
+wp_enqueue_script('svlti-course-tabs'); // info tabs (assets/js/course-tabs.js)
 ?>
 
 <?php
@@ -193,40 +195,3 @@ $tabs = [
     </section>
   <?php endforeach; ?>
 </section>
-<script>
-(function () {
-  const list = document.querySelector('#svlti-course-tabs [data-tab-list]');
-  const tabs = Array.from(list.querySelectorAll('button'));
-  list.setAttribute('role', 'tablist');
-  list.setAttribute('aria-label', 'Course information');
-  list.hidden = false;
-  function activate(index, focus = false) {
-    tabs.forEach((tab, i) => {
-      const panel = document.getElementById(tab.dataset.panel);
-      const active = i === index;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      tab.style.borderColor = active ? '#247565' : 'transparent';
-      panel.hidden = !active;
-    });
-    if (focus) tabs[index].focus();
-  }
-  tabs.forEach((tab, index) => {
-    const panel = document.getElementById(tab.dataset.panel);
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panel.id);
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
-    tab.addEventListener('click', () => activate(index));
-    tab.addEventListener('keydown', (event) => {
-      const last = tabs.length - 1;
-      const next = {ArrowLeft: index ? index - 1 : last, ArrowRight: index === last ? 0 : index + 1, Home: 0, End: last}[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      activate(next, true);
-    });
-  });
-  activate(0);
-})();
-</script>

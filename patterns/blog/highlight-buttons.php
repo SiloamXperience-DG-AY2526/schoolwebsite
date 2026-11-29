@@ -6,6 +6,8 @@
  */
 
 defined('ABSPATH') || exit;
+
+wp_enqueue_script('svlti-filter-dropdown'); // filter panel (assets/js/filter-dropdown.js)
 ?>
 
 <!-- wp:html -->
@@ -37,14 +39,15 @@ defined('ABSPATH') || exit;
     }
     ?>
 
-    <div class="svlti-hl-filter-wrap" style="position:relative; display:inline-block;">
+    <div class="svlti-hl-filter-wrap" data-svlti-filter style="position:relative; display:inline-block;">
         <button
             type="button"
             class="custom-filter-btn px-4"
             aria-expanded="false"
             aria-haspopup="true"
             id="svlti-hl-filter-btn"
-            onclick="svltiHlToggleFilter(this)"
+            aria-controls="svlti-hl-filter-form"
+            data-svlti-filter-toggle
         >
             <?= esc_html($hl_label) ?>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width:14px;height:14px;margin-left:8px;transition:transform 0.2s;" aria-hidden="true">
@@ -57,6 +60,7 @@ defined('ABSPATH') || exit;
             method="get"
             action=""
             class="svlti-filter-dropdown hidden"
+            data-svlti-filter-panel
             style="
                 position: absolute;
                 top: calc(100% + 8px);
@@ -77,7 +81,7 @@ defined('ABSPATH') || exit;
                     name="svlti_hl_all"
                     id="svlti-hl-all"
                     value="1"
-                    onchange="svltiHlSelectAll(this)"
+                    data-svlti-filter-all
                     <?php checked(empty($selected_slugs)); ?>
                     style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                 >
@@ -95,7 +99,7 @@ defined('ABSPATH') || exit;
                         type="checkbox"
                         name="highlight[]"
                         value="<?= esc_attr($slug) ?>"
-                        onchange="svltiHlCatChange(this)"
+                        data-svlti-filter-option
                         <?php checked($checked); ?>
                         style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                     >
@@ -104,79 +108,11 @@ defined('ABSPATH') || exit;
             <?php endforeach; ?>
 
             <div style="padding:8px 16px 4px;display:flex;gap:8px;">
-                <button
-                    type="submit"
-                    style="flex:1;padding:8px 0;background:#247565;color:#fff;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
-                    onmouseover="this.style.background='#195D4B'" onmouseout="this.style.background='#247565'"
-                >Apply</button>
-                <button
-                    type="button"
-                    onclick="svltiHlClearFilter()"
-                    style="flex:1;padding:8px 0;background:#f3f4f6;color:#374151;border:none;border-radius:8px;font-size:0.8125rem;font-weight:600;cursor:pointer;transition:background 0.2s;"
-                    onmouseover="this.style.background='#e5e7eb'" onmouseout="this.style.background='#f3f4f6'"
-                >Clear</button>
+                <button type="submit" class="svlti-filter-apply">Apply</button>
+                <button type="button" class="svlti-filter-clear" data-svlti-filter-clear="highlight">Clear</button>
             </div>
         </form>
     </div>
 </div>
 
-<script>
-(function () {
-    window.svltiHlToggleFilter = function (btn) {
-        var form = document.getElementById('svlti-hl-filter-form');
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!expanded));
-        form.classList.toggle('hidden');
-        var svg = btn.querySelector('svg');
-        if (svg) svg.style.transform = expanded ? '' : 'rotate(180deg)';
-    };
-
-    window.svltiHlSelectAll = function (allBox) {
-        if (allBox.checked) {
-            document.querySelectorAll('#svlti-hl-filter-form input[name="highlight[]"]')
-                .forEach(function (cb) { cb.checked = false; });
-        }
-    };
-
-    window.svltiHlCatChange = function (cb) {
-        if (cb.checked) {
-            var allBox = document.getElementById('svlti-hl-all');
-            if (allBox) allBox.checked = false;
-        } else {
-            var checked = document.querySelectorAll('#svlti-hl-filter-form input[name="highlight[]"]:checked');
-            if (checked.length === 0) {
-                var allBox2 = document.getElementById('svlti-hl-all');
-                if (allBox2) allBox2.checked = true;
-            }
-        }
-    };
-
-    window.svltiHlClearFilter = function () {
-        var allBox = document.getElementById('svlti-hl-all');
-        if (allBox) allBox.checked = true;
-        document.querySelectorAll('#svlti-hl-filter-form input[name="highlight[]"]')
-            .forEach(function (cb) { cb.checked = false; });
-        var url = new URL(window.location.href);
-        url.searchParams.delete('highlight');
-        url.searchParams.delete('highlight[]');
-        window.location.href = url.toString();
-    };
-
-    document.addEventListener('click', function (e) {
-        var wrap = document.querySelector('.svlti-hl-filter-wrap');
-        if (wrap && !wrap.contains(e.target)) {
-            var form = document.getElementById('svlti-hl-filter-form');
-            var btn  = document.getElementById('svlti-hl-filter-btn');
-            if (form && !form.classList.contains('hidden')) {
-                form.classList.add('hidden');
-                if (btn) {
-                    btn.setAttribute('aria-expanded', 'false');
-                    var svg = btn.querySelector('svg');
-                    if (svg) svg.style.transform = '';
-                }
-            }
-        }
-    });
-})();
-</script>
 <!-- /wp:html -->

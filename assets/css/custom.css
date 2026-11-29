@@ -1607,6 +1607,14 @@ ul.svlti-hub-links {
     color: #374151;
 }
 
+.svlti-filter-apply:hover {
+    background: #195D4B;
+}
+
+.svlti-filter-clear:hover {
+    background: #e5e7eb;
+}
+
 @media (max-width: 480px) {
     .svlti-courses-filter-wrap {
         position: static;
