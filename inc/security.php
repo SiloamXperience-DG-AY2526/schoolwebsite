@@ -153,9 +153,24 @@ function svlti_block_author_enumeration(): void
 // Priority 0: before redirect_canonical() turns ?author=1 into /author/<login>/.
 add_action('template_redirect', 'svlti_block_author_enumeration', 0);
 
-/** Same login error for a wrong username and a wrong password. */
-function svlti_generic_login_error()
+/**
+ * Same login error for a wrong username, wrong email and wrong password, so the login form
+ * cannot be used to discover account names. Other messages (empty field, expired reset
+ * link, logged out) are left as they are so staff still get useful guidance.
+ */
+function svlti_generic_login_error($user)
 {
-    return esc_html__('The username or password is incorrect.', 'svlti');
+    if (!is_wp_error($user)) {
+        return $user;
+    }
+    $codes = array_intersect($user->get_error_codes(), ['invalid_username', 'invalid_email', 'incorrect_password']);
+    if (!$codes) {
+        return $user;
+    }
+    return new WP_Error('svlti_invalid_login', esc_html__('The username or password is incorrect.', 'svlti'));
 }
-add_filter('login_errors', 'svlti_generic_login_error');
+add_filter('authenticate', 'svlti_generic_login_error', 100);
+add_filter('shake_error_codes', function ($codes) {
+    $codes[] = 'svlti_invalid_login';
+    return $codes;
+});
