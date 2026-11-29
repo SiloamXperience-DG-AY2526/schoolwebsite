@@ -1263,3 +1263,22 @@ ul.svlti-hub-links {
     margin: 4px 0 0;
     overflow-wrap: anywhere;
 }
+
+/* Events listing: let cards grow to fit the type label */
+.svlti-page--listing .event-card {
+    height: auto;
+    min-height: 278px;
+}
+
+.svlti-pagination .page-numbers {
+    padding: 6px 14px;
+    border: 1px solid #207860;
+    border-radius: 9999px;
+    color: #207860;
+    text-decoration: none;
+}
+
+.svlti-pagination .page-numbers.current {
+    background: #2b8c77;
+    color: #fff;
+}
