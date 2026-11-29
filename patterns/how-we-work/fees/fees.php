@@ -8,12 +8,12 @@
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group relative flex flex-col w-full">
 
-  <!-- wp:heading {"className":"text-[56px] font-semibold"} -->
-  <h2 class="wp-block-heading text-[56px] text-left font-semibold">
+  <!-- wp:heading {"level":1,"className":"text-[56px] font-semibold"} -->
+  <h1 class="wp-block-heading text-[56px] text-left font-semibold">
     <span class="drop-shadow text-dark-green">Fees</span>
     <span class="text-black drop-shadow">&amp; </span>
     <span class="text-dark-green drop-shadow"> Payment Procedure</span>
-  </h2>
+  </h1>
   <!-- /wp:heading -->
 
   <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed pb-5"} -->

@@ -112,7 +112,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
        class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= ($current_cat === 'all' ? 'bg-[#2b8c77] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
+           <?= ($current_cat === 'all' ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition') ?>">
       All
     </a>
 
@@ -124,7 +124,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
            class="w-full max-w-[420px] text-center
            px-8 py-4 rounded-full text-base font-medium
            border-2
-           <?= $active ? 'bg-[#2b8c77] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition' ?>
+           <?= $active ? 'bg-[#247565] text-white' : 'bg-transparent border-gray-300 text-gray-600 hover:bg-white/50 transition' ?>
            transition">
           <?= esc_html($term->name) ?>
         </a>

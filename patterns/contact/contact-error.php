@@ -43,8 +43,8 @@
 
         <!-- wp:buttons {"layout":{"type":"flex"}} -->
         <div class="wp-block-buttons justify-center mt-10">
-            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
-            <div class="wp-block-button error-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
+            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
+            <div class="wp-block-button error-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
                 <a class="wp-block-button__link wp-element-button" href="/contact">Try again</a>
             </div>
             <!-- /wp:button -->

@@ -165,9 +165,9 @@ $chip_class = function (bool $active) {
 
                     <div class="p-6 flex flex-col">
 
-                        <h3 class="text-xl font-bold text-gray-900 mb-3">
+                        <h2 class="text-xl font-bold text-gray-900 mb-3">
                             <?= esc_html($c['title']) ?>
-                        </h3>
+                        </h2>
 
                         <?php if (!empty($c['categories'])): ?>
                             <div class="flex flex-wrap gap-2 mb-3">

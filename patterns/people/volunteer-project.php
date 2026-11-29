@@ -58,15 +58,15 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
       <!-- wp:group {"className":"space-y-6","layout":{"type":"constrained"}} -->
       <div class="wp-block-group space-y-6">
 
-        <!-- wp:heading {"level":2,"className":"text-header-sm text-black"} -->
-        <h2 class="wp-block-heading text-header-sm text-black">
+        <!-- wp:heading {"level":1,"className":"text-header-sm text-black"} -->
+        <h1 class="wp-block-heading text-header-sm text-black">
           <?php echo esc_html($post_title); ?>
-        </h2>
+        </h1>
         <!-- /wp:heading -->
 
         <!-- About -->
         <div class="wp-block-group space-y-2">
-          <h3 class="wp-block-heading text-paragraph-normal text-elm-120 mb-2">About the opportunity</h3>
+          <h2 class="wp-block-heading text-paragraph-normal text-elm-120 mb-2">About the opportunity</h2>
           <p class="text-paragraph-normal text-neutral-120">
             <?php echo esc_html($excerpt); ?>
           </p>
@@ -75,7 +75,7 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <!-- Tasks -->
         <?php if (!empty($tasks)) : ?>
           <div class="wp-block-group space-y-2">
-            <h3 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Tasks</h3>
+            <h2 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Tasks</h2>
             <p class="text-neutral-120 text-paragraph-sm">
               <?php echo esc_html($tasks); ?>
             </p>
@@ -85,7 +85,7 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <!-- Time Commitment -->
         <?php if (!empty($slots)) : ?>
           <div class="wp-block-group space-y-2">
-            <h3 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Time Commitment</h3>
+            <h2 class="wp-block-heading text-elm-120 text-paragraph-normal mb-2">Time Commitment</h2>
             <p class="text-neutral-120 text-paragraph-sm">
               <?php echo esc_html($slots); ?>
             </p>
@@ -96,12 +96,12 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
         <div class="wp-block-group flex flex-wrap gap-3 pt-4">
           <?php if (is_array($project_terms) && !is_wp_error($project_terms) && !empty($project_terms)) : ?>
             <?php foreach ($project_terms as $t) : ?>
-              <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-100 text-paragraph-xsm">
+              <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-200 text-paragraph-xsm">
                 <?php echo esc_html($t->name); ?>
               </span>
             <?php endforeach; ?>
           <?php else : ?>
-            <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-100 text-paragraph-xsm">
+            <span class="px-4 py-2 rounded-full bg-eucalyptus-70 text-neutral-200 text-paragraph-xsm">
               Uncategorized
             </span>
           <?php endif; ?>
@@ -123,8 +123,8 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
 
         <!-- wp:buttons {"className":"self-end"} -->
         <div class="wp-block-buttons self-end">
-            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
-            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
+            <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]"} -->
+            <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#207860] to-[#206378]">
                 <a class="wp-block-button__link wp-element-button">I want to Volunteer</a>
             </div>
             <!-- /wp:button -->
