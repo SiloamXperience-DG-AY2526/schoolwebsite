@@ -54,7 +54,7 @@ defined('ABSPATH') || exit;
 
             <!-- wp:image {"sizeSlug":"full","className":"pl-10 w-full h-full object-cover"} -->
             <figure class="wp-block-image size-full pl-10 w-full h-full 2xl:w-[150%] object-cover">
-                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/group.webp" alt="Group" />
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/group.webp" alt="SVLTI team members together" />
             </figure>
             <!-- /wp:image -->
 

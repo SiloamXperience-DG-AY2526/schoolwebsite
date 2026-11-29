@@ -552,14 +552,16 @@ html {
 
 .svlti-acc-search input {
     padding: 0.75rem 1rem;
-    border: 2px solid #C1C1C9;
+    /* #767680 keeps the field edge at 3:1+ against white (WCAG 1.4.11) */
+    border: 2px solid #767680;
     border-radius: 0.5rem;
     font: inherit;
 }
 
 .svlti-acc-search input:focus-visible {
-    outline: none;
-    border-color: #1C8A6A;
+    outline: 3px solid #195D4B;
+    outline-offset: 2px;
+    border-color: #195D4B;
 }
 
 .svlti-acc-search__status {
@@ -1371,10 +1373,15 @@ ul.svlti-hub-links {
     border-color: var(--wp--preset--color--eucalyptus-110, #207860);
 }
 
-.svlti-hub-card__link:focus-visible,
-.svlti-hub-cta__button:focus-visible {
+.svlti-hub-card__link:focus-visible {
     outline: 2px solid var(--wp--preset--color--elm-100, #2C89A5);
     outline-offset: 2px;
+}
+
+/* The CTA buttons sit on dark green / teal panels: a white ring keeps 3:1+ there */
+.svlti-hub-cta__button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
 .svlti-page .svlti-hub-image img {
@@ -1760,4 +1767,66 @@ body { top: 0 !important; }
         display: inline-flex;
         margin: 24px;
     }
+}
+
+/* =====================================================================
+   Accessibility baseline (WCAG 2.2 AA)
+   ===================================================================== */
+
+/* Default keyboard focus ring for anything without its own rule. :where()
+   keeps specificity at 0 so component rules above still win. #195D4B is
+   7.7:1 on white and 3:1+ on the light-blue page gradient. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #195D4B;
+    outline-offset: 2px;
+}
+
+/* Small "back" arrows on course and internship pages: 44x44 tap area while
+   the 9x16 arrow stays where it was */
+.svlti-back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -14px 0 0 -6px;
+    border-radius: 999px;
+}
+
+/* Footer menu links: at least 24px tall (WCAG 2.5.8 target size) */
+.site-footer .wp-block-navigation-item__content {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+/* Respect reduced motion everywhere: no smooth scrolling, transitions or
+   animations beyond a single instant frame */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Arrow sits on a photo on course pages and on white on internship pages:
+   dark ring plus a white halo stays visible on both */
+.svlti-back-link:focus-visible {
+    outline: 3px solid #195D4B;
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px #fff;
+}
+
+/* Internship card: room above the eyebrow so the 44px back link and its
+   focus ring do not cover the company name */
+.svlti-job-card {
+    padding-top: 4rem;
 }

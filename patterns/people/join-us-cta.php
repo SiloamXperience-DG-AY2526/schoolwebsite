@@ -43,7 +43,7 @@ defined('ABSPATH') || exit;
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
@@ -56,7 +56,7 @@ defined('ABSPATH') || exit;
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
@@ -69,7 +69,7 @@ defined('ABSPATH') || exit;
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
