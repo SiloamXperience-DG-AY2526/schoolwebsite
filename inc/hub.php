@@ -44,7 +44,7 @@ function svlti_hub_cards_shortcode() {
   if (!$children) {
     return '';
   }
-  $html = '<ul class="svlti-hub-links">';
+  $html = '<ul class="svlti-hub-links" data-reveal-stagger>';
   foreach ($children as $child) {
     $desc = svlti_hub_description($child);
     $html .= '<li class="svlti-hub-card"><a class="svlti-hub-card__link" href="' . esc_url(get_permalink($child)) . '">'
@@ -82,7 +82,7 @@ function svlti_main_hubs_shortcode() {
       . ($desc !== '' ? '<span class="svlti-hub-card__desc">' . esc_html($desc) . '</span>' : '')
       . '</a></li>';
   }
-  return $html === '' ? '' : '<ul class="svlti-hub-links">' . $html . '</ul>';
+  return $html === '' ? '' : '<ul class="svlti-hub-links" data-reveal-stagger>' . $html . '</ul>';
 }
 add_shortcode('svlti_main_hubs', 'svlti_main_hubs_shortcode');
 

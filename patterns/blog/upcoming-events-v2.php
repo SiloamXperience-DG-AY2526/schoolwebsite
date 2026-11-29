@@ -76,7 +76,7 @@ if (!function_exists('svlti_format_event_card_data')) {
 if (!function_exists('svlti_render_event_cards')) {
     function svlti_render_event_cards(WP_Query $query, bool $past = false): void
     {
-        echo '<div class="events-grid grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">';
+        echo '<div class="events-grid grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>';
         $idx = 0;
         while ($query->have_posts()) {
             $query->the_post();
@@ -131,7 +131,7 @@ $ev_chip     = function (bool $active) {
         </nav>
     <?php endif; ?>
 
-    <h2 class="mb-6 section-title" style="color:#207860">Upcoming events</h2>
+    <h2 data-reveal class="mb-6 section-title" style="color:#207860">Upcoming events</h2>
     <?php if ($ev_upcoming->have_posts()) : ?>
         <?php svlti_render_event_cards($ev_upcoming); ?>
         <?php
@@ -157,7 +157,7 @@ $ev_chip     = function (bool $active) {
     <?php endif; ?>
 
     <?php if ($ev_past->have_posts()) : ?>
-        <h2 class="mt-12 mb-6 section-title" style="color:#207860">Past events</h2>
+        <h2 data-reveal class="mt-12 mb-6 section-title" style="color:#207860">Past events</h2>
         <?php svlti_render_event_cards($ev_past, true); ?>
     <?php endif; ?>
     <!-- /wp:html -->

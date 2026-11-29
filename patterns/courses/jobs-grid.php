@@ -127,7 +127,7 @@ $jobs_q = new WP_Query($args);
   </div>
 
   <!-- RESULTS GRID -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-stagger>
     <?php if ($jobs_q->have_posts()) : ?>
       <?php while ($jobs_q->have_posts()) : $jobs_q->the_post();
         $id = get_the_ID();

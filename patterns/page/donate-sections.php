@@ -36,7 +36,7 @@ $btn = 'inline-flex items-center justify-center px-8 py-4 rounded-full text-base
 	<?php endif; ?>
 
 	<?php if ( '' !== $receipt ) : ?>
-		<h2 class="text-header-md text-dark-green mb-3"><?php esc_html_e( 'Request a donation receipt', 'svlti' ); ?></h2>
+		<h2 data-reveal class="text-header-md text-dark-green mb-3"><?php esc_html_e( 'Request a donation receipt', 'svlti' ); ?></h2>
 		<p class="mb-4"><?php esc_html_e( 'Already donated? Use the form to ask for your receipt.', 'svlti' ); ?></p>
 		<p>
 			<a class="underline font-medium" href="<?php echo esc_url( $receipt ); ?>" target="_blank" rel="noopener noreferrer">
@@ -45,7 +45,7 @@ $btn = 'inline-flex items-center justify-center px-8 py-4 rounded-full text-base
 			</a>
 		</p>
 	<?php elseif ( '' !== $email ) : ?>
-		<h2 class="text-header-md text-dark-green mb-3"><?php esc_html_e( 'Request a donation receipt', 'svlti' ); ?></h2>
+		<h2 data-reveal class="text-header-md text-dark-green mb-3"><?php esc_html_e( 'Request a donation receipt', 'svlti' ); ?></h2>
 		<p><?php esc_html_e( 'To request a receipt, please email', 'svlti' ); ?> <a class="underline" href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a>.</p>
 	<?php endif; ?>
 </div>

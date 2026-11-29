@@ -141,8 +141,8 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
   <!-- /wp:html -->
 
   <!-- Grid -->
-  <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6"} -->
-  <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger"} -->
+  <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
 
     <!-- wp:html -->
     <?php if ($projects_q->have_posts()) : ?>

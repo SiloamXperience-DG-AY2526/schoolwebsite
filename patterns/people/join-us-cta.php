@@ -16,8 +16,8 @@ defined('ABSPATH') || exit;
         <!-- wp:group {"className":"grid lg:grid-cols-2 gap-12 items-center","layout":{"type":"constrained"}} -->
         <div class="wp-block-group grid lg:grid-cols-2 gap-12 items-center">
 
-            <!-- wp:group {"layout":{"type":"constrained"}} -->
-            <div class="wp-block-group">
+            <!-- wp:group {"className":"reveal","layout":{"type":"constrained"}} -->
+            <div class="wp-block-group reveal">
 
                 <!-- wp:heading {"level":2,"className":"text-eucalyptus-110 text-header-xxl mb-2 leading-tight"} -->
                 <h2 class="wp-block-heading text-eucalyptus-110 text-header-xxl 2xl:text-[56px] mb-2 leading-tight">
@@ -101,8 +101,8 @@ defined('ABSPATH') || exit;
             </div>
             <!-- /wp:group -->
 
-            <!-- wp:group {"className":"flex justify-center","layout":{"type":"constrained"}} -->
-            <div class="wp-block-group flex justify-center">
+            <!-- wp:group {"className":"flex justify-center reveal","layout":{"type":"constrained"}} -->
+            <div class="wp-block-group flex justify-center reveal">
                 <!-- wp:image {"sizeSlug":"large","className":"svlti-join-photo w-[484px] h-[484px] rounded-full overflow-hidden border-4 border-white shadow-2xl"} -->
                 <figure class="wp-block-image size-large svlti-join-photo w-[484px] h-[484px] 2xl:w-[580px] 2xl:h-[580px] rounded-full overflow-hidden border-4 border-white shadow-2xl">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/team.webp" alt="SVLTI Volunteers" />

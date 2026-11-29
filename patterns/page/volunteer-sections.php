@@ -13,15 +13,15 @@ if ( '' === $pdpa ) {
 	$pdpa = __( 'Your details are used only to process your volunteer application and will not be shared without your consent.', 'svlti' );
 }
 ?>
-<!-- wp:heading {"level":2,"className":"text-header-md text-dark-green mb-4"} -->
-<h2 class="wp-block-heading text-header-md text-dark-green mb-4">Volunteer projects</h2>
+<!-- wp:heading {"level":2,"className":"text-header-md text-dark-green mb-4 reveal"} -->
+<h2 class="wp-block-heading text-header-md text-dark-green mb-4 reveal">Volunteer projects</h2>
 <!-- /wp:heading -->
 
 <!-- wp:pattern {"slug":"svlti/project-grid"} /-->
 
 <!-- wp:html -->
 <section class="svlti-volunteer-form mt-12" aria-labelledby="svlti-volunteer-signup">
-	<h2 id="svlti-volunteer-signup" class="text-header-md text-dark-green mb-4"><?php esc_html_e( 'Sign up to volunteer', 'svlti' ); ?></h2>
+	<h2 data-reveal id="svlti-volunteer-signup" class="text-header-md text-dark-green mb-4"><?php esc_html_e( 'Sign up to volunteer', 'svlti' ); ?></h2>
 	<?php if ( '' !== $form ) : ?>
 		<?php
 		if ( function_exists( 'svlti_render_form' ) ) {

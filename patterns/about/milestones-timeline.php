@@ -126,7 +126,7 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
 
 <?php if ($ms_next_heading !== '' || $ms_next_text !== '') : ?>
 <!-- wp:html -->
-<section class="ms-next" <?php if ($ms_next_heading !== '') : ?>aria-labelledby="ms-next-title"<?php else : ?>aria-label="What is next"<?php endif; ?>>
+<section class="ms-next" data-reveal <?php if ($ms_next_heading !== '') : ?>aria-labelledby="ms-next-title"<?php else : ?>aria-label="What is next"<?php endif; ?>>
     <p class="ms-next-eyebrow">What's next</p>
     <?php if ($ms_next_heading !== '') : ?><h2 id="ms-next-title" class="ms-next-title"><?php echo esc_html($ms_next_heading); ?></h2><?php endif; ?>
     <?php if ($ms_next_text !== '') : ?><p class="ms-next-text"><?php echo nl2br(esc_html($ms_next_text)); ?></p><?php endif; ?>

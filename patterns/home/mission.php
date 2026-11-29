@@ -12,8 +12,8 @@ defined('ABSPATH') || exit;
 <!-- wp:group {"className":"flex flex-wrap items-center justify-center gap-12 px-10 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
 <div class="wp-block-group flex flex-wrap items-center justify-center gap-12 px-10 py-24 2xl:max-w-[110rem] max-w-7xl mx-auto min-h-screen">
 
-    <!-- wp:group {"className":"flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%]","layout":{"type":"constrained"}} -->
-    <div class="wp-block-group flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%]">
+    <!-- wp:group {"className":"flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%] reveal","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%] reveal">
 
         <!-- wp:heading {"level":2,"className":"text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6"} -->
         <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6">Our Mission</h2>
@@ -35,8 +35,8 @@ defined('ABSPATH') || exit;
     </div>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"min-w-[280px] md:w-[50%]"} -->
-    <div class="wp-block-group min-w-[280px] md:w-[50%]">
+    <!-- wp:group {"className":"min-w-[280px] md:w-[50%] reveal"} -->
+    <div class="wp-block-group min-w-[280px] md:w-[50%] reveal">
 
         <!-- wp:group {"className":"mission-container relative w-[30rem] h-[26rem] 2xl:w-[40rem] 2xl:h-[36rem]"} -->
         <div class="wp-block-group mission-container relative w-[30rem] h-[26rem] 2xl:w-[40rem] 2xl:h-[36rem]">
