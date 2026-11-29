@@ -29,6 +29,10 @@ $location  = svlti_get_qs('location', '');
 $function_terms = get_terms(['taxonomy' => SVLTI_TAX_FUNCTION, 'hide_empty' => false]);
 $type_terms     = get_terms(['taxonomy' => SVLTI_TAX_TYPE, 'hide_empty' => false]);
 $loc_terms      = get_terms(['taxonomy' => SVLTI_TAX_LOCATION, 'hide_empty' => false]);
+// get_terms() returns WP_Error when a taxonomy is not registered (e.g. ACF inactive).
+$function_terms = is_array($function_terms) ? $function_terms : [];
+$type_terms     = is_array($type_terms) ? $type_terms : [];
+$loc_terms      = is_array($loc_terms) ? $loc_terms : [];
 
 // Build tax_query
 $tax_query = [];
