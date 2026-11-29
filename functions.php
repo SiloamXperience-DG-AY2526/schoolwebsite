@@ -1,4 +1,12 @@
 <?php
+require_once get_template_directory() . '/inc/courses.php';
+require_once get_template_directory() . '/inc/hub.php';
+require_once get_template_directory() . '/inc/site-setup.php';
+require_once get_template_directory() . '/inc/svlti-settings.php';
+require_once get_template_directory() . '/inc/seo.php';
+require_once get_template_directory() . '/inc/language.php';
+require_once get_template_directory() . '/inc/performance.php';
+
 // Register block pattern categories
 function svlti_register_pattern_categories() {
     register_block_pattern_category(
@@ -30,43 +38,10 @@ function svlti_avoid_duplicate_block_title() {
 }
 add_action('wp_head', 'svlti_avoid_duplicate_block_title', 0);
 
-// These home-page pattern images sit below the hero and bypass content image optimisation.
-function svlti_lazy_load_home_images($block_content) {
-  if (!is_front_page()) {
-    return $block_content;
-  }
-
-  $image = new WP_HTML_Tag_Processor($block_content);
-  if (!$image->next_tag('IMG')) {
-    return $block_content;
-  }
-
-  $base = get_template_directory_uri() . '/assets/images/home/';
-  $sources = array('mission-1.png', 'mission-1.webp', 'mission-2.png', 'vision.png', 'vision.webp');
-  $src = $image->get_attribute('src');
-  if (!in_array($src, array_map(static function ($name) use ($base) {
-    return $base . $name;
-  }, $sources), true) || $image->get_attribute('loading') !== null || $image->get_attribute('fetchpriority') === 'high') {
-    return $block_content;
-  }
-
-  $image->set_attribute('loading', 'lazy');
-  if ($image->get_attribute('decoding') === null) {
-    $image->set_attribute('decoding', 'async');
-  }
-  return $image->get_updated_html();
-}
-add_filter('render_block_core/image', 'svlti_lazy_load_home_images');
 
 
 function svlti_scripts() {
-  // Google Fonts import
-  wp_enqueue_style(
-    'svlti-fonts',
-    'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap',
-    array(),
-    null
-  );
+  // DM Sans is self-hosted (inline @font-face + preload in inc/performance.php).
 
   // Enqueue Tailwind and custom CSS on frontend
   wp_enqueue_style(
@@ -111,9 +86,9 @@ function svlti_scripts() {
 }
 add_action('wp_enqueue_scripts', 'svlti_scripts');
 
-// Meet the Team profile modal
+// Meet the Team profile modal: registered here, enqueued by patterns/people/meet-the-team-v2.php
 function svlti_team_modal_script() {
-  wp_enqueue_script(
+  wp_register_script(
     'svlti-team-modal',
     get_template_directory_uri() . '/assets/js/team-modal.js',
     array(),

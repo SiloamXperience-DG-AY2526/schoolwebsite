@@ -19,7 +19,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.png" alt="Students" />
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/students.webp" alt="Students" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -45,7 +45,7 @@
                     <div class="wp-block-buttons mt-auto w-full flex justify-end">
                         <!-- wp:button -->
                         <div class="wp-block-button listing-button text-button-normal">
-                            <a href="/people/join-us"
+                            <a href="/get-involved/volunteer"
                                 class="wp-block-button__link">
                                 I'm interested
                             </a>
@@ -64,7 +64,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids.png" alt="Kids" />
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids.webp" alt="Kids" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -90,7 +90,7 @@
                     <div class="wp-block-buttons mt-auto w-full flex justify-end">
                         <!-- wp:button -->
                         <div class="wp-block-button listing-button text-button-normal">
-                            <a href="/people/join-us"
+                            <a href="/get-involved/volunteer"
                                 class="wp-block-button__link">
                                 I'm interested
                             </a>
@@ -109,7 +109,7 @@
 
                 <!-- wp:image {"sizeSlug":"large","className":"w-full h-64 overflow-hidden"} -->
                 <figure class="wp-block-image size-large w-full h-64 overflow-hidden">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids-2.png" alt="Kids-2" />
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/listing/kids-2.webp" alt="Kids-2" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -135,7 +135,7 @@
                     <div class="wp-block-buttons mt-auto w-full flex justify-end">
                         <!-- wp:button -->
                         <div class="wp-block-button listing-button text-button-normal">
-                            <a href="/people/join-us"
+                            <a href="/get-involved/volunteer"
                                 class="wp-block-button__link">
                                 I'm interested
                             </a>

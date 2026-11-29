@@ -29,8 +29,8 @@
 
         <!-- wp:image {"className":"w-[22px] absolute left-4 top-4"} -->
         <figure class="wp-block-image w-[22px] absolute left-4 top-4">
-            <a href="/blog/highlights">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/chevron.png" alt="chevron" />
+            <a href="/resources/news" aria-label="Back to news">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/chevron.png" alt="" aria-hidden="true" />
             </a>
         </figure>
         <!-- /wp:image -->
@@ -102,7 +102,7 @@
 
             <!-- wp:image {"className":"w-2/5 h-full object-cover rounded-lg"} -->
             <figure class="wp-block-image w-2/5 h-full object-cover rounded-lg">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/expanded/teaching.png" alt="teaching" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog/expanded/teaching.webp" alt="teaching" />
             </figure>
             <!-- /wp:image -->
 

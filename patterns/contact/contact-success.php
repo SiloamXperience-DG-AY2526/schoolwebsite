@@ -18,7 +18,7 @@
 
             <!-- wp:image {"sizeSlug":"full","className":"mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg"} -->
             <figure class="wp-block-image size-full mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/hour-glass.png" alt="Hour Glass" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/hour-glass.png" alt="" aria-hidden="true" />
             </figure>
             <!-- /wp:image -->
 
@@ -40,7 +40,7 @@
         <div class="wp-block-buttons justify-center mt-10">
             <!-- wp:button {"className":"text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]"} -->
             <div class="wp-block-button hero-button text-white font-semibold rounded-md bg-gradient-to-r from-[#2CA585] to-[#2C89A5]">
-                <a class="wp-block-button__link wp-element-button" href="/home">Back to main page</a>
+                <a class="wp-block-button__link wp-element-button" href="/">Back to main page</a>
             </div>
             <!-- /wp:button -->
         </div>

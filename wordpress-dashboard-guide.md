@@ -135,6 +135,62 @@ New job listings can be created using two methods:
 
 ---
 
+### 2.6 Site Pages (About, Get Involved, Curriculum, Resources, Contact)
+
+The site has 21 pages in five groups. The five **hub pages** (About Us, Get Involved, Student Curriculum, Resources, Contact Us) show a short introduction and a card for each page under them.
+
+#### 2.6.1 Edit a page
+1. Navigate to **Pages > All Pages**.
+2. Hover over the title and click **Edit**.
+3. Change the text in the Block Editor and click **Update**.
+
+* **Hub pages:** the intro is the page text. Each card takes its title from the child page and its description from the child's **Excerpt** (open the child page, Document Settings, Excerpt). Cards appear in page order.
+* **Our Story, Mission, Vision & Values, Policies, Student Conduct, Assessments and Fees:** these are ordinary pages. Replace the starter text with the approved wording. Add alt text to every image.
+* **Pages that list things** (Course Catalogue, Internships, Events, News, Our People, Milestones) fill themselves from Courses, Jobs, Upcoming Events, Blogs, Team Members and Milestones. Add those items instead of editing the page.
+* If a list is empty, the page shows a friendly "nothing yet" message.
+
+#### 2.6.2 Courses, team and milestones
+* **Courses > Add New:** fill in the course fields. Set **Registration status** (open, closed or full) and paste the course's Google Form into **Registration form link**. The Enroll button opens the form in a pop-up.
+* **Team Members > Add New:** set the **Level** to choose which group the person appears in.
+* **Milestones > Add New:** set the years, **Status** and a short summary. They appear on the timeline in date order.
+* **Upcoming Events > Add New:** the **Event Start** date is needed for the event to appear.
+
+---
+
+### 2.7 SVLTI Settings
+
+**SVLTI Settings** (left menu, administrators only) holds the details that appear in many places, so you change them once.
+
+1. Click **SVLTI Settings**.
+2. Fill in the boxes you have answers for. The help text under each box explains what to enter.
+3. Click **Save changes**.
+
+| Section | What it controls |
+|---|---|
+| **Contact** | Email, phone, address and map. Used in the footer, the Contact hub and Our Location. |
+| **Donations** | Payment link and button label, receipt request form, introduction text. |
+| **Forms** | General Inquiries form (a Google Form link or a form plugin shortcode), volunteer form, default course registration form. |
+| **Languages** | Extra languages in the language switcher, one per line, such as `km Khmer`. |
+| **Milestones** | The "What's Next" heading, text and button on the Milestones page. |
+| **Social media** | Optional links shown in the footer. |
+
+> **Pro Tip:** Leave a box empty and that part of the site is hidden, or shows "coming soon". Nothing looks broken. A donate button, for example, only appears once a payment link is saved.
+
+---
+
+### 2.8 SVLTI Site Setup
+
+**Tools > SVLTI Site Setup** creates every page in the site map in one click. It sets the page parents and templates, adds starter text and adds redirects from the old web addresses to the new ones.
+
+1. Navigate to **Tools > SVLTI Site Setup**.
+2. Click the button to run it.
+3. Read the table that appears. It lists each page as created, already there or repaired.
+
+* It is safe to run again. It never replaces text you have written, and it keeps any template already chosen.
+* Only administrators see it. You normally run it once, when the site goes live, or after a page was deleted by mistake.
+
+---
+
 ## Part 3: The Block Editor (Gutenberg) - Master Class
 
 When you click "Add New" for a Post or Page, you enter the **Block Editor**. Content in WordPress is built using "Blocks"—individual pieces of content like text, images, or buttons.

@@ -32,7 +32,7 @@ if (has_post_thumbnail($post_id)) {
   $cover_url = get_the_post_thumbnail_url($post_id, 'large');
 }
 if (!$cover_url) {
-  $cover_url = get_template_directory_uri() . '/assets/images/listing/students.png';
+  $cover_url = get_template_directory_uri() . '/assets/images/listing/students.webp';
 }
 
 // About text fallback
@@ -58,10 +58,10 @@ $project_terms = taxonomy_exists($project_tax) ? get_the_terms($post_id, $projec
       <!-- wp:group {"className":"space-y-6","layout":{"type":"constrained"}} -->
       <div class="wp-block-group space-y-6">
 
-        <!-- wp:heading {"level":2,"className":"text-header-sm text-black"} -->
-        <h2 class="wp-block-heading text-header-sm text-black">
+        <!-- wp:heading {"level":1,"className":"text-header-sm text-black"} -->
+        <h1 class="wp-block-heading text-header-sm text-black">
           <?php echo esc_html($post_title); ?>
-        </h2>
+        </h1>
         <!-- /wp:heading -->
 
         <!-- About -->

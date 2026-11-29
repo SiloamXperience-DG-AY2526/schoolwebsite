@@ -18,7 +18,7 @@
             
             <!-- wp:image {"sizeSlug":"full","className":"mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg"} -->
             <figure class="wp-block-image size-full mx-auto mb-8 w-24 h-24 object-contain drop-shadow-lg">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/cross.png" alt="Cross" />
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/cross.png" alt="" aria-hidden="true" />
             </figure>
             <!-- /wp:image -->
 
@@ -34,7 +34,7 @@
 
             <!-- wp:paragraph {"className":"text-paragraph-lg mt-5"} -->
             <p class="text-paragraph-lg mt-5">
-                If the issue persists, contact our team for assistance at siloamcambodia@gmail.com
+                If the issue persists, contact our team<?php if ( svlti_has_setting( 'contact_email' ) ) : ?> for assistance at <?php echo esc_html( svlti_setting( 'contact_email' ) ); ?><?php endif; ?>.
             </p>
             <!-- /wp:paragraph -->
 

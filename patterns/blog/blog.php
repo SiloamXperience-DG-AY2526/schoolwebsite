@@ -54,7 +54,7 @@ if (!$excerpt) {
 }
 
 // blogs index link (adjust if needed)
-$blogs_index_url = home_url('/blogs');
+$blogs_index_url = home_url('/resources/news/');
 ?>
 
 
@@ -139,4 +139,4 @@ $blogs_index_url = home_url('/blogs');
         </div>
     </div>
 </div>
-<!-- /wp:cover -->
+<!-- /wp:cover -->
