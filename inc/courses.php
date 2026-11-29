@@ -137,9 +137,9 @@ function svlti_course_render_enrol( $post_id, $button_class ) {
 			</div>
 			<div class="svlti-enrol-dialog__actions">
 				<?php if ( '' !== $e['url'] ) : ?>
-					<a class="svlti-enrol-dialog__btn" href="<?php echo esc_url( $e['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open in new tab', 'svlti' ); ?></a>
+					<a class="svlti-enrol-dialog__btn svlti-btn svlti-btn--secondary svlti-btn--sm" href="<?php echo esc_url( $e['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open in new tab', 'svlti' ); ?></a>
 				<?php endif; ?>
-				<button type="button" class="svlti-enrol-dialog__btn svlti-enrol-dialog__btn--close" data-enrol-close><?php esc_html_e( 'Close', 'svlti' ); ?></button>
+				<button type="button" class="svlti-enrol-dialog__btn svlti-enrol-dialog__btn--close svlti-btn svlti-btn--sm" data-enrol-close><?php esc_html_e( 'Close', 'svlti' ); ?></button>
 			</div>
 		</div>
 	</dialog>
