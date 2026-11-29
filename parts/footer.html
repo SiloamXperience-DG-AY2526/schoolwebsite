@@ -32,11 +32,17 @@
 
   <!-- wp:group {"className":"border-t border-eucalyptus-110"} -->
   <div class="wp-block-group border-t border-eucalyptus-110">
-    <!-- wp:paragraph {"className":"max-w-7xl mx-auto px-6 md:px-16 py-4 text-paragraph-xsm"} -->
-    <p class="max-w-7xl mx-auto px-6 md:px-16 py-4 text-paragraph-xsm">
-      © Siloam Vocational &amp; Life Skills Training Institute
-    </p>
-    <!-- /wp:paragraph -->
+    <!-- wp:group {"className":"max-w-7xl mx-auto px-6 md:px-16 py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-paragraph-xsm svlti-footer-legal"} -->
+    <div class="wp-block-group max-w-7xl mx-auto px-6 md:px-16 py-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-paragraph-xsm svlti-footer-legal">
+      <!-- wp:paragraph {"className":"m-0"} -->
+      <p class="m-0">© Siloam Vocational &amp; Life Skills Training Institute</p>
+      <!-- /wp:paragraph -->
+
+      <!-- wp:shortcode -->
+      [svlti_privacy_link]
+      <!-- /wp:shortcode -->
+    </div>
+    <!-- /wp:group -->
   </div>
   <!-- /wp:group -->
 </div>

@@ -37,7 +37,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
         wp_reset_postdata();
 
         if (!$team_query->have_posts()) :
-            echo '<p class="text-sm opacity-70 text-center">No team members found.</p>';
+            echo svlti_empty_state('Introductions to our team are coming soon.', svlti_page_url('about/our-story'), 'Read our story', 'text-center'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
         endif;
 
         foreach ($tiers as $level => $tier_label) :

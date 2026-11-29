@@ -225,7 +225,14 @@ $jobs_q = new WP_Query($args);
         </div>
       <?php endwhile; wp_reset_postdata(); ?>
     <?php else : ?>
-      <p class="text-sm text-gray-600 md:col-span-3"><?= esc_html(($keyword || $function || $type || $location) ? 'No opportunities match your search. Try different filters.' : 'No internships or jobs are listed right now. Please check back soon.') ?></p>
+      <?php
+      if ($keyword || $function || $type || $location) {
+        echo svlti_empty_state('No opportunities match your search. Try different filters.', remove_query_arg(['function', 'type', 'location', 'q', 'paged']), 'Show all opportunities', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+      } else {
+        $volunteer_url = svlti_page_url('get-involved/volunteer');
+        echo svlti_empty_state('No internships or jobs are listed right now. Please check back soon.', $volunteer_url !== '' ? $volunteer_url : svlti_page_url('contact/general-inquiries'), $volunteer_url !== '' ? 'See volunteer opportunities' : 'Contact the school', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+      }
+      ?>
     <?php endif; ?>
   </div>
 

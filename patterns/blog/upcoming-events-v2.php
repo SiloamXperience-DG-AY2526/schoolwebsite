@@ -145,7 +145,15 @@ $ev_chip     = function (bool $active) {
         endif;
         ?>
     <?php else : ?>
-        <p class="text-base opacity-80">No upcoming events right now.</p>
+        <?php
+        if ($ev_type !== '') {
+            echo svlti_empty_state('No upcoming events of this type right now.', $ev_base, 'Show all events'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+        } elseif (svlti_page_url('resources/news') !== '') {
+            echo svlti_empty_state('No upcoming events right now. New events are added here as soon as they are planned.', svlti_page_url('resources/news'), 'Read our latest news'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+        } else {
+            echo svlti_empty_state('No upcoming events right now. New events are added here as soon as they are planned.', home_url('/'), 'Go to the home page'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+        }
+        ?>
     <?php endif; ?>
 
     <?php if ($ev_past->have_posts()) : ?>

@@ -77,10 +77,7 @@ if (!function_exists('svlti_project_card_data')) {
     }
 
     // Category pills: all assigned terms
-    $terms = get_the_terms($post_id, SVLTI_PROJECT_TAXONOMY);
-    if (!is_array($terms) || is_wp_error($terms)) {
-      $terms = [];
-    }
+    $terms = svlti_visible_terms(get_the_terms($post_id, SVLTI_PROJECT_TAXONOMY));
 
 
     return [
@@ -104,10 +101,10 @@ if ($current_cat === '') {
 }
 
 // Get terms for pills
-$cat_terms = get_terms([
+$cat_terms = svlti_visible_terms(get_terms([
   'taxonomy'   => SVLTI_PROJECT_TAXONOMY,
   'hide_empty' => false,
-]);
+]));
 
 // Query projects
 $projects_q = svlti_get_projects_query($current_cat, 9);
@@ -195,7 +192,13 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
         </div>
       <?php endwhile; wp_reset_postdata(); ?>
     <?php else : ?>
-      <p class="text-sm opacity-70">No projects found.</p>
+      <?php
+      if ($current_cat !== 'all') {
+        echo svlti_empty_state('No projects in this category right now.', svlti_projects_build_url(['cat' => 'all']), 'Show all projects', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+      } else {
+        echo svlti_empty_state('New volunteer projects are posted here when they open. You can still sign up below and we will be in touch.', svlti_page_url('get-involved/volunteer') . '#svlti-volunteer-signup', 'Go to the sign-up form', 'md:col-span-3'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+      }
+      ?>
     <?php endif; ?>
     <!-- /wp:html -->
 
