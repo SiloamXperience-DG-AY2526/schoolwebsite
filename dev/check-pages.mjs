@@ -54,7 +54,8 @@ for (const p of paths) {
       if (w === WIDTHS[0]) {
         row.status = resp ? resp.status() : 'none';
         row.h1 = await page.locator('h1').count();
-        row.canonical = (await page.locator('link[rel="canonical"]').count()) > 0 ? 'yes' : 'no';
+        const cl = await page.locator('link[rel="canonical"]').evaluateAll((els) => els.map((e) => e.href));
+        row.canonical = `${cl.length}${cl.length ? ' ' + cl.join(' , ') : ''}`;
       }
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (over > 1) row.overflow.push(`${w}px (+${over})`);
