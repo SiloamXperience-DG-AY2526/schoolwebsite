@@ -51,14 +51,14 @@ if (!function_exists('svlti_course_card_data')) {
     function svlti_course_card_data(int $post_id): array
     {
         $course_title = get_the_title($post_id);
-        $cert = get_field('certification', $post_id);
-        $acf_excerpt = get_field('excerpt', $post_id);
-        $prereq = get_field('prerequisites', $post_id);
+        $cert = svlti_field('certification', $post_id);
+        $acf_excerpt = svlti_field('excerpt', $post_id);
+        $prereq = svlti_field('prerequisites', $post_id);
 
-        $dur_val = get_field('duration_pt_1', $post_id);
-        $dur_unit = get_field('duration_pt_2', $post_id);
-        $learning_mode = get_field('learning_mode', $post_id);
-        $assessment = get_field('assessment_type', $post_id);
+        $dur_val = svlti_field('duration_pt_1', $post_id);
+        $dur_unit = svlti_field('duration_pt_2', $post_id);
+        $learning_mode = svlti_field('learning_mode', $post_id);
+        $assessment = svlti_field('assessment_type', $post_id);
 
         $pillars = get_the_terms($post_id, SVLTI_PILLAR_TAXONOMY);
         $pillars_text = '';

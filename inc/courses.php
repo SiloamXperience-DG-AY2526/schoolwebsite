@@ -18,7 +18,7 @@ function svlti_course_status_labels() {
 
 /** One of Open, Closed, Full, Coming soon. An empty or unknown value means Open. */
 function svlti_course_status( $post_id ) {
-	$value = function_exists( 'get_field' ) ? get_field( 'registration_status', $post_id ) : '';
+	$value = svlti_field( 'registration_status', $post_id );
 	$all   = svlti_course_status_labels();
 	return is_string( $value ) && isset( $all[ $value ] ) ? $value : 'Open';
 }
@@ -60,7 +60,7 @@ function svlti_course_enrol( $post_id ) {
 	if ( 'Open' !== $out['status'] ) {
 		return $out;
 	}
-	$source = function_exists( 'get_field' ) ? trim( (string) get_field( 'registration_form_url', $post_id ) ) : '';
+	$source = trim( (string) svlti_field( 'registration_form_url', $post_id ) );
 	if ( '' === $source && function_exists( 'svlti_setting' ) ) {
 		$source = svlti_setting( 'form_course' );
 	}
@@ -70,7 +70,7 @@ function svlti_course_enrol( $post_id ) {
 		return $out;
 	}
 	if ( '' !== $source ) {
-		$param = function_exists( 'get_field' ) ? trim( (string) get_field( 'registration_prefill_param', $post_id ) ) : '';
+		$param = trim( (string) svlti_field( 'registration_prefill_param', $post_id ) );
 		$args  = preg_match( '/^[A-Za-z0-9_.\-]+$/', $param ) ? array( $param => rawurlencode( get_the_title( $post_id ) ) ) : array();
 		$out['url'] = $args ? add_query_arg( $args, $source ) : $source;
 		$embed      = function_exists( 'svlti_google_form_embed_url' ) ? svlti_google_form_embed_url( $source ) : '';

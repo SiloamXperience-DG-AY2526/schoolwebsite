@@ -31,7 +31,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
         ]);
 
         foreach ($team_query->posts as $member) {
-            $level = get_field('team_level', $member->ID);
+            $level = svlti_field('team_level', $member->ID);
             $grouped[isset($tiers[$level]) ? $level : $last_tier][] = $member->ID;
         }
         wp_reset_postdata();
@@ -50,9 +50,9 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
             <?php
             $dialogs = '';
             foreach ($grouped[$level] as $post_id) :
-                $name  = get_field('name', $post_id) ?: get_the_title($post_id);
-                $role  = get_field('role', $post_id);
-                $image = get_field('profile_image', $post_id); // image return format is Array
+                $name  = svlti_field('name', $post_id) ?: get_the_title($post_id);
+                $role  = svlti_field('role', $post_id);
+                $image = svlti_field('profile_image', $post_id); // image return format is Array
                 $img_url = '';
                 $img_alt = $name;
 
@@ -65,11 +65,11 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                     $img_alt = get_post_meta($image, '_wp_attachment_image_alt', true) ?: $name;
                 }
 
-                $bio         = get_field('bio', $post_id);
-                $year_joined = get_field('year_joined', $post_id);
-                $contact     = get_field('work_contact', $post_id);
+                $bio         = svlti_field('bio', $post_id);
+                $year_joined = svlti_field('year_joined', $post_id);
+                $contact     = svlti_field('work_contact', $post_id);
                 // Contact shows only when SVLTI has approved it (contact_public ticked).
-                $show_contact = get_field('contact_public', $post_id) && is_email($contact);
+                $show_contact = svlti_field('contact_public', $post_id) && is_email($contact);
                 $dialog_id    = 'team-member-' . $post_id;
                 $initial      = mb_strtoupper(mb_substr(trim($name), 0, 1));
             ?>

@@ -1,6 +1,8 @@
 <?php
 defined('ABSPATH') || exit;
 
+require_once get_template_directory() . '/inc/plugins.php';
+require_once get_template_directory() . '/inc/security.php';
 require_once get_template_directory() . '/inc/courses.php';
 require_once get_template_directory() . '/inc/hub.php';
 require_once get_template_directory() . '/inc/site-setup.php';

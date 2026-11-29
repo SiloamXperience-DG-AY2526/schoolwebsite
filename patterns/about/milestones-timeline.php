@@ -14,7 +14,7 @@ $ms_status_labels = [
 ];
 
 $ms_field = function ($name, $post_id) {
-    return function_exists('get_field') ? get_field($name, $post_id) : get_post_meta($post_id, $name, true);
+    return svlti_field($name, $post_id);
 };
 
 $ms_query = new WP_Query([

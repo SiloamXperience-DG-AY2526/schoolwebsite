@@ -19,15 +19,15 @@ $post_title = get_the_title($post_id);
 $content_raw = get_post_field('post_content', $post_id);
 
 // --- ACF fields ---
-$excerpt  = get_field('excerpt', $post_id);
-$tasks    = get_field('tasks', $post_id);
-$slots    = get_field('slots', $post_id);
-$location = get_field('location', $post_id);
+$excerpt  = svlti_field('excerpt', $post_id);
+$tasks    = svlti_field('tasks', $post_id);
+$slots    = svlti_field('slots', $post_id);
+$location = svlti_field('location', $post_id);
 
 // Optional CTA
 // Project's own link first, then the site-wide volunteer form (SVLTI Settings).
 // When neither is set the button is hidden rather than rendered as a dead link.
-$enroll_url = get_field('enroll_url', $post_id);
+$enroll_url = svlti_field('enroll_url', $post_id);
 if (!$enroll_url && function_exists('svlti_setting')) $enroll_url = svlti_setting('form_volunteer');
 
 // Featured image (fallback)

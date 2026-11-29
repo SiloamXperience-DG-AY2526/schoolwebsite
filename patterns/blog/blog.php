@@ -22,22 +22,22 @@ $content = get_post_field('post_content', $post_id);
 // Author data
 // $author_id = get_post_field('post_author', $post_id);
 // $author_name = get_the_author_meta('display_name', $author_id);
-$author_name = get_field('author', $post_id);
+$author_name = svlti_field('author', $post_id);
 $post_date = get_the_date('M j, Y', $post_id);
 
 
-$dur1 = get_field('duration_pt_1', $post_id);
-$dur2 = get_field('duration_pt_2', $post_id);
+$dur1 = svlti_field('duration_pt_1', $post_id);
+$dur2 = svlti_field('duration_pt_2', $post_id);
 $duration = trim((string) $dur1 . ' ' . (string) $dur2);
 
-$learning_mode = get_field('learning_mode', $post_id);
-$assessment = get_field('assessment_type', $post_id);
+$learning_mode = svlti_field('learning_mode', $post_id);
+$assessment = svlti_field('assessment_type', $post_id);
 
-$cert = get_field('certification', $post_id);
-$prereq = get_field('prerequisites', $post_id);
-$enroll_url = get_field('enroll_url', $post_id);
-$brochure_url = get_field('brochure_url', $post_id);
-$excerpt = get_field('excerpt', $post_id);
+$cert = svlti_field('certification', $post_id);
+$prereq = svlti_field('prerequisites', $post_id);
+$enroll_url = svlti_field('enroll_url', $post_id);
+$brochure_url = svlti_field('brochure_url', $post_id);
+$excerpt = svlti_field('excerpt', $post_id);
 
 
 // Featured image
