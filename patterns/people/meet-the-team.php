@@ -23,7 +23,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/anthony.png" alt="Anthony" />
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/anthony.webp" alt="Anthony" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -46,7 +46,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/janette.png" alt="Janette" />
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/janette.webp" alt="Janette" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -69,7 +69,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/antoinette.png" alt="Antoinette" />
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/antoinette.webp" alt="Antoinette" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -98,7 +98,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/sreyleang.png" alt="Sreyleang" />
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/sreyleang.webp" alt="Sreyleang" />
                     </figure>
                     <!-- /wp:image -->
                 </div>
@@ -121,7 +121,7 @@
                     <!-- /wp:html -->
                     <!-- wp:image {"sizeSlug":"full","className":"relative z-10 overflow-hidden bg-white w-48 h-56"} -->
                     <figure class="wp-block-image size-full relative z-10 overflow-hidden bg-white w-48 h-56">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/channa.png" alt="Channa" />
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/channa.webp" alt="Channa" />
                     </figure>
                     <!-- /wp:image -->
                 </div>

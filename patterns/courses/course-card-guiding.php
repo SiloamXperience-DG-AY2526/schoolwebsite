@@ -10,7 +10,7 @@
 
     <!-- wp:image {"sizeSlug":"large"} -->
     <figure class="wp-block-image size-large">
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/courses/guiding.png" alt="Guiding Course" />
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/courses/guiding.webp" alt="Guiding Course" />
     </figure>
     <!-- /wp:image -->
 
