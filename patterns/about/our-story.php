@@ -6,6 +6,8 @@
  * Categories: featured
  * Description: Starter copy for the Our Story page. Replace with SVLTI-approved wording in the page editor.
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"flex flex-col w-full gap-12"} -->

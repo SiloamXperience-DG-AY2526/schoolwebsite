@@ -4,6 +4,8 @@
  * Slug: svlti/milestones-timeline
  */
 
+defined('ABSPATH') || exit;
+
 $ms_status_labels = [
     'completed'   => 'Completed',
     'in_progress' => 'In Progress',
@@ -70,7 +72,7 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
                     <span class="ms-name"><?php echo esc_html($ms_title); ?></span>
                     <span class="ms-status"><?php echo esc_html($ms_status_labels[$ms_state]); ?></span>
                     <?php if ($ms_thumb) : ?>
-                    <span class="ms-thumb"><?php echo wp_get_attachment_image($ms_thumb, 'medium', false, ['alt' => $ms_alt, 'loading' => 'lazy']); ?></span>
+                    <span class="ms-thumb"><?php echo svlti_kses_image(wp_get_attachment_image($ms_thumb, 'medium', false, ['alt' => $ms_alt, 'loading' => 'lazy'])); ?></span>
                     <?php else : ?>
                     <span class="ms-thumb ms-thumb--empty">Photo coming soon</span>
                     <?php endif; ?>
@@ -85,10 +87,10 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
                     <h2 id="<?php echo esc_attr($ms_dlg); ?>-title" class="ms-dialog__title"><?php echo esc_html($ms_title); ?></h2>
                     <p class="ms-status"><?php echo esc_html($ms_status_labels[$ms_state]); ?></p>
                     <?php if ($ms_thumb) : ?>
-                    <div class="ms-dialog__photo"><?php echo wp_get_attachment_image($ms_thumb, 'large', false, ['alt' => $ms_alt, 'loading' => 'lazy']); ?></div>
+                    <div class="ms-dialog__photo"><?php echo svlti_kses_image(wp_get_attachment_image($ms_thumb, 'large', false, ['alt' => $ms_alt, 'loading' => 'lazy'])); ?></div>
                     <?php endif; ?>
                     <div class="ms-dialog__body">
-                        <?php echo $ms_body !== '' ? wpautop(wp_kses_post($ms_body)) : '<p>' . esc_html($ms_summary) . '</p>'; ?>
+                        <?php echo $ms_body !== '' ? wp_kses_post(wpautop($ms_body)) : '<p>' . esc_html($ms_summary) . '</p>'; ?>
                     </div>
                     <?php if ($ms_high) : ?>
                     <ul class="ms-dialog__highlights">
@@ -115,7 +117,7 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
             <?php endforeach; ?>
         </ol>
     </div>
-    <?php echo $ms_dialogs; ?>
+    <?php echo wp_kses($ms_dialogs, svlti_kses_dialog_tags()); // built above from escaped parts ?>
     <?php else : ?>
     <p class="ms-empty">Our milestones will appear here soon.</p>
     <?php endif; wp_reset_postdata(); ?>
@@ -124,7 +126,7 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
 
 <?php if ($ms_next_heading !== '' || $ms_next_text !== '') : ?>
 <!-- wp:html -->
-<section class="ms-next"<?php echo $ms_next_heading !== '' ? ' aria-labelledby="ms-next-title"' : ' aria-label="What is next"'; ?>>
+<section class="ms-next" <?php if ($ms_next_heading !== '') : ?>aria-labelledby="ms-next-title"<?php else : ?>aria-label="What is next"<?php endif; ?>>
     <p class="ms-next-eyebrow">What's next</p>
     <?php if ($ms_next_heading !== '') : ?><h2 id="ms-next-title" class="ms-next-title"><?php echo esc_html($ms_next_heading); ?></h2><?php endif; ?>
     <?php if ($ms_next_text !== '') : ?><p class="ms-next-text"><?php echo nl2br(esc_html($ms_next_text)); ?></p><?php endif; ?>

@@ -5,6 +5,8 @@
  * Slug: svlti/history
  * Categories: featured
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"flex flex-col items-center justify-center px-6 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
@@ -48,7 +50,7 @@
                 <!-- wp:image {"sizeSlug":"large","className":"relative overflow-hidden shadow-md h-auto w-full 2xl:w-[120%] z-20"} -->
                 <figure class="wp-block-image size-large relative corner-images overflow-hidden shadow-md h-auto w-full 2xl:w-[120%] z-20">
                     <img
-                        src="<?php echo get_template_directory_uri(); ?>/assets/images/home/history-1.webp"
+                        src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/history-1.webp"
                         alt="Students learning computers" />
                 </figure>
                 <!-- /wp:image -->
@@ -85,7 +87,7 @@
                 <!-- wp:image {"sizeSlug":"large","className":"relative shadow-md h-auto w-full 2xl:w-[120%] z-20"} -->
                 <figure class="wp-block-image size-large corner-images relative shadow-md h-auto w-full 2xl:w-[120%] z-20">
                     <img
-                        src="<?php echo get_template_directory_uri(); ?>/assets/images/home/history-2.webp"
+                        src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/history-2.webp"
                         alt="Community engagement" />
                 </figure>
                 <!-- /wp:image -->

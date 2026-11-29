@@ -3,6 +3,8 @@
  * Title: Join Us CTA Section
  * Slug: svlti/join-us-cta
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"mt-20 bg-white py-20","layout":{"type":"constrained"}} -->
@@ -25,7 +27,7 @@
 
                 <!-- wp:image {"align":"left","sizeSlug":"large","className":"w-[250px] mt-1"} -->
                 <figure class="wp-block-image size-large alignleft w-[250px] 2xl:w-[320px] mt-1">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/underline.png" alt="" aria-hidden="true" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/underline.png" alt="" aria-hidden="true" />
                 </figure>
                 <!-- /wp:image -->
 
@@ -41,7 +43,7 @@
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
@@ -54,7 +56,7 @@
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
@@ -67,7 +69,7 @@
                     <div class="wp-block-group flex items-start gap-3">
                         <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
                         <figure class="wp-block-image size-thumbnail w-[24px] 2xl:w-[34px]">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/abstract/tick.png" alt="tick" />
+                            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/abstract/tick.png" alt="tick" />
                         </figure>
                         <!-- /wp:image -->
                         <!-- wp:paragraph {"className":"text-paragraph-normal"} -->
@@ -103,7 +105,7 @@
             <div class="wp-block-group flex justify-center">
                 <!-- wp:image {"sizeSlug":"large","className":"svlti-join-photo w-[484px] h-[484px] rounded-full overflow-hidden border-4 border-white shadow-2xl"} -->
                 <figure class="wp-block-image size-large svlti-join-photo w-[484px] h-[484px] 2xl:w-[580px] 2xl:h-[580px] rounded-full overflow-hidden border-4 border-white shadow-2xl">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/team/team.webp" alt="SVLTI Volunteers" />
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/team/team.webp" alt="SVLTI Volunteers" />
                 </figure>
                 <!-- /wp:image -->
             </div>

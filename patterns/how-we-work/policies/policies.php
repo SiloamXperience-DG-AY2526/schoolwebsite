@@ -5,6 +5,8 @@
  * Slug: svlti/policies
  */
 
+defined('ABSPATH') || exit;
+
 $policies = [
     ['Safeguarding', "Your child's safety comes first. Our staff are trained to protect children, listen carefully, and act quickly if there is a concern. We always put wellbeing at the heart of what we do."],
     ['Uniform', "Uniform helps children feel part of the school family. We ask families to support our dress code. If you have difficulties, please talk to us — we're here to help."],

@@ -3,6 +3,8 @@
  * Title: Filter Buttons
  * Slug: svlti/filter-buttons
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:html -->
@@ -20,9 +22,9 @@
         ];
         foreach ($categories as $cat): ?>
             <button type="button"
-                class="svlti-filter-pill wp-block-button__link wp-element-button filter-button w-full <?= $cat['value'] === 'all' ? 'is-active' : '' ?>"
+                class="svlti-filter-pill wp-block-button__link wp-element-button filter-button w-full <?= esc_attr($cat['value'] === 'all' ? 'is-active' : '') ?>"
                 data-filter="<?= esc_attr($cat['value']) ?>" onclick="svltiJoinUsFilter(this)"
-                aria-pressed="<?= $cat['value'] === 'all' ? 'true' : 'false' ?>">
+                aria-pressed="<?= esc_attr($cat['value'] === 'all' ? 'true' : 'false') ?>">
                 <?= esc_html($cat['label']) ?>
             </button>
         <?php endforeach; ?>

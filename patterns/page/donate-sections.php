@@ -4,6 +4,8 @@
  * Slug: svlti/donate-sections
  * Inserter: false
  */
+
+defined('ABSPATH') || exit;
 $email   = function_exists( 'svlti_setting' ) ? svlti_setting( 'contact_email' ) : '';
 $url     = function_exists( 'svlti_setting' ) ? svlti_setting( 'donate_url' ) : '';
 $label   = function_exists( 'svlti_setting' ) ? svlti_setting( 'donate_button_label' ) : '';
@@ -22,7 +24,7 @@ $btn = 'inline-flex items-center justify-center px-8 py-4 rounded-full text-base
 
 	<?php if ( '' !== $url ) : ?>
 		<p class="mb-10">
-			<a class="<?php echo esc_attr( $btn ); ?>" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
+			<a class="<?php echo esc_attr( $btn ); ?>" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer">
 				<?php echo esc_html( $label ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( '(opens in new tab)', 'svlti' ); ?></span>
 			</a>
@@ -37,7 +39,7 @@ $btn = 'inline-flex items-center justify-center px-8 py-4 rounded-full text-base
 		<h2 class="text-header-md text-dark-green mb-3"><?php esc_html_e( 'Request a donation receipt', 'svlti' ); ?></h2>
 		<p class="mb-4"><?php esc_html_e( 'Already donated? Use the form to ask for your receipt.', 'svlti' ); ?></p>
 		<p>
-			<a class="underline font-medium" href="<?php echo esc_url( $receipt ); ?>" target="_blank" rel="noopener">
+			<a class="underline font-medium" href="<?php echo esc_url( $receipt ); ?>" target="_blank" rel="noopener noreferrer">
 				<?php esc_html_e( 'Request a receipt', 'svlti' ); ?>
 				<span class="screen-reader-text"><?php esc_html_e( '(opens in new tab)', 'svlti' ); ?></span>
 			</a>

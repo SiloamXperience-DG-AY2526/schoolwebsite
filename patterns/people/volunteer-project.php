@@ -3,6 +3,8 @@
  * Title: Project Page Feature Info
  * Slug: svlti/volunteer-project
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <?php

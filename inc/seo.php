@@ -51,7 +51,7 @@ function svlti_current_canonical(): string
             break;
         }
     }
-    $paged = max((int) get_query_var('paged'), isset($_GET['paged']) ? (int) $_GET['paged'] : 1, (int) get_query_var('page'));
+    $paged = max((int) get_query_var('paged'), isset($_GET['paged']) && is_scalar($_GET['paged']) ? absint(wp_unslash($_GET['paged'])) : 1, (int) get_query_var('page'));
     if (!$filtered && $paged > 1) {
         $url = add_query_arg('paged', $paged, $url);
     }

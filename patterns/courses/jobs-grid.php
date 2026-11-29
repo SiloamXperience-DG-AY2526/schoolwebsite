@@ -5,6 +5,8 @@
  * Categories: featured, jobs
  */
 
+defined('ABSPATH') || exit;
+
 if (!defined('SVLTI_JOB_POST_TYPE')) {
   define('SVLTI_JOB_POST_TYPE', 'job');
   define('SVLTI_TAX_FUNCTION', 'job-function');
@@ -50,7 +52,7 @@ $args = [
   'posts_per_page' => 9,
   's'              => $keyword ?: '',     // keyword search (title/content)
   'tax_query'      => $tax_query,
-  'paged'          => max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) ? (int) $_GET['paged'] : 1),
+  'paged'          => max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) && is_scalar($_GET['paged']) ? absint(wp_unslash($_GET['paged'])) : 1),
 ];
 
 $jobs_q = new WP_Query($args);
@@ -140,7 +142,7 @@ $jobs_q = new WP_Query($args);
           <div class="flex items-start gap-4 mb-4">
             <div class="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden flex items-center justify-center">
               <?php if (has_post_thumbnail($id)) : ?>
-                <?= get_the_post_thumbnail($id, 'thumbnail', ['class' => 'w-full h-full object-cover']) ?>
+                <?= svlti_kses_image(get_the_post_thumbnail($id, 'thumbnail', ['class' => 'w-full h-full object-cover'])) ?>
               <?php else : ?>
                 
               <?php endif; ?>
@@ -219,7 +221,7 @@ $jobs_q = new WP_Query($args);
         </div>
       <?php endwhile; wp_reset_postdata(); ?>
     <?php else : ?>
-      <p class="text-sm text-gray-600 md:col-span-3"><?= ($keyword || $function || $type || $location) ? 'No opportunities match your search. Try different filters.' : 'No internships or jobs are listed right now. Please check back soon.' ?></p>
+      <p class="text-sm text-gray-600 md:col-span-3"><?= esc_html(($keyword || $function || $type || $location) ? 'No opportunities match your search. Try different filters.' : 'No internships or jobs are listed right now. Please check back soon.') ?></p>
     <?php endif; ?>
   </div>
 

@@ -5,6 +5,8 @@
  * Inserter: false
  */
 
+defined('ABSPATH') || exit;
+
 $post_id = get_queried_object_id();
 $start_raw = $post_id ? get_field('event_start', $post_id, false) : '';
 $end_raw   = $post_id ? get_field('event_end', $post_id, false) : '';

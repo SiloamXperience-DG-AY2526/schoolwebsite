@@ -5,6 +5,8 @@
  * Slug: svlti/life-skills
  */
 
+defined('ABSPATH') || exit;
+
 // Life skills courses data
 $life_skills = [
     [
@@ -71,7 +73,7 @@ $life_skills = [
 
                     <!-- wp:image {"sizeSlug":"large","className":"relative overflow-hidden shadow-md h-auto w-full z-20"} -->
                     <figure class="wp-block-image size-large relative corner-images overflow-hidden shadow-md h-auto w-full z-20">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/courses/<?php echo esc_attr($skill['image']); ?>" alt="<?php echo esc_attr($skill['title']); ?>" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/courses/<?php echo esc_attr($skill['image']); ?>" alt="<?php echo esc_attr($skill['title']); ?>" />
                     </figure>
                     <!-- /wp:image -->
 
@@ -96,7 +98,7 @@ $life_skills = [
 
                     <!-- wp:image {"sizeSlug":"large","className":"relative overflow-hidden shadow-md h-auto w-full z-20"} -->
                     <figure class="wp-block-image size-large relative corner-images overflow-hidden shadow-md h-auto w-full z-20">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/courses/<?php echo esc_attr($skill['image']); ?>" alt="<?php echo esc_attr($skill['title']); ?>" />
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/courses/<?php echo esc_attr($skill['image']); ?>" alt="<?php echo esc_attr($skill['title']); ?>" />
                     </figure>
                     <!-- /wp:image -->
 

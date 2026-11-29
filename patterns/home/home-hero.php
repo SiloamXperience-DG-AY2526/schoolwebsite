@@ -4,6 +4,8 @@
  * Title: Hero Section
  * Slug: svlti/home-hero
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"hero-section flex flex-col items-center justify-center text-center px-5 pt-20","layout":{"type":"constrained"}} -->
@@ -17,7 +19,7 @@
 
             <!-- wp:image {"sizeSlug":"full","className":"absolute left-1/2 -translate-x-1/2 pointer-events-none select-none max-w-full"} -->
             <figure class="wp-block-image size-full absolute left-1/2 -translate-x-1/2 pointer-events-none select-none max-w-full">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/home/underline.png" alt="" aria-hidden="true" />
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/underline.png" alt="" aria-hidden="true" />
             </figure>
             <!-- /wp:image -->
 
@@ -46,7 +48,7 @@
     <!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"is-style-default"} -->
     <figure class="wp-block-image size-large is-style-default">
         <img
-            src="<?php echo get_template_directory_uri(); ?>/assets/images/home/hero.webp"
+            src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/home/hero.webp"
             alt="SVLTI Students" />
     </figure>
     <!-- /wp:image -->

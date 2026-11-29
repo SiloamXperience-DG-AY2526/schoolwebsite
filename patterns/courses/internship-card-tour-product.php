@@ -4,6 +4,8 @@
  * Slug: svlti/internship-card-tour-product
  * Categories: internship
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden","layout":{"type":"constrained"}} -->
@@ -16,7 +18,7 @@
     <div class="wp-block-group flex items-center gap-3 mb-4">
       <!-- wp:image {"width":40,"height":40,"sizeSlug":"full"} -->
       <figure class="wp-block-image size-full is-resized">
-        <img src="<?php echo get_theme_file_uri('assets/images/companies/wanderlink.png'); ?>" alt="WanderLink" width="40" height="40" class="rounded"/>
+        <img src="<?php echo esc_url(get_theme_file_uri('assets/images/companies/wanderlink.png')); ?>" alt="WanderLink" width="40" height="40" class="rounded"/>
       </figure>
       <!-- /wp:image -->
       

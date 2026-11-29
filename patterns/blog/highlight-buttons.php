@@ -4,13 +4,13 @@
  * Title: Highlight Buttons
  * Slug: svlti/highlight-buttons
  */
+
+defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:html -->
 <div class="flex justify-end mb-12">
     <?php
-    $current_path = rtrim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
-
     $buttons = [
         ['title' => 'Reflections',       'url' => '/blog/highlights/reflections'],
         ['title' => 'Student Projects',  'url' => '/blog/highlights/student-projects'],
@@ -23,7 +23,8 @@
     if (!is_array($raw_hl)) {
         $raw_hl = [$raw_hl];
     }
-    $selected_slugs = array_map('sanitize_title', array_filter($raw_hl));
+    $allowed_hl = array_map(fn($b) => sanitize_title($b['title']), $buttons);
+    $selected_slugs = array_values(array_intersect($allowed_hl, array_map('sanitize_title', array_filter($raw_hl, 'is_scalar'))));
 
     // Build label
     if (empty($selected_slugs)) {
@@ -77,10 +78,10 @@
                     id="svlti-hl-all"
                     value="1"
                     onchange="svltiHlSelectAll(this)"
-                    <?= empty($selected_slugs) ? 'checked' : '' ?>
+                    <?php checked(empty($selected_slugs)); ?>
                     style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                 >
-                <span style="font-weight:<?= empty($selected_slugs) ? '600' : '400' ?>;color:<?= empty($selected_slugs) ? '#247565' : 'inherit' ?>;">All</span>
+                <span style="<?= esc_attr(empty($selected_slugs) ? 'font-weight:600;color:#247565;' : 'font-weight:400;color:inherit;') ?>">All</span>
             </label>
 
             <div style="height:1px;background:#e5e7eb;margin:4px 0;"></div>
@@ -95,10 +96,10 @@
                         name="highlight[]"
                         value="<?= esc_attr($slug) ?>"
                         onchange="svltiHlCatChange(this)"
-                        <?= $checked ? 'checked' : '' ?>
+                        <?php checked($checked); ?>
                         style="accent-color:#247565;width:15px;height:15px;cursor:pointer;"
                     >
-                    <span style="font-weight:<?= $checked ? '600' : '400' ?>;color:<?= $checked ? '#247565' : 'inherit' ?>;"><?= esc_html($button['title']) ?></span>
+                    <span style="<?= esc_attr($checked ? 'font-weight:600;color:#247565;' : 'font-weight:400;color:inherit;') ?>"><?= esc_html($button['title']) ?></span>
                 </label>
             <?php endforeach; ?>
 

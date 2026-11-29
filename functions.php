@@ -103,8 +103,14 @@ add_filter('acf/validate_value/name=end_year', function ($valid, $value, $field,
   if ($valid !== true || $value === '' || $value === null) {
     return $valid;
   }
-  $start = isset($_POST['acf']['field_6988649504cee']) ? $_POST['acf']['field_6988649504cee'] : '';
-  if ($start !== '' && (int) $value < (int) $start) {
+  // ACF verifies its own nonce before validating; here we only read the start year posted with it.
+  $start = '';
+  // phpcs:ignore WordPress.Security.NonceVerification.Missing
+  if (isset($_POST['acf']['field_6988649504cee']) && is_scalar($_POST['acf']['field_6988649504cee'])) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    $start = sanitize_text_field(wp_unslash($_POST['acf']['field_6988649504cee']));
+  }
+  if (is_numeric($start) && is_numeric($value) && (int) $value < (int) $start) {
     return 'End year cannot be earlier than the start year.';
   }
   return $valid;
@@ -272,5 +278,49 @@ function svlti_accordion_search(string $target_id, string $label) {
     . '<p class="svlti-acc-search__status" id="%1$s-status" role="status" aria-live="polite"></p></div>',
     esc_attr($target_id),
     esc_html($label)
+  );
+}
+
+/**
+ * Allowed tags for image HTML built by WordPress (get_the_post_thumbnail, wp_get_attachment_image).
+ * wp_kses_post() drops srcset/sizes/fetchpriority, so pre-built image strings go through this list instead.
+ */
+function svlti_kses_image_tags() {
+  return array(
+    'img' => array(
+      'src' => true, 'srcset' => true, 'sizes' => true, 'alt' => true, 'class' => true, 'id' => true,
+      'width' => true, 'height' => true, 'loading' => true, 'decoding' => true, 'fetchpriority' => true,
+      'style' => true, 'title' => true,
+    ),
+  );
+}
+
+/** Echo-safe image HTML: strips anything that is not a plain <img>. */
+function svlti_kses_image($html) {
+  return wp_kses((string) $html, svlti_kses_image_tags());
+}
+
+/**
+ * Allowed tags for pre-built modal markup (team profiles, milestones): the post allowlist plus <dialog>
+ * and the data-* / aria-* attributes on buttons that the modal scripts use.
+ */
+function svlti_kses_dialog_tags() {
+  $tags = wp_kses_allowed_html('post');
+  $tags['dialog'] = array('id' => true, 'class' => true, 'aria-labelledby' => true, 'aria-label' => true);
+  $tags['button'] = array_merge(isset($tags['button']) ? $tags['button'] : array(), array(
+    'type' => true, 'class' => true, 'id' => true, 'disabled' => true, 'aria-label' => true, 'aria-haspopup' => true,
+    'data-team-close' => true, 'data-ms-close' => true, 'data-ms-go' => true, 'data-ms-open' => true,
+  ));
+  $tags['img'] = array_merge(isset($tags['img']) ? $tags['img'] : array(), svlti_kses_image_tags()['img']);
+  return $tags;
+}
+
+/** Allowed tags for the small inline SVG icons the theme builds itself. */
+function svlti_kses_svg_tags() {
+  return array(
+    'svg'    => array('class' => true, 'viewbox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'width' => true, 'height' => true, 'xmlns' => true, 'aria-hidden' => true, 'focusable' => true, 'role' => true),
+    'path'   => array('d' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true),
+    'circle' => array('cx' => true, 'cy' => true, 'r' => true, 'fill' => true, 'stroke' => true),
+    'rect'   => array('x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'fill' => true, 'stroke' => true),
   );
 }

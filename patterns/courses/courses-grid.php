@@ -5,6 +5,8 @@
  * Categories: featured, courses
  */
 
+defined('ABSPATH') || exit;
+
 
 const SVLTI_COURSE_POST_TYPE = 'course';
 const SVLTI_PILLAR_TAXONOMY = 'course-pillar';
@@ -201,7 +203,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                         <legend>Subject area</legend>
                         <label class="svlti-filter-item">
                             <input type="checkbox" name="svlti_all_pillars" id="svlti-pillar-all" value="1"
-                                onchange="svltiCoursesSelectAll(this)" <?= empty($current_pillars) ? 'checked' : '' ?>>
+                                onchange="svltiCoursesSelectAll(this)" <?php checked(empty($current_pillars)); ?>>
                             <span>All subject areas</span>
                         </label>
                         <?php if (!is_wp_error($pillar_terms) && !empty($pillar_terms)): ?>
@@ -210,7 +212,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                                 ?>
                                 <label class="svlti-filter-item">
                                     <input type="checkbox" name="pillar[]" value="<?= esc_attr($term->slug) ?>"
-                                        onchange="svltICoursesCatChange(this)" <?= $checked ? 'checked' : '' ?>>
+                                        onchange="svltICoursesCatChange(this)" <?php checked($checked); ?>>
                                     <span><?= esc_html($term->name) ?></span>
                                 </label>
                             <?php endforeach; ?>
@@ -242,7 +244,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 
                     <figure class="wp-block-image size-large h-full overflow-hidden">
                         <?php if ($c['has_thumb']): ?>
-                            <?= $c['thumb_html']; ?>
+                            <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
                             <div class="w-full" style="height:220px; background:#f3f4f6;"></div>
                         <?php endif; ?>
@@ -250,7 +252,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 
                     <div class="p-6 flex flex-col h-full">
 
-                        <p class="mb-3"><?= svlti_course_status_badge($post_id) ?></p>
+                        <p class="mb-3"><?= wp_kses_post(svlti_course_status_badge($post_id)) ?></p>
 
                         <h2 class="text-xl font-bold text-gray-900 mb-3">
                             <?= esc_html($c['title']) ?>

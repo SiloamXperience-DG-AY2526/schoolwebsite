@@ -4,6 +4,8 @@
  * Slug: svlti/feedback-form
  */
 
+defined('ABSPATH') || exit;
+
 if ( ! function_exists('render_wpform_by_title') ) {
   function render_wpform_by_title( string $title, bool $show_title = false, bool $show_desc = false ): void {
       if ( ! function_exists('wpforms_display') ) return;
