@@ -47,6 +47,7 @@
                             <!-- wp:group {"className":"flex flex-col gap-4 ml-0","layout":{"type":"default"}} -->
                             <div class="wp-block-group flex flex-col gap-4 ml-0">
 
+                                <?php if ( svlti_has_setting( 'contact_address' ) || svlti_has_setting( 'contact_map_url' ) ) : ?>
                                 <!-- wp:group {"className":"flex items-center gap-3","layout":{"type":"default"}} -->
                                 <div class="wp-block-group flex items-center gap-3">
                                     <!-- wp:image {"sizeSlug":"thumbnail","className":"w-[24px]"} -->
@@ -57,33 +58,29 @@
                                     <!-- /wp:image -->
 
                                     <!-- wp:heading {"level":2,"className":"text-2xl text-header-sm text-elm-120"} -->
-                                    <h2 class="wp-block-heading text-2xl text-header-sm text-elm-120">
-                                        <a href="https://maps.app.goo.gl/Z4azJwuciH6NTg867" target="_blank"
-                                            rel="noopener noreferrer" class="underline hover:no-underline">
-                                            Address
-                                        </a>
-                                    </h2>
+                                    <h2 class="wp-block-heading text-2xl text-header-sm text-elm-120">Address</h2>
                                     <!-- /wp:heading -->
-
                                 </div>
                                 <!-- /wp:group -->
+                                <?php endif; ?>
 
-                                <!-- wp:group {"layout":{"type":"constrained"}} -->
-                                <div class="wp-block-group">
-                                    <!-- wp:paragraph {"className":"text-gray-700 leading-relaxed mb-1"} -->
-                                    <p class="text-gray-700 leading-relaxed mb-1">
-                                        Tuol Damnak Village, Chong Doung Commune, Baray District, Kampong Thom
-                                        Province,<br>Cambodia
-                                    </p>
-                                    <!-- /wp:paragraph -->
+                                <?php if ( svlti_has_setting( 'contact_address' ) ) : ?>
+                                <!-- wp:html -->
+                                <p class="text-gray-700 leading-relaxed mb-1"><?php echo nl2br( esc_html( svlti_setting( 'contact_address' ) ) ); ?></p>
+                                <!-- /wp:html -->
+                                <?php endif; ?>
 
-                                    <!-- wp:paragraph {"className":"text-gray-600 text-sm"} -->
-                                    <p class="text-gray-600 text-sm">
-                                        (Opposite Tuol Damnak Secondary School)
-                                    </p>
-                                    <!-- /wp:paragraph -->
-                                </div>
-                                <!-- /wp:group -->
+                                <?php if ( svlti_has_setting( 'contact_map_url' ) ) : ?>
+                                <!-- wp:html -->
+                                <?php svlti_render_map(); ?>
+                                <!-- /wp:html -->
+                                <?php endif; ?>
+
+                                <?php if ( svlti_has_setting( 'contact_phone' ) || svlti_has_setting( 'contact_email' ) ) : ?>
+                                <!-- wp:html -->
+                                <?php echo svlti_contact_shortcode( array( 'address' => 'no' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                                <!-- /wp:html -->
+                                <?php endif; ?>
 
                             </div>
                             <!-- /wp:group -->

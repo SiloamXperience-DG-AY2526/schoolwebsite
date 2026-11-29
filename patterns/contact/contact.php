@@ -43,7 +43,19 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     We'd love to hear from you! Whether you're a parent, student, partner, or volunteer, please use the form below and our team will get back to you within 2–3 business days.
                 </p>
                 <!-- /wp:paragraph -->
-                <?php render_wpform_by_title('Contact Form'); ?>                
+                <?php
+                // Form from SVLTI Settings (Google Form or shortcode); falls back to the WPForms "Contact Form", then a neutral message.
+                if ( ! svlti_render_form( 'form_general', __( 'Open the inquiry form', 'svlti' ) ) ) {
+                    ob_start();
+                    render_wpform_by_title('Contact Form');
+                    $svlti_wpform = ob_get_clean();
+                    if ( '' !== trim( $svlti_wpform ) ) {
+                        echo $svlti_wpform; // phpcs:ignore WordPress.Security.EscapeOutput
+                    } else {
+                        echo '<p class="text-paragraph-lg">' . esc_html__( 'Our inquiry form is coming soon.', 'svlti' ) . '</p>';
+                    }
+                }
+                ?>                
 
             </div>
             <!-- /wp:column -->

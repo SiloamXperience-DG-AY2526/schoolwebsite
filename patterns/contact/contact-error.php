@@ -34,7 +34,7 @@
 
             <!-- wp:paragraph {"className":"text-paragraph-lg mt-5"} -->
             <p class="text-paragraph-lg mt-5">
-                If the issue persists, contact our team for assistance at siloamcambodia@gmail.com
+                If the issue persists, contact our team<?php if ( svlti_has_setting( 'contact_email' ) ) : ?> for assistance at <?php echo esc_html( svlti_setting( 'contact_email' ) ); ?><?php endif; ?>.
             </p>
             <!-- /wp:paragraph -->
 
