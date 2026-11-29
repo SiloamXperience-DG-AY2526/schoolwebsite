@@ -1824,3 +1824,9 @@ body { top: 0 !important; }
     outline-offset: 0;
     box-shadow: 0 0 0 6px #fff;
 }
+
+/* Internship card: room above the eyebrow so the 44px back link and its
+   focus ring do not cover the company name */
+.svlti-job-card {
+    padding-top: 4rem;
+}

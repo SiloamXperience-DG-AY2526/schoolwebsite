@@ -66,7 +66,7 @@ endif;
 ?>
 
 <!-- wp:html -->
-<div class="relative bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
+<div class="svlti-job-card relative bg-white rounded-2xl border border-gray-200 shadow-sm p-8">
   <!-- Back arrow -->
   <div class="wp-block-group absolute left-4 top-4 w-[22px] z-20">
     <a href="<?php echo esc_url(home_url('/resources/internships/')); ?>" class="svlti-back-link" aria-label="Back to internships">
