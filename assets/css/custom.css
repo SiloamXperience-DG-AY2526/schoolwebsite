@@ -1771,6 +1771,7 @@ html.js .reveal-stagger > .is-revealed:not(.reveal-done) {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
+        transition: none !important;
     }
 }
 
