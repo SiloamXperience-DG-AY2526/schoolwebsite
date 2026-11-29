@@ -90,8 +90,8 @@
     
     <!-- wp:buttons {"className":"mt-auto"} -->
     <div class="wp-block-buttons mt-auto">
-      <!-- wp:button {"className":"is-style-fill bg-gradient-to-r from-[#2CA585] to-[#2C89A5] text-white font-semibold rounded-md w-full text-center"} -->
-      <div class="wp-block-button is-style-fill bg-gradient-to-r from-[#2CA585] to-[#2C89A5] text-white font-semibold rounded-md w-full text-center">
+      <!-- wp:button {"className":"is-style-fill bg-gradient-to-r from-[#207860] to-[#206378] text-white font-semibold rounded-md w-full text-center"} -->
+      <div class="wp-block-button is-style-fill bg-gradient-to-r from-[#207860] to-[#206378] text-white font-semibold rounded-md w-full text-center">
         <a class="wp-block-button__link wp-element-button w-full">Enroll</a>
       </div>
       <!-- /wp:button -->

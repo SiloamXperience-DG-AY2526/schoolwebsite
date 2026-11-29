@@ -105,7 +105,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Company Name <span class="text-eucalyptus-100">*</span>
+                                Company Name <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -116,7 +116,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                         <div class="flex-[1.7] min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Company Address <span class="text-eucalyptus-100">*</span>
+                                Company Address <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -130,7 +130,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Industry / Sector <span class="text-eucalyptus-100">*</span>
+                                Industry / Sector <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -174,7 +174,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                PoC Name <span class="text-eucalyptus-100">*</span>
+                                PoC Name <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -185,7 +185,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                         <div class="flex-[1.7] min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                PoC Email Address <span class="text-eucalyptus-100">*</span>
+                                PoC Email Address <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="email"
@@ -198,7 +198,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                PoC Contact Number <span class="text-eucalyptus-100">*</span>
+                                PoC Contact Number <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="tel"
@@ -209,7 +209,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                PoC Designation <span class="text-eucalyptus-100">*</span>
+                                PoC Designation <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -246,7 +246,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Internship Title <span class="text-eucalyptus-100">*</span>
+                                Internship Title <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -257,7 +257,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                         <div class="flex-[1.7] min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Location <span class="text-eucalyptus-100">*</span>
+                                Location <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -271,7 +271,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
                     <div class="flex gap-[72px] flex-wrap">
                         <div class="flex-1 min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Internship Mode <span class="text-eucalyptus-100">*</span>
+                                Internship Mode <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -282,7 +282,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                         <div class="flex-[1.7] min-w-[313px]">
                             <label class="block text-sm font-bold mb-1">
-                                Allowance <span class="text-eucalyptus-100">*</span>
+                                Allowance <span class="text-eucalyptus-110">*</span>
                             </label>
                             <input
                                 type="text"
@@ -295,7 +295,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                     <div>
                         <label class="block text-sm font-bold mb-1">
-                            Duration <span class="text-eucalyptus-100">*</span>
+                            Duration <span class="text-eucalyptus-110">*</span>
                         </label>
                         <input
                             type="text"
@@ -331,7 +331,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                     <div>
                         <label class="block text-sm font-bold mb-1">
-                            Job Description <span class="text-eucalyptus-100">*</span>
+                            Job Description <span class="text-eucalyptus-110">*</span>
                         </label>
                         <input
                             type="text"
@@ -343,7 +343,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                     <div>
                         <label class="block text-sm font-bold mb-1">
-                            Key Responsibilities <span class="text-eucalyptus-100">*</span>
+                            Key Responsibilities <span class="text-eucalyptus-110">*</span>
                         </label>
                         <input
                             type="text"
@@ -355,7 +355,7 @@ if ( ! function_exists('render_wpform_by_title') ) {
 
                     <div>
                         <label class="block text-sm font-bold mb-1">
-                            Requirements <span class="text-eucalyptus-100">*</span>
+                            Requirements <span class="text-eucalyptus-110">*</span>
                         </label>
                         <input
                             type="text"
