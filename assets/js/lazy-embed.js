@@ -1,34 +1,7 @@
-// Third-party embeds (Google Form, Google Maps) only load when needed.
-// - <iframe data-svlti-lazy-src="…">: gets its src when it comes near the viewport.
-// - <button data-svlti-embed-load data-src="…" data-title="…">: click-to-load; the button is
-//   replaced by the iframe. Markup comes from svlti_render_form() / svlti_render_map().
+// Google Maps embed: click-to-load. Markup comes from svlti_render_map():
+// <button data-svlti-embed-load data-src="…" data-title="…" hidden> inside [data-svlti-embed];
+// the button is replaced by the iframe. (Google Form iframes use native loading="lazy".)
 (function () {
-  function load(frame) {
-    var src = frame.getAttribute('data-svlti-lazy-src');
-    if (!src) return;
-    frame.removeAttribute('data-svlti-lazy-src');
-    frame.src = src;
-  }
-
-  var frames = document.querySelectorAll('iframe[data-svlti-lazy-src]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          load(entry.target);
-        });
-      },
-      { rootMargin: '400px 0px' },
-    );
-    frames.forEach(function (f) {
-      io.observe(f);
-    });
-  } else {
-    frames.forEach(load);
-  }
-
   // Click-to-load buttons are hidden until this script runs (no-JS visitors get a <noscript> iframe).
   document.querySelectorAll('[data-svlti-embed-load][hidden]').forEach(function (b) {
     b.hidden = false;

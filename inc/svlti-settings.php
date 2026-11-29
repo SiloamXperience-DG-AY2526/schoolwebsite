@@ -306,10 +306,9 @@ function svlti_render_form( $key, $link_label = '' ) {
 	}
 	$embed = svlti_google_form_embed_url( $value );
 	if ( $embed ) {
-		// The iframe gets its src from assets/js/lazy-embed.js when it nears the viewport; <noscript> covers no-JS.
-		wp_enqueue_script( 'svlti-lazy-embed' );
+		// Native iframe lazy-loading: loads when near the viewport and needs no JS (no blank box when JS is off).
 		printf(
-			'<div class="svlti-form"><iframe data-svlti-lazy-src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%">%3$s</iframe><noscript><iframe src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy"></iframe></noscript><p><a class="underline" href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></p></div>',
+			'<div class="svlti-form"><iframe src="%1$s" title="%2$s" width="100%%" height="900" style="border:0;max-width:100%%" loading="lazy">%3$s</iframe><p><a class="underline" href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></p></div>',
 			esc_url( $embed ),
 			esc_attr__( 'Form', 'svlti' ),
 			esc_html__( 'Loading form...', 'svlti' ),
