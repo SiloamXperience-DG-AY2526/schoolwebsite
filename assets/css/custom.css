@@ -1943,7 +1943,8 @@ html.js [data-reveal],
 html.js .reveal,
 html.js [data-reveal-stagger] > *,
 html.js .reveal-stagger > * {
-    opacity: 0;
+    /* .01, not 0: content already on screen still counts for Largest Contentful Paint */
+    opacity: .01;
     transform: translate3d(0, 14px, 0);
     transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
 }

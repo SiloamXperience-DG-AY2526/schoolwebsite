@@ -111,6 +111,23 @@
     start();
   });
 
+  // Filter forms (GET) reload the same listing: show the bar, but skip the page fade, which
+  // Chrome aborts for these submissions with a console error.
+  var submitted = false;
+  document.addEventListener('submit', function (e) {
+    if (!e.defaultPrevented) {
+      submitted = true;
+      start();
+    }
+  });
+  window.addEventListener('pageswap', function (e) {
+    if (submitted && e.viewTransition) {
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.finished.catch(function () {});
+      e.viewTransition.skipTransition();
+    }
+  });
+
   // Back/forward cache restores the old page with the bar still showing.
   window.addEventListener('pageshow', function () {
     if (bar) {
