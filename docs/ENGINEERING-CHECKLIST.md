@@ -23,7 +23,7 @@ These are the principles a volunteer-run school website needs. A tick means the 
 - [x] The site degrades gracefully without plugins: `svlti_field()` is used everywhere (no direct `get_field()` calls left) and an admin notice names missing plugins (#84).
 - [x] Every listing has an empty state (#89).
 - [x] 404 and search templates. A made-up URL returns 404 with one H1 (checked in the harness) (#89).
-- [ ] Hide the "Uncategorized" tag on volunteer projects. **Owner:** polish round.
+- [x] The "Uncategorized" tag is hidden on volunteer projects (`svlti_visible_terms()`, #89).
 - [x] JavaScript guards against missing elements, and the browser console was clean on 6 key pages (checked after #85).
 
 ## 3. Maintainability
@@ -64,13 +64,13 @@ These are the principles a volunteer-run school website needs. A tick means the 
 - [x] `docs/DEPLOY.md` covers backup, both deploy methods, the smoke test and rollback.
 - [ ] **(go-live)** Backups with a test restore, an uptime monitor, and Site Setup run once on live.
 
-## 9. Design system and UX polish (in progress, within the SVLTI brand)
+## 9. Design system and UX polish (within the SVLTI brand; open items are optional polish)
 
 Design principles: `finish-plan/v2/DESIGN.md`. This section is updated as the design PRs land.
 
-- [ ] Design tokens and one button system
-- [ ] Motion layer: hero entrance, subtle scroll reveals, view transitions, progress bar, all respecting reduced motion
-- [ ] Header and navigation polish
+- [x] Design tokens and one button system (#92)
+- [x] Motion layer: hero entrance, subtle scroll reveals, view transitions, progress bar, all respecting reduced motion (#93; checked that nothing stays hidden with JS off or under reduced motion)
+- [x] Header and navigation polish (#94; header-check passes at 4 widths)
 - [ ] One card family across listings
 - [ ] Modal, form and loading-state polish
 - [ ] Footer, CTA bands, Donate and Volunteer pages

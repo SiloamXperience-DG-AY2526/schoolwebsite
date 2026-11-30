@@ -38,6 +38,7 @@ dev/blueprint-a11y.json
 dev/blueprint-norm.json
 dev/blueprint-perf.json
 dev/blueprint.json
+dev/header-check.mjs
 dev/check-pages.mjs
 dev/js-behaviour.mjs
 dev/keyboard.mjs
