@@ -6,7 +6,19 @@
     var item = button.closest('[data-svlti-acc-item]');
     if (item) item.classList.toggle('is-open', open);
     var panel = document.getElementById(button.getAttribute('aria-controls'));
-    if (panel) panel.hidden = !open;
+    if (panel) {
+      panel.hidden = !open;
+      // Opening grows the panel from 0 to its height (skipped under reduced motion).
+      if (open && panel.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        panel.animate(
+          [
+            { height: '0px', opacity: 0, overflow: 'hidden' },
+            { height: panel.scrollHeight + 'px', opacity: 1, overflow: 'hidden' }
+          ],
+          { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+        );
+      }
+    }
   }
 
   document.addEventListener('click', function (e) {

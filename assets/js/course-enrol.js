@@ -12,7 +12,13 @@
 		trigger.addEventListener('click', function (event) {
 			event.preventDefault();
 			var frame = dialog.querySelector('iframe[data-src]');
-			if (frame && !frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+			if (frame && !frame.getAttribute('src')) {
+				// A placeholder shimmers until the form has loaded (CSS: .svlti-enrol-dialog.is-loaded).
+				var loaded = function () { dialog.classList.add('is-loaded'); };
+				frame.addEventListener('load', loaded, { once: true });
+				setTimeout(loaded, 6000); // never leave the form hidden if load never fires
+				frame.setAttribute('src', frame.getAttribute('data-src'));
+			}
 			dialog.showModal();
 			// Start on the heading, not the form iframe, so Escape still closes the dialog.
 			var heading = dialog.querySelector('.svlti-enrol-dialog__title');
