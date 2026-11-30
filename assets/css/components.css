@@ -992,3 +992,139 @@ header.wp-block-template-part.svlti-header-scrolled > * {
     animation: none;
   }
 }
+
+/* =====================================================================
+   D07 Footer and giving pages
+   ===================================================================== */
+
+/* Footer: brand and contact, then four labelled link columns */
+.site-footer__main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.site-footer__main > * {
+  margin-block-start: 0;
+}
+
+.site-footer__brand {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .site-footer__main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__main {
+    grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: auto;
+    padding-right: 2rem;
+  }
+}
+
+.site-footer__heading {
+  margin: 0 0 1rem;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-footer__col .wp-block-navigation__container {
+  gap: 0.625rem;
+}
+
+/* Links: an underline draws in on hover */
+.site-footer__col .wp-block-navigation-item__content {
+  color: #fff;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--dur-ui) var(--ease-out);
+}
+
+.site-footer__col .wp-block-navigation-item__content:hover {
+  background-size: 100% 1px;
+}
+
+/* Donate: the main action in a brand panel, the receipt request in a side card */
+.svlti-give {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .svlti-give {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+/* White text on #174c3f to #1d715a: at least 5.0:1 including the light corner */
+.svlti-give__panel {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius-xl);
+  color: #fff;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgb(255 255 255 / 0.08), transparent 55%),
+    linear-gradient(135deg, var(--svlti-brand-deep), var(--svlti-brand));
+  box-shadow: var(--shadow-lg);
+}
+
+.svlti-give__panel p {
+  color: #fff;
+}
+
+.svlti-give__panel > p:last-of-type {
+  margin-bottom: 0;
+}
+
+.svlti-give__link {
+  color: #fff;
+  text-underline-offset: 3px;
+}
+
+.svlti-give__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.svlti-give__card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid rgb(17 24 39 / 0.08);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__col .wp-block-navigation-item__content {
+    transition: none;
+  }
+}
+
+/* Narrow phones: the single column may shrink, and long email addresses wrap */
+.svlti-give {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 900px) {
+  .svlti-give {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.svlti-give__panel,
+.svlti-give__card {
+  overflow-wrap: anywhere;
+}
