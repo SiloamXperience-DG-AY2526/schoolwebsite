@@ -142,13 +142,13 @@ $jobs_q = new WP_Query($args);
         $loc_terms = get_the_terms($id, SVLTI_TAX_LOCATION);
         $loc_name  = (!is_wp_error($loc_terms) && !empty($loc_terms)) ? $loc_terms[0]->name : '';
       ?>
-        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col p-6">
+        <div class="svlti-card bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col p-6">
           <div class="flex items-start gap-4 mb-4">
-            <div class="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden flex items-center justify-center">
+            <div class="svlti-card__logo w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center">
               <?php if (has_post_thumbnail($id)) : ?>
                 <?= svlti_kses_image(get_the_post_thumbnail($id, 'thumbnail', ['class' => 'w-full h-full object-cover'])) ?>
               <?php else : ?>
-                
+                <span aria-hidden="true"><?= esc_html(function_exists('mb_substr') ? mb_strtoupper(mb_substr(get_the_title($id), 0, 1)) : strtoupper(substr(get_the_title($id), 0, 1))) ?></span>
               <?php endif; ?>
             </div>
 
@@ -219,7 +219,7 @@ $jobs_q = new WP_Query($args);
           <!-- /wp:group -->
 
           <a href="<?= esc_url(get_permalink($id)) ?>"
-             class="svlti-btn svlti-btn--secondary svlti-btn--block mt-6">
+             class="svlti-card__link svlti-btn svlti-btn--secondary svlti-btn--block mt-6">
             Learn More
           </a>
         </div>

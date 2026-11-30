@@ -513,3 +513,215 @@ header.wp-block-template-part.svlti-header-scrolled > * {
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   D05 Cards: one family for courses, news, projects, jobs, events, hub and team cards
+   ===================================================================== */
+
+/* Grid items never take the flow-layout top margin WordPress gives "* + *" blocks
+   (it pushed every card after the first 24px down). The grid gap does the spacing. */
+.grid > *,
+.wp-block-group.grid > * {
+  margin-block-start: 0;
+}
+
+.svlti-card {
+  position: relative;
+  border: 1px solid rgb(17 24 39 / 0.08);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+
+.svlti-card :is(h2, h3) {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  transition: color var(--dur-ui) var(--ease-out);
+}
+
+/* Media: one ratio, the photo fills it and zooms a little on hover */
+.svlti-card__media {
+  margin: 0;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--svlti-brand-tint);
+}
+
+.svlti-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+/* No photo yet: a quiet brand-tint panel instead of a grey box */
+.svlti-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgb(29 113 90 / 0.16), transparent 60%),
+    radial-gradient(80% 70% at 0% 0%, rgb(255 255 255 / 0.7), transparent 60%),
+    var(--svlti-brand-tint);
+}
+
+/* Job logo box, with the first letter when there is no logo */
+.svlti-card__logo {
+  flex-shrink: 0;
+  background: var(--svlti-brand-tint);
+  color: var(--svlti-brand-strong);
+  font-weight: 700;
+}
+
+/* The whole card is clickable through its main link (no nested anchors) */
+.svlti-card .svlti-card__link {
+  position: static;
+}
+
+.svlti-card .svlti-card__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.svlti-card :is(a:not(.svlti-card__link), button, input, select, summary) {
+  position: relative;
+  z-index: 2;
+}
+
+.svlti-card:has(.svlti-card__link:focus-visible) {
+  box-shadow:
+    0 0 0 var(--focus-ring-width) var(--focus-ring),
+    var(--shadow-md);
+}
+
+@media (hover: hover) {
+  .svlti-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(29 113 90 / 0.28);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .svlti-card:hover .svlti-card__media img {
+    transform: scale(1.03);
+  }
+
+  .svlti-card:hover :is(h2, h3) {
+    color: var(--svlti-brand-strong);
+  }
+}
+
+/* Event cards (each is one link): same lift, calmer colours than the old mint fill */
+.event-card {
+  border-color: rgb(17 24 39 / 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out);
+}
+
+.event-card.closest {
+  background-color: var(--svlti-brand-tint);
+  border-color: rgb(29 113 90 / 0.35);
+}
+
+@media (hover: hover) {
+  .event-card:hover {
+    background-color: #fff !important;
+    border-color: rgb(29 113 90 / 0.35);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .event-card.closest:hover {
+    background-color: var(--svlti-brand-tint) !important;
+  }
+}
+
+/* Hub cards: same family */
+.svlti-hub-card__link {
+  border-color: rgb(17 24 39 / 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
+}
+
+.svlti-hub-card__title::after {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .svlti-hub-card__link:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .svlti-hub-card__link:hover .svlti-hub-card__title::after {
+    transform: translateX(4px) rotate(45deg);
+  }
+}
+
+/* Team cards: the photo lifts off its offset block */
+.team-card__photo img,
+.team-card__photo .team-card__fallback {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .team-card:hover .team-card__photo :is(img, .team-card__fallback) {
+    transform: translate(-3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svlti-card,
+  .svlti-card__media img,
+  .event-card,
+  .svlti-hub-card__link,
+  .team-card__photo img,
+  .team-card__photo .team-card__fallback {
+    transition: none;
+  }
+
+  .svlti-card:hover,
+  .event-card:hover,
+  .svlti-hub-card__link:hover,
+  .svlti-card:hover .svlti-card__media img,
+  .team-card:hover .team-card__photo :is(img, .team-card__fallback) {
+    transform: none;
+  }
+}
+
+/* Inside a card, spacing comes from the card's own utilities, never from the flow-layout
+   top margin WordPress adds to "* + *" (it pushed only some cards' content down). */
+.svlti-card > :not([class*='mt-']),
+.svlti-card .grid > * {
+  margin-block-start: 0;
+}
+
+/* A detail row whose value is empty (for example no duration) is hidden, icon included */
+.svlti-card .wp-block-group:has(> p.m-0:empty) {
+  display: none;
+}
+
+/* The card lifts instead of its button: a transform on the link would make it the
+   containing block of the ::before overlay and shrink the clickable area to the button. */
+.svlti-card .svlti-card__link,
+.svlti-card .svlti-card__link:hover,
+.svlti-card .svlti-card__link:active {
+  transform: none;
+}
