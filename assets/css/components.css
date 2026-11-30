@@ -857,3 +857,138 @@ header.wp-block-template-part.svlti-header-scrolled > * {
     width: 56%;
   }
 }
+
+/* =====================================================================
+   D06 Dialogs, loading states and form fields
+   ===================================================================== */
+
+/* Dialogs fade and rise in, and fade out on close, where the browser supports
+   @starting-style and discrete transitions; elsewhere they simply appear. */
+.svlti-enrol-dialog,
+.team-modal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
+}
+
+.svlti-enrol-dialog[open],
+.team-modal[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .svlti-enrol-dialog[open],
+  .team-modal[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.svlti-enrol-dialog::backdrop,
+.team-modal::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
+}
+
+.svlti-enrol-dialog[open]::backdrop,
+.team-modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .svlti-enrol-dialog[open]::backdrop,
+  .team-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Enrol form: a shimmering placeholder until the embedded form has loaded */
+.svlti-enrol-dialog__body {
+  position: relative;
+}
+
+.svlti-enrol-dialog__body iframe {
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+
+.svlti-enrol-dialog:not(.is-loaded) .svlti-enrol-dialog__body iframe[src] {
+  opacity: 0;
+}
+
+.svlti-enrol-dialog:not(.is-loaded) .svlti-enrol-dialog__body:has(iframe[src])::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  z-index: 1;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #edf5f2 25%, #f8fbfa 50%, #edf5f2 75%);
+  background-size: 200% 100%;
+  animation: svlti-shimmer 1.2s linear infinite;
+}
+
+@keyframes svlti-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Form fields: brand-coloured checkboxes and radios, a soft focus glow and hover border.
+   :where() keeps these at zero specificity, so field-specific styles still win. */
+:root {
+  accent-color: var(--svlti-brand);
+}
+
+:where(
+    input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='reset'], [type='hidden'], [type='range'], [type='color'], [type='file']),
+    select,
+    textarea
+  ) {
+  transition:
+    border-color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+}
+
+:where(
+    input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='reset'], [type='hidden'], [type='range'], [type='color'], [type='file']),
+    select,
+    textarea
+  ):hover {
+  border-color: rgb(29 113 90 / 0.55);
+}
+
+:where(
+    input:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'], [type='reset'], [type='hidden'], [type='range'], [type='color'], [type='file']),
+    select,
+    textarea
+  ):focus-visible {
+  border-color: var(--svlti-brand);
+  box-shadow: 0 0 0 4px rgb(29 113 90 / 0.16);
+}
+
+/* Accordion chevron turns smoothly */
+.svlti-acc__icon {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svlti-enrol-dialog,
+  .team-modal,
+  .svlti-enrol-dialog::backdrop,
+  .team-modal::backdrop,
+  .svlti-enrol-dialog__body iframe,
+  .svlti-acc__icon {
+    transition: none;
+  }
+
+  .svlti-enrol-dialog:not(.is-loaded) .svlti-enrol-dialog__body:has(iframe[src])::before {
+    animation: none;
+  }
+}
