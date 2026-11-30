@@ -9,8 +9,8 @@
 defined('ABSPATH') || exit;
 ?>
 
-<!-- wp:group {"className":"relative flex flex-wrap items-center justify-between gap-10 px-6 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
-<div class="wp-block-group relative flex flex-wrap items-center justify-between gap-10 px-6 py-24 max-w-[90rem] mx-auto min-h-screen">
+<!-- wp:group {"className":"relative flex flex-wrap items-center justify-between gap-10 px-6 py-16 md:py-24 max-w-[90rem] mx-auto","layout":{"type":"constrained"}} -->
+<div class="wp-block-group relative flex flex-wrap items-center justify-between gap-10 px-6 py-16 md:py-24 max-w-[90rem] mx-auto">
 
     <!-- wp:html -->
     <div class="wp-html absolute top-[5%] left-[20%] w-[85%] h-[85%] bg-light-green z-10"></div>
@@ -56,7 +56,7 @@ defined('ABSPATH') || exit;
             <!-- /wp:paragraph -->
 
             <!-- wp:group {"className":"flex flex-col gap-3","layout":{"type":"flex","orientation":"vertical"}} -->
-            <div class="wp-block-group flex flex-col gap-3">
+            <div class="wp-block-group home-values grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <?php
                 $values = [
                     'Service-oriented',
@@ -68,7 +68,7 @@ defined('ABSPATH') || exit;
                 ];
                 foreach ($values as $value) : ?>
                     <!-- wp:paragraph {"className":"text-center bg-white rounded-full w-full py-2 px-3 2xl:py-3 2xl:px-4 2xl:text-lg font-medium"} -->
-                    <p class="text-center bg-white rounded-full w-full py-2 px-3 2xl:py-3 2xl:px-4 2xl:text-xl font-medium transition-transform duration-500 ease-in-out hover:scale-105">
+                    <p class="home-value text-center bg-white rounded-full w-full py-2 px-3 2xl:py-3 2xl:px-4 2xl:text-xl font-medium">
                         <?php echo esc_html($value); ?>
                     </p>
                     <!-- /wp:paragraph -->
