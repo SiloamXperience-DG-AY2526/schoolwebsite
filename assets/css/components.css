@@ -282,3 +282,234 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   HEADER (D03): sticky translucent bar, dropdown motion, phone panel, current page.
+   Base header layout lives in custom.css ("SITE HEADER (Asher)"); behaviour in header-menu.js.
+   ===================================================================== */
+
+/* Sticky bar. The header template part is the sticky box; page wrappers that clip sideways
+   overflow use overflow: clip, which (unlike hidden) does not stop sticky from working. */
+header.wp-block-template-part {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: padding var(--dur-ui) var(--ease-out);
+}
+
+@media (min-width: 601px) {
+  .admin-bar header.wp-block-template-part {
+    top: var(--wp-admin--admin-bar--height, 32px);
+  }
+}
+
+.overflow-hidden:has(> header.wp-block-template-part) {
+  display: flow-root;
+  overflow: clip;
+}
+
+.site-header {
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+.site-header .site-header__inner {
+  transition: padding var(--dur-ui) var(--ease-out);
+}
+
+/* Scrolled (header-menu.js, after 8px): shorter, translucent, hairline border. The bar loses
+   12px of padding and the sticky box gains 12px of see-through padding, so the page below never
+   moves; that strip lets clicks through. */
+header.wp-block-template-part.svlti-header-scrolled {
+  padding-bottom: 12px;
+  pointer-events: none;
+}
+
+header.wp-block-template-part.svlti-header-scrolled > * {
+  pointer-events: auto;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
+  border-bottom-color: rgba(25, 93, 75, 0.14);
+  box-shadow: 0 6px 24px -12px rgba(17, 24, 39, 0.18);
+}
+
+.site-header.is-scrolled .site-header__inner {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+  }
+
+  /* A backdrop filter would trap the full-screen phone panel (position: fixed) inside the bar */
+  .svlti-menu-open .site-header.is-scrolled,
+  .site-header.is-scrolled:has(.is-menu-open) {
+    background-color: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Tablet and desktop dropdowns: fade and rise in (180ms), fade out after a short grace period
+   so a pointer can cross the gap. Open on click / Enter / Space (aria-expanded), while focus is
+   inside, and on hover for mouse users (Escape dismisses, see header-menu.js). */
+@media (min-width: 768px) {
+  .site-header .wp-block-navigation .has-child > ul.wp-block-navigation__submenu-container {
+    width: max-content !important;
+    min-width: 230px !important;
+    max-width: 320px;
+    height: auto;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 6px;
+    pointer-events: none;
+    transition:
+      opacity 180ms var(--ease-out) 100ms,
+      translate 180ms var(--ease-out) 100ms,
+      visibility 0s linear 280ms;
+  }
+
+  .site-header
+    .wp-block-navigation
+    .has-child
+    > .wp-block-navigation-submenu__toggle[aria-expanded='true']
+    ~ ul.wp-block-navigation__submenu-container,
+  .site-header .wp-block-navigation .has-child > ul.wp-block-navigation__submenu-container:focus-within {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  /* Top-level groups: an underline draws in on hover and stays under the current section */
+  .site-header .wp-block-navigation__container > .has-child > .wp-block-navigation-submenu__toggle {
+    position: relative;
+  }
+
+  .site-header .wp-block-navigation__container > .has-child > .wp-block-navigation-submenu__toggle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .site-header .wp-block-navigation__container > .has-child:hover > .wp-block-navigation-submenu__toggle::before,
+  .site-header
+    .wp-block-navigation__container
+    > .has-child
+    > .wp-block-navigation-submenu__toggle[aria-expanded='true']::before,
+  .site-header .wp-block-navigation__container > .current-menu-ancestor > .wp-block-navigation-submenu__toggle::before {
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) {
+  nav.site-header__nav:not(.svlti-nav-dismissed) .has-child:hover > ul.wp-block-navigation__submenu-container {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+    transition-delay: 60ms;
+  }
+}
+
+/* Current page inside a dropdown or the phone panel: green text, tint and a short bar */
+.site-header .wp-block-navigation__submenu-container .current-menu-item > .wp-block-navigation-item__content {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--wp--preset--color--eucalyptus-110, #207860);
+}
+
+/* Phone panel (below 768px): slides in from the right and fades (Escape, Close or a link click
+   closes it at once). WordPress already traps focus and adds has-modal-open; the class from
+   header-menu.js also locks the page behind. */
+@media (max-width: 767px) {
+  .svlti-menu-open,
+  .svlti-menu-open body {
+    overflow: hidden;
+  }
+
+  .site-header .wp-block-navigation__responsive-container.is-menu-open {
+    animation: svlti-menu-in var(--dur-ui) var(--ease-out) both;
+  }
+
+  .site-header
+    .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content {
+    animation: svlti-menu-content-in 320ms var(--ease-out) 60ms both;
+  }
+
+  /* Language switcher copy (language-switcher.js) lines up with the menu items */
+  .site-header .is-menu-open .svlti-lang--menu {
+    margin: 24px 0 0;
+  }
+
+  /* Donate copy (header-menu.js) at the end of the panel */
+  .site-header .svlti-menu-donate {
+    display: none;
+  }
+
+  .site-header .is-menu-open .svlti-menu-donate {
+    display: flex;
+    margin: 24px 0 0;
+  }
+
+  .site-header .is-menu-open .svlti-menu-donate .wp-block-button__link {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+}
+
+/* Never shown above 767px (the bar keeps its own Donate) */
+@media (min-width: 768px) {
+  .site-header .svlti-menu-donate {
+    display: none;
+  }
+}
+
+@keyframes svlti-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes svlti-menu-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.wp-block-template-part,
+  .site-header,
+  .site-header .site-header__inner,
+  .site-header .wp-block-navigation .has-child > ul.wp-block-navigation__submenu-container,
+  .site-header .wp-block-navigation-submenu__toggle::before {
+    transition: none !important;
+  }
+
+  .site-header .wp-block-navigation__responsive-container.is-menu-open,
+  .site-header
+    .wp-block-navigation__responsive-container.is-menu-open
+    .wp-block-navigation__responsive-container-content {
+    animation: none !important;
+  }
+}
