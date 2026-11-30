@@ -241,13 +241,13 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                 $post_id = get_the_ID();
                 $c = svlti_course_card_data($post_id);
                 ?>
-                <div class="bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col h-full">
+                <div class="svlti-card bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col h-full">
 
-                    <figure class="wp-block-image size-large h-full overflow-hidden">
+                    <figure class="svlti-card__media wp-block-image size-large overflow-hidden">
                         <?php if ($c['has_thumb']): ?>
                             <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
-                            <div class="w-full" style="height:220px; background:#f3f4f6;"></div>
+                            <div class="svlti-card__placeholder" aria-hidden="true"></div>
                         <?php endif; ?>
                     </figure>
 
@@ -325,7 +325,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
 
                         <div class="mt-auto">
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
+                                class="svlti-card__link svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
                                 View course details
                             </a>
                         </div>

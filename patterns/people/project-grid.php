@@ -150,13 +150,13 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
         $post_id = get_the_ID();
         $p = svlti_project_card_data($post_id);
       ?>
-        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">
+        <div class="svlti-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col">
 
-          <figure>
+          <figure class="svlti-card__media">
             <?php if ($p['has_thumb']) : ?>
               <?= svlti_kses_image($p['thumb_html']) ?>
             <?php else : ?>
-              <div class="w-full h-[220px]" style="background:#e5e7eb;"></div>
+              <div class="svlti-card__placeholder" aria-hidden="true"></div>
             <?php endif; ?>
           </figure>
 
@@ -183,7 +183,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
 
             <div class="mt-auto flex justify-end">
               <a href="<?= esc_url($p['permalink']) ?>"
-                 class="svlti-btn svlti-btn--secondary svlti-btn--sm">
+                 class="svlti-card__link svlti-btn svlti-btn--secondary svlti-btn--sm">
                 I’m interested
               </a>
             </div>

@@ -133,17 +133,17 @@ $chip_class = function (bool $active) {
                 $post_id = get_the_ID();
                 $c = svlti_blog_card_data($post_id);
                 ?>
-                <div class="bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col h-full">
+                <div class="svlti-card bg-white rounded-lg border border-gray-200 overflow-hidden flex flex-col h-full">
 
-                    <figure class="wp-block-image size-large h-full overflow-hidden">
+                    <figure class="svlti-card__media wp-block-image size-large overflow-hidden">
                         <?php if ($c['has_thumb']): ?>
                             <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
-                            <div class="w-full h-full bg-gray-100"></div>
+                            <div class="svlti-card__placeholder" aria-hidden="true"></div>
                         <?php endif; ?>
                     </figure>
 
-                    <div class="p-6 flex flex-col">
+                    <div class="p-6 flex flex-col flex-1">
 
                         <h2 class="text-xl font-bold text-gray-900 mb-3">
                             <?= esc_html($c['title']) ?>
@@ -160,7 +160,7 @@ $chip_class = function (bool $active) {
                             </div>
                         <?php endif; ?>
 
-                        <div class="mt-10">
+                        <div class="mt-auto pt-6">
                             <div class="flex items-center gap-2 mb-4 text-xs font-bold tracking-widest uppercase">
                                 <?php if (!empty($c['author_name'])): ?>
                                     <span class="text-[#207860]">
@@ -173,8 +173,8 @@ $chip_class = function (bool $active) {
                                 </span>
                             </div>
                             <a href="<?= esc_url($c['permalink']) ?>"
-                                class="svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
-                                Read ->
+                                class="svlti-card__link svlti-btn svlti-btn--secondary svlti-btn--sm svlti-btn--block">
+                                Read article
                             </a>
                         </div>
 
