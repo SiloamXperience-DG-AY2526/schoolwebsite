@@ -27,7 +27,7 @@ for (const p of paths) {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(base + p, { waitUntil: 'load' });
+    await page.goto(new URL(p, base.replace(/\/*$/, '/')).href, { waitUntil: 'load' });
     await page.waitForTimeout(300);
     const tag = `${p} ${w}px`;
     const shot = (name) =>
