@@ -9,10 +9,10 @@ defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"relative w-full min-h-[90vh]","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group relative flex flex-wrap w-full min-h-[90vh]">
+<div class="wp-block-group svlti-intro-hero relative flex flex-wrap w-full min-h-[90vh]">
 
     <!-- wp:group {"className":"items-start justify-center h-[75vh] bg-[#7EDDC3]/60 flex-1","layout":{"type":"flex","orientation":"horizontal"}} -->
-    <div class="wp-block-group flex flex-col items-end justify-center h-[75vh] bg-[#7EDDC3]/60 flex-1">
+    <div class="wp-block-group svlti-intro-hero__panel flex flex-col items-end justify-center h-[75vh] bg-[#7EDDC3]/60 flex-1">
 
         <!-- wp:group {"className":"max-w-3xl","layout":{"type":"flex"}} -->
         <div class="wp-block-group flex-col items-end p-12 w-2/3 2xl:w-1/2 ml-auto">
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
             <!-- wp:heading {"level":1,"className":"text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] font-semibold mb-6"} -->
             <h1 class="wp-block-heading text-[34px] md:text-[38px] lg:text-[42px] 2xl:text-[56px] text-right font-semibold mb-6">
                 <span class="text-dark-green drop-shadow">Assessments</span>
-                <span class="drop-shadow text-white">&amp;</span>
+                <span class="drop-shadow text-[#333333]">&amp;</span>
                 <span class="text-dark-green drop-shadow"> Progression</span>
             </h1>
             <!-- /wp:heading -->

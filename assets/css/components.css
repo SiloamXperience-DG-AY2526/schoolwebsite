@@ -1128,3 +1128,158 @@ header.wp-block-template-part.svlti-header-scrolled > * {
 .svlti-give__card {
   overflow-wrap: anywhere;
 }
+
+/* =====================================================================
+   D08 Inner pages
+   ===================================================================== */
+
+/* One page-title style everywhere (several listing and hub templates printed it black) */
+h1.wp-block-post-title {
+  color: var(--svlti-brand-deep);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.svlti-page h1.wp-block-post-title {
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  font-weight: 700;
+}
+
+/* Curriculum intro panels (Policies, Conduct, Assessments): sized to their content
+   instead of 75-90% of the screen, which left large empty blocks */
+.wp-block-group.svlti-intro-hero {
+  min-height: 0;
+}
+
+.wp-block-group.svlti-intro-hero__panel {
+  height: auto;
+  min-height: clamp(20rem, 32vw, 34rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-radius: var(--radius-xl);
+}
+
+/* Accordions: the brand tint instead of the loud mint; open items stay dark green
+   (white text 10:1). The colour lives on the item, the toggle stays transparent. */
+.svlti-acc__item {
+  background: var(--svlti-brand-tint);
+  border-radius: var(--radius-md);
+  transition: background-color var(--dur-ui) var(--ease-out);
+}
+
+.svlti-acc__item:not(.is-open):hover {
+  background: #d3ece4;
+}
+
+.svlti-acc__item:not(.is-open) .svlti-acc__toggle {
+  color: var(--svlti-brand-deep);
+}
+
+.svlti-acc__item.is-open {
+  background: var(--svlti-brand-deep);
+}
+
+/* Space between an intro panel and the section after it */
+.wp-block-group.svlti-intro-hero {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+/* Long-form reading: single news posts and plain pages */
+:is(.single-blogs, .page-template-default) .wp-block-post-content {
+  max-width: 70ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content > * + * {
+  margin-block-start: 1.1em;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content :is(h2, h3) {
+  margin-block: 2em 0.6em;
+  color: var(--svlti-brand-deep);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content h2 {
+  font-size: 1.625rem;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content h3 {
+  font-size: 1.25rem;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content ul {
+  list-style: disc;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content ol {
+  list-style: decimal;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content li + li {
+  margin-top: 0.4em;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content a:not(.wp-element-button) {
+  color: var(--svlti-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content blockquote {
+  margin-inline: 0;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 3px solid var(--svlti-brand);
+  color: var(--svlti-muted-ink);
+  font-size: 1.125em;
+}
+
+:is(.single-blogs, .page-template-default) .wp-block-post-content img {
+  border-radius: var(--radius-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svlti-acc__item {
+    transition: none;
+  }
+}
+
+/* Phones: the intro photo sits above the panel at full width and the text uses the whole panel */
+@media (max-width: 767px) {
+  .wp-block-group.svlti-intro-hero > figure {
+    position: relative;
+    inset: auto;
+    order: -1;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  .wp-block-group.svlti-intro-hero > figure img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .wp-block-group.svlti-intro-hero__panel {
+    min-height: 0;
+    padding: 1.75rem 1.5rem;
+    align-items: flex-start;
+  }
+
+  .wp-block-group.svlti-intro-hero__panel > .wp-block-group {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .wp-block-group.svlti-intro-hero__panel :is(h1, p) {
+    text-align: left;
+  }
+}

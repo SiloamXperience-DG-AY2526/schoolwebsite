@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.0 (2026-11-30): design polish
+
+- **Cards (#96):** one card family across courses, news, projects, jobs, events, hub and team cards. The whole card is clickable, it lifts on hover, and cards without a photo show a brand-tint panel. Also fixes cards pushed out of line by WordPress's 24px flow-layout margin.
+- **Home page (#97):**
+  - a larger hero headline and a second button, "Explore courses"
+  - a light section intro in place of the dark band
+  - no more full-screen-height gaps
+  - core values as a chip grid
+  - a new "Get started" section (Courses, Volunteer, Donate)
+  - a mission photo collage that fits on phones
+- **Dialogs and forms (#98):**
+  - the Enrol and team dialogs fade and rise in
+  - a loading placeholder for the Enrol form
+  - accordions animate open
+  - form fields get a brand focus glow and accent colour
+- **Footer and giving (#99):** a footer with four labelled link columns, and the Donate page as a brand panel plus a receipt card.
+- **Inner pages (D08):**
+  - one page-title style
+  - curriculum intro panels sized to their content and stacked on phones
+  - calmer accordion colours
+  - long-form reading styles for news posts and plain pages
+- Earlier in 2.x: design tokens and buttons (#92), the motion layer (#93) and header polish (#94).
+- Theme version 2.1.0, so WordPress refreshes its cached pattern list on update.
+
 ## 2.0.0 (2026-11-30): hardening and deployment readiness
 
 - **Security (#82, #84):**
