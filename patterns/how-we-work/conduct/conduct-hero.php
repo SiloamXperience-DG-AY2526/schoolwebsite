@@ -9,10 +9,10 @@ defined('ABSPATH') || exit;
 ?>
 
 <!-- wp:group {"className":"relative max-w-7xl min-h-[90vh]","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group relative flex flex-wrap min-h-[90vh] w-full">
+<div class="wp-block-group svlti-intro-hero relative flex flex-wrap min-h-[90vh] w-full">
 
     <!-- wp:group {"className":"items-start justify-center h-[75vh] bg-light-blue","layout":{"type":"flex","orientation":"horizontal"}} -->
-    <div class="wp-block-group flex flex-col items-start justify-center h-[75vh] bg-light-blue flex-1">
+    <div class="wp-block-group svlti-intro-hero__panel flex flex-col items-start justify-center h-[75vh] bg-light-blue flex-1">
 
         <!-- wp:group {"className":"md:w-[52%]","layout":{"type":"flex"}} -->
         <div class="wp-block-group flex-col items-start p-12 w-2/3 2xl:w-1/2 mr-auto">

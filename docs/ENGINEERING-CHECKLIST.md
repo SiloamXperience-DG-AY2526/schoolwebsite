@@ -64,14 +64,14 @@ These are the principles a volunteer-run school website needs. A tick means the 
 - [x] `docs/DEPLOY.md` covers backup, both deploy methods, the smoke test and rollback.
 - [ ] **(go-live)** Backups with a test restore, an uptime monitor, and Site Setup run once on live.
 
-## 9. Design system and UX polish (within the SVLTI brand; open items are optional polish)
+## 9. Design system and UX polish (within the SVLTI brand)
 
 Design principles: `finish-plan/v2/DESIGN.md`. This section is updated as the design PRs land.
 
 - [x] Design tokens and one button system (#92)
 - [x] Motion layer: hero entrance, subtle scroll reveals, view transitions, progress bar, all respecting reduced motion (#93; checked that nothing stays hidden with JS off or under reduced motion)
 - [x] Header and navigation polish (#94; header-check passes at 4 widths)
-- [ ] One card family across listings
-- [ ] Modal, form and loading-state polish
-- [ ] Footer, CTA bands, Donate and Volunteer pages
-- [ ] Consistent inner pages
+- [x] One card family across listings, with a whole-card click target and hover lift (#96)
+- [x] Dialog motion, Enrol form loading placeholder, accordion animation and field focus states (#98)
+- [x] Footer sitemap columns and the Donate page panel layout (#99); home page "Get started" cards (#97)
+- [x] Consistent page titles, sized curriculum intro panels, calmer accordions and long-form reading styles (D08)
