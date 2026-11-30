@@ -725,3 +725,135 @@ header.wp-block-template-part.svlti-header-scrolled > * {
 .svlti-card .svlti-card__link:active {
   transform: none;
 }
+
+/* =====================================================================
+   D04 Home page
+   ===================================================================== */
+.home-hero__title {
+  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* #515160 on the near-white hero: 7.5:1 */
+.home-hero__lead {
+  color: var(--svlti-muted-ink);
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.6;
+}
+
+.hero-section .wp-block-buttons {
+  gap: 12px;
+}
+
+/* Small uppercase label above a section heading */
+.home-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--svlti-brand);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.home-section-title {
+  max-width: 24ch;
+  margin: 0 auto;
+  color: var(--svlti-brand-deep);
+  font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* "School Vision, Mission and History": a light section intro, not a dark band */
+.home-intro {
+  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem 0;
+}
+
+/* Core values: chips in two columns from small screens up */
+.home-value {
+  border: 1px solid rgb(29 113 90 / 0.14);
+}
+
+/* Get started: three large cards */
+.home-pathways {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem;
+  text-align: center;
+}
+
+.home-pathways ul.svlti-hub-links {
+  margin-top: 2.5rem;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .home-pathways ul.svlti-hub-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.home-pathways .svlti-hub-card__link {
+  justify-content: flex-end;
+  min-height: 168px;
+  padding: 28px;
+}
+
+.home-pathways .svlti-hub-card__title {
+  color: var(--svlti-brand-deep);
+  font-size: 1.25rem;
+}
+
+/* The home page's own content (edited in WP Admin) gets the page's side margins */
+.home-content:not(:empty) {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding: 0 1.25rem clamp(3rem, 6vw, 5rem);
+}
+
+/* Mission follows the section intro directly: less top space */
+#mission > .wp-block-group {
+  padding-top: clamp(3rem, 5vw, 4rem);
+}
+
+/* Core values: the block keeps its vertical flex layout in the editor; on the page it is a grid */
+.wp-block-group.home-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .wp-block-group.home-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wp-block-group.home-values > .home-value {
+  margin: 0;
+}
+
+/* Mission photos: the fixed 30rem collage is wider than a phone; scale it with the column */
+@media (max-width: 767px) {
+  .wp-block-group.mission-container {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    aspect-ratio: 1 / 0.95;
+    margin-inline: auto;
+  }
+
+  .mission-container > figure:nth-of-type(1) {
+    top: 0;
+    left: 0;
+    width: 86%;
+  }
+
+  .mission-container > figure:nth-of-type(2) {
+    right: 0;
+    bottom: 0;
+    width: 56%;
+  }
+}

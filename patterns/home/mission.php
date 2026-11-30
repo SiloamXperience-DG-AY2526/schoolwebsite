@@ -9,8 +9,8 @@
 defined('ABSPATH') || exit;
 ?>
 
-<!-- wp:group {"className":"flex flex-wrap items-center justify-center gap-12 px-10 py-24 max-w-[90rem] mx-auto min-h-screen","layout":{"type":"constrained"}} -->
-<div class="wp-block-group flex flex-wrap items-center justify-center gap-12 px-10 py-24 2xl:max-w-[110rem] max-w-7xl mx-auto min-h-screen">
+<!-- wp:group {"className":"flex flex-wrap items-center justify-center gap-12 px-10 py-16 md:py-24 max-w-[90rem] mx-auto","layout":{"type":"constrained"}} -->
+<div class="wp-block-group flex flex-wrap items-center justify-center gap-12 px-10 py-16 md:py-24 2xl:max-w-[110rem] max-w-7xl mx-auto">
 
     <!-- wp:group {"className":"flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%] reveal","layout":{"type":"constrained"}} -->
     <div class="wp-block-group flex-1 min-w-[280px] md:w-[45%] 2xl:w-[50%] reveal">
