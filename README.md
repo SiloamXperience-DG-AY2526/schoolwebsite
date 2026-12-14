@@ -8,6 +8,13 @@ The WordPress block theme for the Siloam Vocational & Life Skills Training Insti
 - **Contributing (future volunteers, start here):** [CONTRIBUTING.md](CONTRIBUTING.md)
 - **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
+## See the site
+
+- **In the browser, nothing to install:** [open the site](https://playground.wordpress.net/?login=no&blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FSiloamXperience-DG-AY2526%2Fschoolwebsite%2Fmaster%2Fdev%2Fblueprint-browser.json), or [open it at the staff login](https://playground.wordpress.net/?login=no&url=%2Fwp-login.php&blueprint-url=https%3A%2F%2Fraw.githubusercontent.com%2FSiloamXperience-DG-AY2526%2Fschoolwebsite%2Fmaster%2Fdev%2Fblueprint-browser.json). It takes about 30 seconds and runs only in your browser.
+- **On your computer:** install [Node.js](https://nodejs.org) (LTS), download this repository, open a terminal in its folder and run `npm run preview`. Ctrl+C stops it.
+
+Both use SVLTI's real content and test accounts: `admin`, `editor` (Content Editor) and `viewer` (Form Viewer), password `password`. They are throwaway copies: nothing reaches the live website.
+
 ## Requirements
 
 - WordPress 6.3+ and PHP 7.4+.
