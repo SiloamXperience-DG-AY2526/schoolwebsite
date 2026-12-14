@@ -66,6 +66,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                 }
 
                 $bio         = svlti_field('bio', $post_id);
+                $tagline     = trim((string) svlti_field('tagline', $post_id));
                 $year_joined = svlti_field('year_joined', $post_id);
                 $contact     = svlti_field('work_contact', $post_id);
                 // Contact shows only when SVLTI has approved it (contact_public ticked).
@@ -84,6 +85,9 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                     <span class="team-card__name"><?= esc_html($name) ?></span>
                     <?php if ($role) : ?>
                     <span class="team-card__role"><?= esc_html($role) ?></span>
+                    <?php endif; ?>
+                    <?php if ($tagline !== '') : ?>
+                    <span class="team-card__tagline"><?= esc_html($tagline) ?></span>
                     <?php endif; ?>
                 </button>
 
@@ -109,7 +113,7 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                         <?php endif; ?>
 
                         <div class="team-modal__bio">
-                            <?= $bio ? wpautop(esc_html($bio)) : '<p>Profile coming soon.</p>' ?>
+                            <?= $bio || $tagline !== '' ? wpautop(esc_html($bio ?: $tagline)) : '<p>Profile coming soon.</p>' ?>
                         </div>
 
                         <?php if ($show_contact) : ?>

@@ -51,12 +51,12 @@ function svlti_course_status_badge( $post_id ) {
 
 /**
  * How Enrol behaves for a course.
- * Returns array( status, mode, url, embed, shortcode, contact ).
- * mode: dialog (embeddable form or shortcode), link (form that cannot be embedded), contact, or none.
+ * Returns array( status, mode, url, embed, shortcode ).
+ * mode: dialog (embeddable form or shortcode), link (form that cannot be embedded), form (the website's own), or none.
  * Only Open courses get anything other than none.
  */
 function svlti_course_enrol( $post_id ) {
-	$out = array( 'status' => svlti_course_status( $post_id ), 'mode' => 'none', 'url' => '', 'embed' => '', 'shortcode' => '', 'contact' => '' );
+	$out = array( 'status' => svlti_course_status( $post_id ), 'mode' => 'none', 'url' => '', 'embed' => '', 'shortcode' => '' );
 	if ( 'Open' !== $out['status'] ) {
 		return $out;
 	}
@@ -82,13 +82,7 @@ function svlti_course_enrol( $post_id ) {
 		}
 		return $out;
 	}
-	$page = get_page_by_path( 'contact/general-inquiries' );
-	if ( $page ) {
-		$out['contact'] = get_permalink( $page );
-	} elseif ( function_exists( 'svlti_has_setting' ) && svlti_has_setting( 'contact_email' ) ) {
-		$out['contact'] = 'mailto:' . antispambot( svlti_setting( 'contact_email' ) ) . '?subject=' . rawurlencode( sprintf( __( 'Enrol: %s', 'svlti' ), get_the_title( $post_id ) ) );
-	}
-	$out['mode'] = '' !== $out['contact'] ? 'contact' : 'none';
+	$out['mode'] = 'form'; // no link: the website's own form, further down the course page
 	return $out;
 }
 
@@ -107,8 +101,8 @@ function svlti_course_render_enrol( $post_id, $button_class ) {
 		printf( '<p class="svlti-enrol-status text-white text-base font-semibold m-0" role="status">%s</p>', esc_html__( 'Registration details coming soon', 'svlti' ) );
 		return;
 	}
-	if ( 'contact' === $e['mode'] ) {
-		printf( '<a class="%s" href="%s">%s</a>', esc_attr( $button_class ), esc_url( $e['contact'], array( 'http', 'https', 'mailto' ) ), esc_html__( 'Contact us to enrol', 'svlti' ) );
+	if ( 'form' === $e['mode'] ) {
+		printf( '<a class="%s" href="#svlti-enrol">%s</a>', esc_attr( $button_class ), esc_html__( 'Enroll', 'svlti' ) );
 		return;
 	}
 	if ( 'link' === $e['mode'] ) {

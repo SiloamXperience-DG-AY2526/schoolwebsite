@@ -15,6 +15,12 @@ if ( '' === $label ) {
 	$label = __( 'Donate', 'svlti' );
 }
 $btn = 'svlti-btn svlti-btn--lg svlti-btn--inverse';
+$campaigns = array_filter( array(
+	'Give to Brick by Brick' => svlti_setting( 'campaign_brick_url' ),
+	'Sponsor a room'         => svlti_setting( 'campaign_room_url' ),
+	'Support the students'   => svlti_setting( 'campaign_student_url' ),
+) );
+$gifts = svlti_lines( svlti_setting( 'gift_levels' ) );
 ?>
 <!-- wp:html -->
 <div class="svlti-donate svlti-give">
@@ -58,4 +64,26 @@ $btn = 'svlti-btn svlti-btn--lg svlti-btn--inverse';
 	</div>
 	<?php endif; ?>
 </div>
+
+<?php if ( $campaigns ) : ?>
+<section class="svlti-campaigns" aria-labelledby="svlti-campaigns-title">
+	<h2 id="svlti-campaigns-title" class="text-header-md text-dark-green"><?php esc_html_e( 'Choose a campaign', 'svlti' ); ?></h2>
+	<div class="svlti-campaigns__row">
+		<?php foreach ( $campaigns as $name => $link ) : ?>
+		<a class="svlti-btn" href="<?php echo esc_url( $link ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $name ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in new tab)', 'svlti' ); ?></span></a>
+		<?php endforeach; ?>
+	</div>
+</section>
+<?php endif; ?>
+
+<?php if ( $gifts ) : ?>
+<section id="svlti-gifts" class="svlti-gifts" aria-labelledby="svlti-gifts-title">
+	<h2 id="svlti-gifts-title" class="text-header-md text-dark-green"><?php esc_html_e( 'What your gift pays for', 'svlti' ); ?></h2>
+	<dl>
+		<?php foreach ( $gifts as $gift ) : ?>
+		<div><dt><?php echo esc_html( $gift[0] ); ?></dt><dd><?php echo esc_html( $gift[1] ); ?></dd></div>
+		<?php endforeach; ?>
+	</dl>
+</section>
+<?php endif; ?>
 <!-- /wp:html -->

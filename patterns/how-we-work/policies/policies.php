@@ -7,13 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-$policies = [
-    ['Safeguarding', "Your child's safety comes first. Our staff are trained to protect children, listen carefully, and act quickly if there is a concern. We always put wellbeing at the heart of what we do."],
-    ['Uniform', "Uniform helps children feel part of the school family. We ask families to support our dress code. If you have difficulties, please talk to us — we're here to help."],
-    ['Inclusion', 'Every child belongs here. We celebrate differences and support every learner. Our goal is for each child to feel valued and succeed.'],
-    ['Behaviour & Respect', 'We believe in kindness, respect, and responsibility. Good choices are celebrated. When mistakes happen, we guide children to make things right.'],
-    ['Homework', 'Homework gives children a chance to practice and share learning at home. It should be clear, useful, and not overwhelming. We encourage families to take part when possible.'],
-];
+// The policies are the page's own content: Pages > Policies. Each Details block is one item.
 ?>
 
 <!-- wp:group {"className":"w-full","layout":{"flex","orientation":"horizontal"}} -->
@@ -38,7 +32,7 @@ $policies = [
     <!-- wp:html -->
     <div class="flex flex-col gap-6 w-full px-4">
         <?php svlti_accordion_search('svlti-policies', 'Search policies'); ?>
-        <?php svlti_accordion($policies, 'svlti-policies'); ?>
+        <?php svlti_page_accordion('svlti-policies', 'svlti/content-policies'); ?>
     </div>
     <!-- /wp:html -->
 

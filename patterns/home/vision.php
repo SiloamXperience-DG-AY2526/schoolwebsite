@@ -36,17 +36,9 @@ defined('ABSPATH') || exit;
         <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-6xl font-bold text-brand mb-6">Our Vision</h2>
         <!-- /wp:heading -->
 
-        <!-- wp:paragraph {"className":"text-gray-800 mb-4 2xl:text-xl"} -->
-        <p class="text-gray-800 mb-4 2xl:text-2xl">
-            We dream of a world where every person can live with dignity, respect, and reach their full potential.
-        </p>
-        <!-- /wp:paragraph -->
-
-        <!-- wp:paragraph {"className":"text-gray-800 mb-8 2xl:text-xl"} -->
-        <p class="text-gray-800 mb-8 2xl:text-2xl">
-            We're building an inclusive community at The Learners' Village in rural Cambodia. Here, people learn job skills and life skills that help them create better futures for themselves and their families.
-        </p>
-        <!-- /wp:paragraph -->
+        <!-- wp:html -->
+        <?php echo svlti_home_paragraphs('vision', 'text-gray-800 mb-4 2xl:text-2xl'); // phpcs:ignore WordPress.Security.EscapeOutput -- escapes its text. ?>
+        <!-- /wp:html -->
 
 
         <!-- wp:group {"className":"bg-light-blue rounded-2xl p-6 2xl:p-8","layout":{"type":"constrained"}} -->
@@ -58,15 +50,7 @@ defined('ABSPATH') || exit;
             <!-- wp:group {"className":"flex flex-col gap-3","layout":{"type":"flex","orientation":"vertical"}} -->
             <div class="wp-block-group home-values grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <?php
-                $values = [
-                    'Service-oriented',
-                    'Integrity',
-                    "Learner's Posture",
-                    'Open-Mindedness',
-                    'Appreciation',
-                    'Mindfulness and Mission-focused'
-                ];
-                foreach ($values as $value) : ?>
+                foreach (svlti_lines(svlti_home_text('values'), 1) as [$value]) : ?>
                     <!-- wp:paragraph {"className":"text-center bg-white rounded-full w-full py-2 px-3 2xl:py-3 2xl:px-4 2xl:text-lg font-medium"} -->
                     <p class="home-value text-center bg-white rounded-full w-full py-2 px-3 2xl:py-3 2xl:px-4 2xl:text-xl font-medium">
                         <?php echo esc_html($value); ?>

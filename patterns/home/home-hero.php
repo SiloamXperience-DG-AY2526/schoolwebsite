@@ -30,8 +30,7 @@ defined('ABSPATH') || exit;
 
     <!-- wp:paragraph {"align":"center","className":"text-brand max-w-2xl mx-auto text-lg mb-8"} -->
     <p class="has-text-align-center home-hero__lead max-w-2xl mx-auto mb-10">
-        Learn more about the Siloam Vocational &amp; Life Skills Training Institute,
-        where excellence in education shapes well-rounded global citizens.
+        <?php echo nl2br(esc_html(svlti_home_text('hero_lead'))); ?>
     </p>
     <!-- /wp:paragraph -->
 

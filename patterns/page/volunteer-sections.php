@@ -6,7 +6,6 @@
  */
 
 defined('ABSPATH') || exit;
-$email = function_exists( 'svlti_setting' ) ? svlti_setting( 'contact_email' ) : '';
 $form  = function_exists( 'svlti_setting' ) ? svlti_setting( 'form_volunteer' ) : '';
 $pdpa  = function_exists( 'svlti_setting' ) ? svlti_setting( 'volunteer_pdpa' ) : '';
 if ( '' === $pdpa ) {
@@ -38,12 +37,7 @@ if ( '' === $pdpa ) {
 		?>
 		<p class="mt-4 text-sm text-neutral-120"><?php echo esc_html( $pdpa ); ?></p>
 	<?php else : ?>
-		<p class="text-paragraph-lg">
-			<?php esc_html_e( 'Our volunteer sign-up is coming soon.', 'svlti' ); ?>
-			<?php if ( '' !== $email ) : ?>
-				<?php esc_html_e( 'To volunteer in the meantime, please email', 'svlti' ); ?> <a class="underline" href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a>.
-			<?php endif; ?>
-		</p>
+		<?php svlti_builtin_form( 'volunteer' ); ?>
 	<?php endif; ?>
 </section>
 <!-- /wp:html -->

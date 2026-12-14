@@ -1528,3 +1528,324 @@ h1.wp-block-post-title {
 :is(.single-blogs, .page-template-default) .wp-block-post-content:has(> .wp-block-group.flex) {
   max-width: none;
 }
+
+/* =====================================================================
+   SVLTI requests, December 2026: own forms, fees, events, news, quotes
+   ===================================================================== */
+.svlti-own-form {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 40rem;
+  scroll-margin-top: 6rem;
+}
+
+.svlti-own-form__field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.svlti-own-form label {
+  color: var(--svlti-brand-deep);
+  font-weight: 600;
+}
+
+.svlti-own-form__optional {
+  color: var(--svlti-muted-ink);
+  font-weight: 400;
+}
+
+/* #6b7280 border: 4.8:1 on white */
+.svlti-own-form :is(input:not([type='checkbox']), select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #6b7280;
+  border-radius: var(--radius-sm);
+  background-color: #fff;
+  color: #1f2937;
+  font: inherit;
+}
+
+.svlti-own-form [aria-invalid='true'] {
+  border-color: #b42318;
+  outline-color: #b42318;
+}
+
+.svlti-own-form__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.svlti-own-form__consent {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.375rem 0.75rem;
+  align-items: start;
+}
+
+.svlti-own-form__consent label {
+  color: inherit;
+  font-weight: 400;
+}
+
+.svlti-own-form__consent a {
+  text-decoration: underline;
+}
+
+.svlti-own-form__consent input {
+  width: 24px;
+  height: 24px;
+}
+
+.svlti-own-form__consent .svlti-own-form__error {
+  grid-column: 1 / -1;
+}
+
+.svlti-own-form > .svlti-btn {
+  justify-self: start;
+}
+
+.svlti-own-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.svlti-form-done,
+.svlti-form-alert {
+  max-width: 40rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--svlti-brand);
+  border-radius: var(--radius-sm);
+  background: var(--svlti-brand-tint);
+  color: var(--svlti-brand-deep);
+  font-weight: 600;
+  scroll-margin-top: 6rem;
+}
+
+.svlti-form-alert {
+  border-left-color: #b42318;
+  background: #fef3f2;
+  color: #912018;
+}
+
+.svlti-form-done p,
+.svlti-form-alert p {
+  margin: 0;
+}
+
+#svlti-enrol {
+  scroll-margin-top: 5rem;
+}
+
+.svlti-enrol-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+/* Page text between or under accordions */
+.svlti-page-text {
+  max-width: 75ch;
+  line-height: 1.65;
+}
+
+.svlti-page-text p {
+  margin: 0;
+}
+
+.svlti-page-text a {
+  color: var(--svlti-brand-strong);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Donate: campaign buttons and what a gift pays for */
+.svlti-campaigns,
+.svlti-gifts {
+  margin-top: 3rem;
+  scroll-margin-top: 6rem;
+}
+
+.svlti-campaigns__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.svlti-gifts dl {
+  margin: 1rem 0 0;
+  border-top: 1px solid rgb(17 24 39 / 0.12);
+}
+
+.svlti-gifts dl > div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(17 24 39 / 0.12);
+}
+
+.svlti-gifts dt {
+  color: var(--svlti-brand-deep);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.svlti-gifts dd {
+  margin: 0;
+}
+
+/* Event cards: room for cost, a Register button, and a photo and result once the event is over */
+.event-card.svlti-card {
+  height: auto;
+  min-height: 17rem;
+  gap: 0.375rem;
+}
+
+.event-card.svlti-card > * {
+  margin-block: 0;
+}
+
+.event-card__title {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-card__photo {
+  margin: -16px -21px 0.75rem !important;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.event-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card.svlti-card > .event-card__register {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.svlti-event-photo {
+  margin: 0 0 1.5rem;
+}
+
+.svlti-event-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+}
+
+/* News: featured story and newsletter */
+.svlti-featured {
+  display: grid;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .svlti-featured {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .svlti-featured .svlti-card__media {
+    aspect-ratio: auto;
+    min-height: 20rem;
+  }
+}
+
+.svlti-featured__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.875rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.svlti-featured__body > * {
+  margin: 0;
+}
+
+.svlti-featured__body h2 {
+  color: var(--svlti-brand-deep);
+  font-size: clamp(1.375rem, 1rem + 1.5vw, 2rem);
+  font-weight: 700;
+}
+
+.svlti-featured__meta {
+  color: var(--svlti-muted-ink);
+  font-size: 0.875rem;
+}
+
+.svlti-newsletter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--svlti-brand-deep), var(--svlti-brand));
+  color: #fff;
+}
+
+.svlti-newsletter h2 {
+  margin: 0 0 0.25rem;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.svlti-newsletter p {
+  margin: 0;
+}
+
+/* Course page: quotes from past students */
+.svlti-quotes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+
+.svlti-quotes figure {
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.svlti-quotes blockquote {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.svlti-quotes blockquote p {
+  margin: 0;
+}
+
+.svlti-quotes figcaption {
+  margin-top: 0.75rem;
+  color: var(--svlti-brand-strong);
+  font-weight: 700;
+}
+
+.team-card__tagline {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--svlti-muted-ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}

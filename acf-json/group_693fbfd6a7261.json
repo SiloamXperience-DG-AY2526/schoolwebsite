@@ -58,7 +58,7 @@
                 "class": "",
                 "id": ""
             },
-            "display_format": "d\/m\/Y g:i a",
+            "display_format": "d/m/Y g:i a",
             "return_format": "Y-m-d H:i:s",
             "first_day": 1,
             "default_to_current_date": 1,
@@ -78,11 +78,59 @@
                 "class": "",
                 "id": ""
             },
-            "display_format": "d\/m\/Y g:i a",
+            "display_format": "d/m/Y g:i a",
             "return_format": "Y-m-d H:i:s",
             "first_day": 1,
             "default_to_current_date": 1,
             "allow_in_bindings": 0
+        },
+        {
+            "key": "field_svlti_event_cost",
+            "label": "Cost",
+            "name": "event_cost",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "For example \"Free\" or \"US$5\". Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
+            "key": "field_svlti_event_register",
+            "label": "Registration link",
+            "name": "event_register_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Shows a Register button until the event starts. Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
+            "key": "field_svlti_event_result",
+            "label": "Result (after the event)",
+            "name": "event_result",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "One line for the Past events list, for example \"120 people reached\" or \"US$2,000 raised\". The photo is the Featured Image.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
         }
     ],
     "location": [
@@ -104,5 +152,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1765792196
+    "modified": 1797206400
 }

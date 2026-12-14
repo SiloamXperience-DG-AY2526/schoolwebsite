@@ -13,13 +13,14 @@ if (!defined('SVLTI_BLOG_POST_TYPE')) {
 }
 
 if (!function_exists('svlti_get_blogs_query')) {
-    function svlti_get_blogs_query(array $category_slugs = [], int $per_page = 9, int $paged = 1)
+    function svlti_get_blogs_query(array $category_slugs = [], int $per_page = 9, int $paged = 1, array $exclude = [])
     {
         $args = [
             'post_type'      => SVLTI_BLOG_POST_TYPE,
             'post_status'    => 'publish',
             'posts_per_page' => $per_page,
             'paged'          => max(1, $paged),
+            'post__not_in'   => $exclude,
         ];
 
         $filtered = array_filter($category_slugs, fn($s) => $s !== '' && $s !== 'all');
@@ -94,7 +95,12 @@ if (is_wp_error($category_terms)) {
 }
 
 $paged = max(1, (int) get_query_var('paged', 1), isset($_GET['paged']) && is_scalar($_GET['paged']) ? absint(wp_unslash($_GET['paged'])) : 1);
-$blogs_q = svlti_get_blogs_query($current_categories, 9, $paged);
+
+// Featured story: the newest post with "Featured story" ticked. Shown on the unfiltered list only.
+$featured = $current_category === '' ? get_posts(['post_type' => SVLTI_BLOG_POST_TYPE, 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => 'is_featured', 'meta_value' => '1']) : [];
+$featured_id = $featured ? $featured[0]->ID : 0;
+$blogs_q = svlti_get_blogs_query($current_categories, 9, $paged, $featured_id ? [$featured_id] : []);
+$newsletter = svlti_setting('newsletter_url');
 
 $base_url   = remove_query_arg(['paged', 'category']);
 $chip_url   = function (string $slug) use ($base_url) {
@@ -121,8 +127,24 @@ $chip_class = function (bool $active) {
             <?php endforeach; ?>
         </nav>
     <?php endif; ?>
+
+    <?php if ($featured_id && $paged === 1) : $f = svlti_blog_card_data($featured_id); ?>
+    <article class="svlti-card svlti-featured">
+        <figure class="svlti-card__media">
+            <?php if ($f['has_thumb']) : ?><?= svlti_kses_image($f['thumb_html']) ?><?php else : ?><div class="svlti-card__placeholder" aria-hidden="true"></div><?php endif; ?>
+        </figure>
+        <div class="svlti-featured__body">
+            <p class="home-eyebrow">Featured story</p>
+            <h2><?= esc_html($f['title']) ?></h2>
+            <p><?= esc_html(wp_trim_words(wp_strip_all_tags(strip_shortcodes(excerpt_remove_blocks($f['content']))), 40)) ?></p>
+            <p class="svlti-featured__meta"><?= esc_html(implode(' | ', array_filter([$f['author_name'], $f['date']]))) ?></p>
+            <a class="svlti-card__link svlti-btn" href="<?= esc_url($f['permalink']) ?>">Read story</a>
+        </div>
+    </article>
+    <?php endif; ?>
     <!-- /wp:html -->
 
+    <?php if ($blogs_q->have_posts() || !$featured_id) : // a lone featured story needs no "no posts yet" note ?>
     <!-- wp:group {"className":"grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger"} -->
     <div class="wp-block-group grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
 
@@ -196,6 +218,7 @@ $chip_class = function (bool $active) {
 
     </div>
     <!-- /wp:group -->
+    <?php endif; ?>
 
     <!-- wp:html -->
     <?php
@@ -215,6 +238,16 @@ $chip_class = function (bool $active) {
         echo '</nav>';
     endif;
     ?>
+
+    <?php if ($newsletter !== '') : ?>
+    <section class="svlti-newsletter" aria-labelledby="svlti-newsletter-title">
+        <div>
+            <h2 id="svlti-newsletter-title">Subscribe to our newsletter</h2>
+            <p>Get our news by email.</p>
+        </div>
+        <a class="svlti-btn svlti-btn--inverse" href="<?= esc_url($newsletter) ?>" target="_blank" rel="noopener noreferrer">Subscribe<span class="screen-reader-text"> (opens in new tab)</span></a>
+    </section>
+    <?php endif; ?>
     <!-- /wp:html -->
 
 </div>

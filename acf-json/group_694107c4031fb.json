@@ -45,6 +45,22 @@
             "append": ""
         },
         {
+            "key": "field_svlti_team_tagline",
+            "label": "One short sentence",
+            "name": "tagline",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Shown under the name and role on the Our People page. Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
             "key": "field_69410806da5b2",
             "label": "Profile Image",
             "name": "profile_image",
@@ -203,5 +219,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1793808898
+    "modified": 1797206400
 }
