@@ -3,6 +3,7 @@
         "build": "npx tailwindcss -i ./tailwind.css -o ./assets/css/main.css --minify && node dev/minify-custom.mjs",
         "watch": "npx tailwindcss -i ./tailwind.css -o ./assets/css/main.css --watch",
         "lint": "prettier --check .",
+        "preview": "node dev/preview.mjs",
         "dev:wp": "npx @wp-playground/cli server --port=9400 --blueprint=dev/blueprint.json --mount=.:/wordpress/wp-content/themes/svlti-theme",
         "check:pages": "node dev/check-pages.mjs",
         "package": "node dev/package.mjs"

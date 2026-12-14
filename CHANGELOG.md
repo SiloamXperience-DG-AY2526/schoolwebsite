@@ -7,6 +7,7 @@
 - **Fees:** the table (length, US$, riel, what is included) builds itself from the courses. The old fee fields needed the paid version of ACF, so they could not be filled in.
 - **Events:** cost, who it is for and a Register button; past events show a photo and a result line.
 - **News:** a featured story and a newsletter box. **Courses:** student quotes, level and class size. **Our People:** one short sentence. **General Inquiries:** FAQs. **Donate:** campaign buttons and what a gift pays for. Each part is hidden until it is filled in.
+- **Previews:** `npm run preview` runs the site locally with one command, and `dev/blueprint-browser.json` opens it in a browser from a link (see README).
 - **Editable text:** Policies, Student Conduct, Assessments and Fees are edited in the page editor, and the home page in Pages → Home Page Text. Their text used to be fixed in the code.
 
 ## 2.2.0 (2026-12-14): SVLTI content
