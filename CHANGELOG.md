@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 (2026-12-14): SVLTI content
+
+- **Home page:** "Who we are" with SVLTI's reach in numbers, and the seven Programs.
+- **Pages:** About Us, Our Story, Donate, Volunteer, Events and Internships text from SVLTI. Starter text that said the school is already open is gone.
+- **Student Conduct and Assessments:** SVLTI's wording. The "Year 1/2/3 Schedule Link" placeholders are removed.
+- **Courses and milestones:** Tools → SVLTI Site Setup now adds SVLTI's courses (three published, four drafts) and seven milestones with photos, once. It never overwrites edits.
+- **Course pages:** empty tabs, empty card details and "Details to be confirmed" are hidden. A course without a photo shows a brand gradient instead of another company's logo.
+- **News categories:** Student Stories, Building Progress, Events, Graduations, Reports.
+- `dev/blueprint-content.json` boots the local site with only the real content, no samples.
+
 ## 2.1.0 (2026-11-30): design polish
 
 - **Cards (#96):** one card family across courses, news, projects, jobs, events, hub and team cards. The whole card is clickable, it lifts on hover, and cards without a photo show a brand-tint panel. Also fixes cards pushed out of line by WordPress's 24px flow-layout margin.

@@ -73,10 +73,10 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
                     <span class="ms-status"><?php echo esc_html($ms_status_labels[$ms_state]); ?></span>
                     <?php if ($ms_thumb) : ?>
                     <span class="ms-thumb"><?php echo svlti_kses_image(wp_get_attachment_image($ms_thumb, 'medium', false, ['alt' => $ms_alt, 'loading' => 'lazy'])); ?></span>
-                    <?php else : ?>
-                    <span class="ms-thumb ms-thumb--empty">Photo coming soon</span>
                     <?php endif; ?>
+                    <?php if ((string) $ms_summary !== '') : ?>
                     <span class="ms-summary"><?php echo esc_html($ms_summary); ?></span>
+                    <?php endif; ?>
                 </button>
             </li>
             <?php ob_start(); ?>
@@ -89,9 +89,11 @@ if ($ms_events_page && $ms_events_page->post_status !== 'publish') {
                     <?php if ($ms_thumb) : ?>
                     <div class="ms-dialog__photo"><?php echo svlti_kses_image(wp_get_attachment_image($ms_thumb, 'large', false, ['alt' => $ms_alt, 'loading' => 'lazy'])); ?></div>
                     <?php endif; ?>
+                    <?php if ($ms_body !== '' || (string) $ms_summary !== '') : ?>
                     <div class="ms-dialog__body">
                         <?php echo $ms_body !== '' ? wp_kses_post(wpautop($ms_body)) : '<p>' . esc_html($ms_summary) . '</p>'; ?>
                     </div>
+                    <?php endif; ?>
                     <?php if ($ms_high) : ?>
                     <ul class="ms-dialog__highlights">
                         <?php foreach ($ms_high as $ms_line) : ?>

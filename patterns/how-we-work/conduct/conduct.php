@@ -3,21 +3,33 @@
 /**
  * Title: Conduct Details Section
  * Slug: svlti/conduct-details
+ * Description: Student conduct rules. Wording from SVLTI, December 2026.
  */
 
 defined('ABSPATH') || exit;
 
-$minor_offences = [
-    ['Disruptive behaviour', 'When a child talks out of turn or interrupts learning time, it can disturb others. Addressing this helps the child learn self-control and understand the importance of giving others space to focus.'],
-    ['Lateness', 'Arriving late to class or activities can affect group progress. By noticing this, the child learns to value time, plan ahead, and respect the schedule of the community.'],
-    ['Disrespect', 'Using unkind words, gestures, or tone toward peers or teachers can hurt feelings. Guiding the child here helps them practice empathy and choose more caring ways to express themselves.'],
-    ['Neglect of responsibility', 'Forgetting homework, tasks, or group duties can let others down. Supporting the child to improve builds reliability and shows how each person’s contribution matters.'],
-];
+// Built from SVLTI Settings, so a missing phone number or email is simply left out.
+$svlti_phone = function_exists('svlti_setting') ? svlti_setting('contact_phone') : '';
+$svlti_email = function_exists('svlti_setting') ? svlti_setting('contact_email') : '';
+$svlti_ways  = array();
+if ($svlti_phone !== '') {
+    $svlti_ways[] = 'call <a href="tel:' . esc_attr(preg_replace('/[^\d+]/', '', $svlti_phone)) . '">' . esc_html($svlti_phone) . '</a>';
+}
+if ($svlti_email !== '') {
+    $svlti_ways[] = 'send a message to <a href="mailto:' . esc_attr(antispambot($svlti_email)) . '">' . esc_html(antispambot($svlti_email)) . '</a>';
+}
+$svlti_concern = 'If you have a worry or a complaint, please tell us.' . ($svlti_ways ? ' You can ' . implode(' or ', $svlti_ways) . '.' : '');
 
-$restorative = [
-    ['Reflective conversation', 'The child talks with a teacher or peer about what happened, why it happened, and how to improve. This helps them build self-awareness and problem-solving skills.'],
-    ['Apology and acknowledgement', 'The child practices saying sorry in a sincere and respectful way. This helps them take responsibility for their actions and rebuild trust with others.'],
-    ['Community service', 'The child contributes by helping the class or school community, like organizing materials or tidying shared spaces. This nurtures a sense of responsibility and belonging.'],
+$svlti_conduct = [
+    ['Respect and dignity', 'Students treat each other, teachers and guests with respect.'],
+    ['Attendance and punctuality', 'Please come to class on time. If you cannot come, you will have to inform us by phone in advance.'],
+    ['Safety and child safeguarding', 'We keep all students safe.'],
+    ['Uniform, hygiene and appearance', 'Students are expected to be dressed in uniform at all times. Please keep yourself clean and neat.'],
+    ['Phones, computers and equipment', 'Please use computers and equipment with care to prevent any damage. Phones are not allowed to be used in class, unless used for class and permitted by the teacher.'],
+    ['Honesty in study and assessments', 'We expect students to learn. Do your own work. Do not copy or cheat in tests. See <a href="' . esc_url(home_url('/curriculum/assessments/')) . '">Assessments</a>.'],
+    ['Raising a concern or complaint', $svlti_concern],
+    ['When rules are broken', 'If a rule is broken, we first talk with the student. Next, we may give a written warning. If problems continue, the student may have to leave the course.'],
+    ['Parents and guardians', 'We ask parents and guardians to support their child in their studies, and to be contactable by the school.'],
 ];
 ?>
 
@@ -36,23 +48,8 @@ $restorative = [
     <!-- wp:group {"className":"gap-5","layout":{"type":"flex","orientation":"vertical"}} -->
     <div class="wp-block-group flex flex-col gap-5 w-full">
 
-        <!-- wp:heading {"className":"text-2xl font-semibold text-[#1a3b5d]"} -->
-        <h2 class="text-[20px] md:text-[24px] 2xl:text-[40px] font-semibold text-[#1a3b5d]">Minor Offences</h2>
-        <!-- /wp:heading -->
+        <?php svlti_accordion($svlti_conduct, 'svlti-conduct'); ?>
 
-        <?php svlti_accordion($minor_offences, 'svlti-minor-offences'); ?>
-
-    </div>
-    <!-- /wp:group -->
-
-    <!-- wp:group {"className":"gap-5","layout":{"type":"flex","orientation":"vertical"}} -->
-    <div class="wp-block-group flex flex-col gap-5 w-full">
-
-        <!-- wp:heading {"className":"text-2xl font-semibold text-[#1a3b5d]"} -->
-        <h2 class="text-[20px] md:text-[24px] 2xl:text-[40px] font-semibold text-[#1a3b5d]">Restorative Practices</h2>
-        <!-- /wp:heading -->
-
-        <?php svlti_accordion($restorative, 'svlti-restorative'); ?>
     </div>
     <!-- /wp:group -->
 

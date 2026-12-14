@@ -39,8 +39,7 @@ $has_anything  = $fee_rows || $schedule_rows || $fee_faqs;
 
   <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed pb-5"} -->
   <p class="text-gray-800 font-medium leading-relaxed pb-5">
-    We value openness and partnership with families. Our payment process is designed to be transparent, flexible, 
-    and supportive, so every child’s learning journey can continue without stress.
+    If you cannot pay the fees, please <a class="underline" href="<?php echo esc_url(home_url('/contact/general-inquiries/')); ?>">talk to us</a>. We may be able to help.
   </p>
   <!-- /wp:paragraph -->
 

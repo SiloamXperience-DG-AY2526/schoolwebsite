@@ -91,6 +91,8 @@ function svlti_settings_defaults() {
 		'languages'       => 'km Khmer',
 		'contact_address' => "Tuol Damnak Village, Chong Doung Commune, Baray District, Kampong Thom Province,\nCambodia\n(Opposite Tuol Damnak Secondary School)",
 		'contact_map_url' => 'https://maps.app.goo.gl/Z4azJwuciH6NTg867',
+		'next_heading'    => 'SVLTI is slated to open in 2027',
+		'next_text'       => 'We are building the school in phases. First, we need to build enough for the school to open and start teaching. Then we will grow it to its full planned size.',
 	);
 }
 

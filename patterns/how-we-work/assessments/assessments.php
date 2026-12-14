@@ -27,8 +27,7 @@ defined('ABSPATH') || exit;
 
             <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed"} -->
             <p class="text-gray-800 font-medium text-[16px] md:text-[16px] lg:text-[18px] 2xl:text-[20px] text-right leading-relaxed">
-                We care for children and support families by keeping our school safe, welcoming, and fair.
-                These guidelines show what we value and how we work together for every child’s best.
+                You are tested on practical skills and on what you know. If you pass, you receive a certificate.
             </p>
             <!-- /wp:paragraph -->
 

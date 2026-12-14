@@ -39,7 +39,7 @@ defined('ABSPATH') || exit;
     <div class="wp-block-buttons">
         <!-- wp:button {"className":"hero-button"} -->
         <div class="wp-block-button hero-button">
-            <a class="wp-block-button__link wp-element-button" href="#mission"> Learn more </a>
+            <a class="wp-block-button__link wp-element-button" href="#who-we-are"> Learn more </a>
         </div>
         <!-- /wp:button -->
         <?php $svlti_courses_url = function_exists('svlti_page_url') ? svlti_page_url('curriculum/courses') : ''; ?>
