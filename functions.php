@@ -14,6 +14,7 @@ require_once get_template_directory() . '/inc/security.php';
 require_once get_template_directory() . '/inc/courses.php';
 require_once get_template_directory() . '/inc/hub.php';
 require_once get_template_directory() . '/inc/site-setup.php';
+require_once get_template_directory() . '/inc/site-content.php';
 require_once get_template_directory() . '/inc/svlti-settings.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/schema.php';
@@ -276,10 +277,11 @@ function svlti_seed_tax() {
   $tax = 'blog-category';
   if (taxonomy_exists($tax)) {
     $terms = [
-      'Reflections'        => 'reflections',
-      'Student Projects'   => 'student-projects',
-      'Community Service'  => 'community-service',
-      'Learning Journeys'  => 'learning-journeys',
+      'Student Stories'    => 'student-stories',
+      'Building Progress'  => 'building-progress',
+      'Events'             => 'events',
+      'Graduations'        => 'graduations',
+      'Reports'            => 'reports',
     ];
 
     foreach ($terms as $name => $slug) {

@@ -1,18 +1,17 @@
 <?php
 
 /**
- * Title: Understanding Child Progress Section
+ * Title: Assessment Details Section
  * Slug: svlti/assessments-details
+ * Description: How students are assessed. Wording from SVLTI, December 2026. Marks, pass mark, awarding body, re-assessment and appeals are added once SVLTI confirms them.
  */
 
 defined('ABSPATH') || exit;
 
-$assessment_types = [
-    ['Quizzes and Tests', 'Short checks that show what your child has learned in class. These guide teachers on what to review and help you see where your child is gaining confidence.'],
-    ['Projects', 'Hands-on tasks where students create or build something. Projects show how your child can apply ideas in real ways, not just remember them.'],
-    ['Presentations', 'Opportunities for students to explain or share their learning with others. These build confidence, communication, and the ability to express ideas clearly — skills important for life beyond the classroom.'],
-    ['Reflections', 'Short written or spoken responses where your child thinks about what they learned and how they felt. Reflections help students take ownership of their learning and allow parents to see their personal growth.'],
-    ['Peer Feedback', 'Students give and receive kind, constructive comments. This builds listening skills, respect for others, and teamwork — qualities that matter both in school and at home.'],
+$svlti_assessment = [
+    ['How we test', 'We use practical tests, written or spoken checks, and your teacher watching you work. Each test counts for a percentage of your result.'],
+    ['Attendance', 'To receive a certificate, you must attend all classes. If you are unable to attend a certain number of classes, you may not be able to pass the class.'],
+    ['Your certificate', 'If you pass, you receive a certificate. It shows your name, the course and the date.'],
 ];
 ?>
 
@@ -22,37 +21,15 @@ $assessment_types = [
     <!-- wp:group {"className":"w-full flex flex-col gap-10 px-6 md:px-12 2xl:px-24"} -->
     <div class="wp-block-group w-full flex flex-col gap-10">
 
-
         <h2 class="wp-block-heading flex flex-col text-left font-semibold gap-3
                    text-[28px] md:text-[36px] 2xl:text-[66px]">
-            <span class="drop-shadow text-[#333333]">How We Understand</span>
-            <span class="text-dark-green drop-shadow"> Each Child’s Progress</span>
+            <span class="drop-shadow text-[#333333]">How You Are</span>
+            <span class="text-dark-green drop-shadow"> Assessed</span>
         </h2>
 
-
         <div class="wp-block-group flex flex-col gap-5">
 
-            <h3 class="text-[20px] md:text-[24px] 2xl:text-[40px] font-semibold text-[#1a3b5d]">
-                Types of Assessments
-            </h3>
-
-            <?php svlti_accordion($assessment_types, 'svlti-assessment-types', 4); ?>
-
-        </div>
-
-
-        <div class="wp-block-group flex flex-col gap-5">
-
-            <h3 class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d]">
-                Schedule of Assessments
-            </h3>
-
-            <ul class="list-disc pl-6 space-y-2
-                       text-dark-green text-[16px] md:text-[18px] 2xl:text-[20px]">
-                <li><a href="#" class="underline hover:text-green-700">Year #1 Schedule Link</a></li>
-                <li><a href="#" class="underline hover:text-green-700">Year #2 Schedule Link</a></li>
-                <li><a href="#" class="underline hover:text-green-700">Year #3 Schedule Link</a></li>
-            </ul>
+            <?php svlti_accordion($svlti_assessment, 'svlti-assessment-types', 3); ?>
 
         </div>
 

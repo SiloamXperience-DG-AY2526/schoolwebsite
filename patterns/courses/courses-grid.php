@@ -22,6 +22,7 @@ if (!function_exists('svlti_get_courses_query')) {
             'posts_per_page' => $per_page,
             'paged' => $page,
             's' => $keyword,
+            'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'],
         ];
 
         $filtered = array_filter($pillar_slugs, fn($s) => $s !== '' && $s !== 'all');
@@ -74,7 +75,7 @@ if (!function_exists('svlti_course_card_data')) {
             'certification' => $cert,
             'excerpt' => $acf_excerpt,
             'prereq' => $prereq,
-            'duration' => trim((string) $dur_val . ' ' . (string) $dur_unit),
+            'duration' => $dur_val ? trim((string) $dur_val . ' ' . (string) $dur_unit) : '',
             'learning_mode' => $learning_mode,
             'assessment' => $assessment,
             'permalink' => get_permalink($post_id),
@@ -293,35 +294,43 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                             </p>
                         <?php endif; ?>
 
+                        <?php if ($c['duration'] || $c['learning_mode'] || $c['assessment']): ?>
                         <div class="grid grid-cols-3 gap-2 text-xs text-gray-600 mb-5">
 
+                            <?php if ($c['duration']): ?>
                             <div class="flex flex-col items-center text-center">
                                 <svg class="w-5 h-5 mb-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                         d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span class="font-medium"><?= esc_html($c['duration'] ?: '—') ?></span>
+                                <span class="font-medium"><?= esc_html($c['duration']) ?></span>
                             </div>
+                            <?php endif; ?>
 
+                            <?php if ($c['learning_mode']): ?>
                             <div class="flex flex-col items-center text-center">
                                 <svg class="w-5 h-5 mb-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                         d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
-                                <span class="font-medium"><?= esc_html($c['learning_mode'] ?: '—') ?></span>
+                                <span class="font-medium"><?= esc_html($c['learning_mode']) ?></span>
                             </div>
+                            <?php endif; ?>
 
+                            <?php if ($c['assessment']): ?>
                             <div class="flex flex-col items-center text-center">
                                 <svg class="w-5 h-5 mb-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2" />
                                 </svg>
-                                <span class="font-medium"><?= esc_html($c['assessment'] ?: '—') ?></span>
+                                <span class="font-medium"><?= esc_html($c['assessment']) ?></span>
                             </div>
+                            <?php endif; ?>
                         </div>
+                        <?php endif; ?>
 
                         <div class="mt-auto">
                             <a href="<?= esc_url($c['permalink']) ?>"

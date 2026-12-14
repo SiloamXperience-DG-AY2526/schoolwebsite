@@ -46,10 +46,24 @@ Also done: language switcher (Google Translate, same page), canonical tags on `/
 
 Anything left empty is hidden or shows "coming soon". Nothing breaks.
 
+**Received in December 2026 and already in the theme:** home page (Who we are, Programs), About Us, Our Story, Donate, Volunteer, Events and Internships text, Student Conduct, Assessments, the English, Computer Literacy and Hospitality and Tourism courses, and 7 milestones with photos. Tools → SVLTI Site Setup adds the pages, courses and milestones once; after that, edit them in WP Admin. Running it again never overwrites edits or brings back deleted items.
+
+**Still missing from that document:**
+
+- [ ] Course length, level, start date, mode, fees, quota and student quotes for every course.
+- [ ] Details for Character Development and Foundational Skills, Food and Beverage Preparation, Beauty and Personal Wellness, and Business and Retail. These four courses are saved as **drafts**: complete and publish each one. The home page then links to it automatically.
+- [ ] Assessments: scores or grades, pass mark, awarding body, recognition status, re-assessment, appeals, and how employers check a certificate.
+- [ ] Fees: amounts, what they cover, how to pay, help with fees, refunds.
+- [ ] Student Conduct: safeguarding policy link, a phone number for concerns, and how often parents are updated.
+- [ ] Policies, and Mission, Vision and Values: marked "tbc" by SVLTI. **The text on those pages is still the team's starter text, not approved wording.**
+- [ ] Donate: links to the Brick by Brick and Sponsoring A Room campaigns.
+- [ ] Milestones: the status of the 2025 building permits (shown as "In Progress") and full-size photos (the current ones are small crops from a slide).
+- [ ] Our People, FAQs, events, news and the newsletter link.
+
 **Site-wide values live in WP Admin → SVLTI Settings** (left menu). Click **Save changes** after editing.
 
 ### About
-- [ ] **Our Story copy**: Pages → *Our Story* → edit. Replace the starter text. Add images with alt text.
+- [x] **Our Story copy**: received December 2026. Edit it in Pages → *Our Story*.
 - [ ] **Mission, Vision & Values copy**: Pages → *Mission, Vision & Values* → edit. Replace the starter text.
 - [ ] **Team list and photos**: Team Members → Add New (or edit). Fill in Name, Role, Profile Image, **Level** (decides the group they appear in, e.g. Head, Deputies), Bio, Year joined. Work contact only shows if **Show work contact publicly** is ticked. *SVLTI must confirm the Levels and their order.*
 - [ ] **Milestones**: Milestones → Add New. Fill in Title, Period label, Start year, End year, Status (Completed / In Progress / Period of Disruption), Short summary, Highlights, Featured Image.
@@ -65,8 +79,7 @@ Anything left empty is hidden or shows "coming soon". Nothing breaks.
 
 ### Policies, conduct and assessments
 - [ ] **Policies**: Pages → *Policies* → edit. Each accordion item is one policy.
-- [ ] **Student Conduct**: Pages → *Student Conduct* → edit.
-- [ ] **Assessments** (including the schedule): Pages → *Assessments* → edit.
+- [ ] **Student Conduct** and **Assessments**: first version received December 2026. This text is in the theme, not in the page editor: `patterns/how-we-work/conduct/conduct.php` and `patterns/how-we-work/assessments/assessments-details.php`. Send changes to the tech team.
 
 ### Get Involved
 - [ ] **Donation payment link**: SVLTI Settings → Donations → **Payment link** (button label and introduction are there too). With no link the Donate button is hidden.

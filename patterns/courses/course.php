@@ -29,7 +29,7 @@ $prereq  = svlti_field('prerequisites', $post_id);
 
 $dur1 = svlti_field('duration_pt_1', $post_id);
 $dur2 = svlti_field('duration_pt_2', $post_id);
-$duration = trim((string)$dur1 . ' ' . (string)$dur2);
+$duration = $dur1 ? trim((string)$dur1 . ' ' . (string)$dur2) : ''; // the unit alone ("Weeks") says nothing
 
 $learning_mode = svlti_field('learning_mode', $post_id);
 $assessment    = svlti_field('assessment_type', $post_id);
@@ -53,11 +53,9 @@ if (has_post_thumbnail($post_id)) {
   // 1536px is enough for a full-width cover and avoids serving a multi-MB original upload.
   $cover_url = get_the_post_thumbnail_url($post_id, '1536x1536');
 }
-if (!$cover_url) {
-  $cover_url = get_template_directory_uri() . '/assets/images/courses/company-logo.png';
-}
+// No photo: the brand gradient shows instead (.svlti-course-cover in components.css).
 // The cover is a CSS background (found late by the browser) and is the LCP element: preload it.
-if (function_exists('svlti_preload_lcp_image')) {
+if ($cover_url && function_exists('svlti_preload_lcp_image')) {
   svlti_preload_lcp_image($cover_url);
 }
 
@@ -85,14 +83,30 @@ $tabs = [
   'assessment' => ['Assessment', svlti_field('course_assessment_details', $post_id)],
   'resources' => ['Learning Resources', svlti_field('course_resources', $post_id)],
 ];
+// A tab with nothing in it is left out.
+$has_about = $content || svlti_field('course_outcomes', $post_id) || svlti_field('course_skills', $post_id);
+$tabs = array_filter($tabs, static function ($tab, $id) use ($has_about, $assessment, $brochure_url) {
+  return $tab[1] || ($id === 'about' && $has_about) || ($id === 'assessment' && $assessment) || ($id === 'resources' && $brochure_url);
+}, ARRAY_FILTER_USE_BOTH);
+
+// One entry per line in WP Admin becomes a bulleted list; a single line stays a paragraph.
+$lines_html = static function ($text) {
+  $lines = array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text))));
+  if (count($lines) < 2) {
+    return wpautop(esc_html((string) $text));
+  }
+  return '<ul class="list-disc pl-6 space-y-2"><li>' . implode('</li><li>', array_map('esc_html', $lines)) . '</li></ul>';
+};
 ?>
 
 
 <!-- wp:cover -->
-<div class="wp-block-cover w-full min-h-[500px] relative"
-      style="background-image:url('<?php echo esc_url($cover_url); ?>'); background-size:cover; background-position:center;">
+<div class="wp-block-cover w-full min-h-[500px] relative<?php echo $cover_url ? '' : ' svlti-course-cover'; ?>"
+      <?php if ($cover_url) : ?>style="background-image:url('<?php echo esc_url($cover_url); ?>'); background-size:cover; background-position:center;"<?php endif; ?>>
 
+  <?php if ($cover_url) : ?>
   <span aria-hidden="true" class="wp-block-cover__background absolute inset-0 bg-black opacity-50"></span>
+  <?php endif; ?>
 
   <!-- Back arrow -->
   <div class="wp-block-group absolute left-4 top-4 w-[22px] z-20">
@@ -171,31 +185,31 @@ $tabs = [
 <!-- /wp:cover -->
 
 <section class="max-w-6xl mx-auto px-8 py-8" id="svlti-course-tabs" aria-label="Course information">
+  <?php if (count($tabs) > 1) : // a single section needs no tabs ?>
   <div class="mb-6" data-tab-list hidden>
     <?php foreach ($tabs as $id => [$label, $body]) : ?>
       <button type="button" id="course-tab-<?php echo esc_attr($id); ?>" class="px-2 py-2 border-b-2"
         data-panel="course-panel-<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></button>
     <?php endforeach; ?>
   </div>
+  <?php endif; ?>
   <?php foreach ($tabs as $id => [$label, $body]) : ?>
     <section class="p-6 mb-4 bg-gray-100 rounded-lg" id="course-panel-<?php echo esc_attr($id); ?>">
       <h2 class="text-xl font-bold mb-3"><?php echo esc_html($label); ?></h2>
       <?php if ($body) : ?>
-        <?php echo $id === 'about' ? $body : wpautop(esc_html($body)); ?>
+        <?php echo $id === 'about' ? $body : $lines_html($body); // both escaped or filtered ?>
       <?php endif; ?>
       <?php if ($id === 'about') : ?>
         <?php foreach (['course_outcomes' => 'What You’ll Learn', 'course_skills' => 'Skills You’ll Gain'] as $field => $heading) :
           $value = svlti_field($field, $post_id);
           if (!$value) continue; ?>
           <h3 class="font-bold mt-4"><?php echo esc_html($heading); ?></h3>
-          <?php echo wpautop(esc_html($value)); ?>
+          <?php echo $lines_html($value); // escapes every line ?>
         <?php endforeach; ?>
       <?php elseif ($id === 'assessment' && !$body && $assessment) : ?>
         <p><?php echo esc_html($assessment); ?></p>
       <?php elseif ($id === 'resources' && $brochure_url) : ?>
         <a href="<?php echo esc_url($brochure_url); ?>">Download brochure</a>
-      <?php elseif (!$body) : ?>
-        <p>Details to be confirmed.</p>
       <?php endif; ?>
     </section>
   <?php endforeach; ?>
