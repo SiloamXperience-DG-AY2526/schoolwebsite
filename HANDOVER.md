@@ -42,6 +42,19 @@ Also done: language switcher (Google Translate, same page), canonical tags on `/
 
 ---
 
+## Staff accounts
+
+| Who | Role to choose | Can do | Cannot do |
+| --- | --- | --- | --- |
+| Normal visitor | No account | Read the website and fill in forms | Anything in WP Admin |
+| Staff who handle inquiries | **SVLTI Form Viewer** | See who filled in each form, read the details, download them as a spreadsheet | Edit the website, delete entries |
+| Staff who update the website | **SVLTI Content Editor** | Edit pages, courses, events, news, team, milestones and Pages → Home Page Text | See form entries, change SVLTI Settings (payment link, forms), plugins or accounts |
+| Head of tech | Administrator | Everything, including deleting form entries | |
+
+Create an account in Users → Add New and choose the role. Use one account per person, never a shared login, and turn on 2FA for all of them.
+
+**Form entries are personal data.** They are in WP Admin → Form Submissions. Agree with SVLTI how long to keep them, and delete old ones. Tools → Export Personal Data and Erase Personal Data include them.
+
 ## 2. What SVLTI must provide
 
 Anything left empty is hidden or shows "coming soon". Nothing breaks.
@@ -74,32 +87,35 @@ Anything left empty is hidden or shows "coming soon". Nothing breaks.
 - [ ] **Courses**: Courses → Add New. Fill in Title, Excerpt, Duration, Learning Mode, Pillars (subject area), Prerequisites, Schedule, Location, Availability, Fees, Learning Outcomes, Skills Gained, Course Topics, Assessment Details, Learning Resources, Next intake, Places left.
 - [ ] **Registration status per course**: Courses → edit course → **Registration status**. Closed or full courses show a status instead of the Enroll button.
 - [ ] **One Google Form link per course**: Courses → edit course → **Registration form link**. Optional: **Form course prefill parameter** (for example `entry.123456`) fills the course name into the form.
-- [ ] **Fallback registration form**: SVLTI Settings → Forms → Default course registration form link (used by any course with no link of its own).
-- [ ] **Fees**: Pages → *Fees* → edit. Fill in the fee rows, payment schedule and financial-assistance FAQs. Each course's own fee goes in Courses → edit course → Fees.
+- [ ] **Fallback registration form**: SVLTI Settings → Forms → Default course registration form link (used by any course with no link of its own). With no link at all, the website shows its own registration form on courses whose status is Open.
+- [ ] **Fees**: Courses → edit course → Fee (US$), Fee (riel), What the fee includes, and Duration. The table on the Fees page builds itself from these. Text under the table: Pages → *Fees*.
+- [ ] **Quotes from past students, level and class size**: Courses → edit course. Use real quotes only, with permission.
 
 ### Policies, conduct and assessments
-- [ ] **Policies**: Pages → *Policies* → edit. Each accordion item is one policy.
-- [ ] **Student Conduct** and **Assessments**: first version received December 2026. This text is in the theme, not in the page editor: `patterns/how-we-work/conduct/conduct.php` and `patterns/how-we-work/assessments/assessments-details.php`. Send changes to the tech team.
+- [ ] **Policies**: Pages → *Policies* → edit. Each "Details" block is one policy.
+- [ ] **Student Conduct** and **Assessments**: first version received December 2026. Pages → *Student Conduct* or *Assessments* → edit. Each "Details" block is one item that opens and closes; add, remove or reorder them.
 
 ### Get Involved
 - [ ] **Donation payment link**: SVLTI Settings → Donations → **Payment link** (button label and introduction are there too). With no link the Donate button is hidden.
 - [ ] **Donation receipt request**: SVLTI Settings → Donations → **Receipt request form link**.
 - [ ] **Donation process wording**: SVLTI Settings → Donations → **Donation introduction**.
-- [ ] **Volunteer sign-up form**: SVLTI Settings → Forms → **Volunteer form link** (Google Form).
+- [ ] **Campaign links and what a gift pays for**: SVLTI Settings → Donations.
+- [x] **Volunteer sign-up form**: the website has its own. To use a Google Form instead, fill in SVLTI Settings → Forms → **Volunteer form link** (its answers then stay in Google).
 - [ ] **Volunteer projects**: Volunteer Projects → Add New. Fill in Tasks, Slots, Location.
 - [ ] **Volunteer process wording**: Pages → *Volunteer* → edit.
 
 ### Resources
 - [ ] **Internships**: Jobs → Add New (dashboard guide, 2.5).
-- [ ] **Events**: Upcoming Events → Add New. Event Start is required or the event is not listed. Set the event type for the filter.
-- [ ] **News**: Blogs → Add New (dashboard guide, 2.4).
+- [ ] **Events**: Upcoming Events → Add New. Event Start is required or the event is not listed. Set the event type for the filter. Optional: Cost, Registration link (Register button), and after the event a Result line and a Featured Image.
+- [ ] **News**: Blogs → Add New (dashboard guide, 2.4). Tick **Featured story** to show it large at the top. Newsletter box: SVLTI Settings → News.
 
 ### Contact
 - [ ] **Email, phone, address**: SVLTI Settings → Contact. These also feed the footer and the Contact hub.
 - [ ] **Map**: SVLTI Settings → Contact → **Google Maps link** (in Google Maps: Share → Embed a map → paste it; a normal link shows a "View on Google Maps" link instead).
 - [ ] **Social links** (optional): SVLTI Settings → Social media.
 - [ ] **Response-time wording**: Pages → *General Inquiries* → edit (starter text "We usually reply within 2–3 business days.").
-- [ ] **General Inquiries form**: set up as in section 4, then paste the shortcode into SVLTI Settings → Forms → **General Inquiries form**. SVLTI must also supply the acknowledgment-email wording and the inbox that receives messages.
+- [x] **General Inquiries form**: the website has its own. A notice without personal details goes to the contact email for each entry. To use WPForms instead, follow section 4.
+- [ ] **FAQs**: Pages → *General Inquiries* → add a "Details" block for each question.
 
 ### Languages
 - [ ] **Approved languages**: SVLTI Settings → Languages, one per line as `code Name`, for example `km Khmer` or `zh-CN Chinese`. English is always first. Leave empty to hide the switcher. These are Google machine translations, so SVLTI should accept that. Until Settings is first saved the site offers Khmer only.

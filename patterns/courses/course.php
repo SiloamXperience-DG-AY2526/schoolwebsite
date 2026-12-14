@@ -75,8 +75,11 @@ $summary = [
   'Availability' => svlti_field('course_availability', $post_id),
   'Next intake' => $next_intake,
   'Places left' => ($places_left === '' || $places_left === null || $places_left === false) ? '' : (string) $places_left,
-  'Fees' => svlti_field('course_fees', $post_id),
+  'Level' => svlti_field('course_level', $post_id),
+  'Class size' => svlti_field('course_quota', $post_id) ?: '',
+  'Fees' => implode(' / ', array_filter([svlti_field('course_fees', $post_id), svlti_field('course_fee_riel', $post_id)])),
 ];
+$quotes = svlti_lines(svlti_field('student_quotes', $post_id));
 $tabs = [
   'about' => ['About', $content ? apply_filters('the_content', $content) : ''],
   'topics' => ['Course Topics', svlti_field('course_topics', $post_id)],
@@ -214,3 +217,26 @@ $lines_html = static function ($text) {
     </section>
   <?php endforeach; ?>
 </section>
+
+<?php if ($quotes) : ?>
+<section class="svlti-quotes max-w-6xl mx-auto px-8 pb-8" aria-labelledby="svlti-quotes-title">
+  <h2 id="svlti-quotes-title" class="text-xl font-bold mb-3">What past students say</h2>
+  <div class="svlti-quotes__grid">
+    <?php foreach ($quotes as $quote) : ?>
+    <figure>
+      <blockquote><p><?php echo esc_html($quote[0]); ?></p></blockquote>
+      <?php if ($quote[1] !== '') : ?><figcaption><?php echo esc_html($quote[1]); ?></figcaption><?php endif; ?>
+    </figure>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
+
+<?php if (svlti_course_enrol($post_id)['mode'] === 'form') : ?>
+<section id="svlti-enrol" class="max-w-6xl mx-auto px-8 pb-12" aria-labelledby="svlti-enrol-title">
+  <div class="svlti-enrol-card">
+    <h2 id="svlti-enrol-title" class="text-header-normal text-dark-green mb-4">Enrol: <?php echo esc_html($post_title); ?></h2>
+    <?php svlti_builtin_form('course'); ?>
+  </div>
+</section>
+<?php endif; ?>

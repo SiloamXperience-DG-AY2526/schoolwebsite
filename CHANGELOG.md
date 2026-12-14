@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.3.0 (2026-12-14): staff accounts, own forms and SVLTI's requests
+
+- **Accounts:** two new roles. SVLTI Form Viewer sees form entries only; SVLTI Content Editor edits content only.
+- **Forms:** the website now has its own inquiry, volunteer and course registration forms. Entries are stored in WP Admin → Form Submissions, with a spreadsheet download. A Google Form or plugin form set in SVLTI Settings still takes over.
+- **Fees:** the table (length, US$, riel, what is included) builds itself from the courses. The old fee fields needed the paid version of ACF, so they could not be filled in.
+- **Events:** cost, who it is for and a Register button; past events show a photo and a result line.
+- **News:** a featured story and a newsletter box. **Courses:** student quotes, level and class size. **Our People:** one short sentence. **General Inquiries:** FAQs. **Donate:** campaign buttons and what a gift pays for. Each part is hidden until it is filled in.
+- **Editable text:** Policies, Student Conduct, Assessments and Fees are edited in the page editor, and the home page in Pages → Home Page Text. Their text used to be fixed in the code.
+
 ## 2.2.0 (2026-12-14): SVLTI content
 
 - **Home page:** "Who we are" with SVLTI's reach in numbers, and the seven Programs.

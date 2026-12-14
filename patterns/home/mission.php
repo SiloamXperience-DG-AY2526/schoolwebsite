@@ -19,19 +19,9 @@ defined('ABSPATH') || exit;
         <h2 class="wp-block-heading text-3xl md:text-4xl 2xl:text-5xl font-bold text-brand mb-6">Our Mission</h2>
         <!-- /wp:heading -->
 
-        <!-- wp:paragraph {"className":"text-gray-800 mb-4 2xl:text-xl"} -->
-        <p class="text-gray-800 mb-4 2xl:text-xl">
-            We partner with communities in Cambodia to break the cycle of poverty. Through quality education,
-            skills training, and hands-on support, we help people build better lives for themselves and their families.
-        </p>
-        <!-- /wp:paragraph -->
-
-        <!-- wp:paragraph {"className":"text-gray-800 2xl:text-xl"} -->
-        <p class="text-gray-800 2xl:text-xl">
-            Every person deserves the chance to succeed, no matter how difficult their situation.
-            We believe that when individuals grow stronger, entire communities transform.
-        </p>
-        <!-- /wp:paragraph -->
+        <!-- wp:html -->
+        <?php echo svlti_home_paragraphs('mission', 'text-gray-800 mb-4 2xl:text-xl'); // phpcs:ignore WordPress.Security.EscapeOutput -- escapes its text. ?>
+        <!-- /wp:html -->
     </div>
     <!-- /wp:group -->
 

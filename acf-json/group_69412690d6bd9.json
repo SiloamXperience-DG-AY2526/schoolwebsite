@@ -246,10 +246,43 @@
         },
         {
             "key": "field_svlti_course_fees",
-            "label": "Fees",
+            "label": "Fee (US$)",
             "name": "course_fees",
             "type": "text",
-            "required": 0
+            "required": 0,
+            "instructions": "For example \"US$120\". A course with a fee is listed in the table on the Fees page, with its duration."
+        },
+        {
+            "key": "field_svlti_fee_riel",
+            "label": "Fee (riel)",
+            "name": "course_fee_riel",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "For example \"480,000 riel\". Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
+            "key": "field_svlti_fee_includes",
+            "label": "What the fee includes",
+            "name": "course_fee_includes",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "For example \"Materials, uniform, certificate\". Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
         },
         {
             "key": "field_svlti_course_outcomes",
@@ -342,6 +375,56 @@
             "required": 0,
             "min": 0,
             "step": 1
+        },
+        {
+            "key": "field_svlti_course_quota",
+            "label": "Class size",
+            "name": "course_quota",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Optional. Total number of places. Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
+            "key": "field_svlti_course_level",
+            "label": "Level",
+            "name": "course_level",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional, for example \"Beginner\". Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": ""
+        },
+        {
+            "key": "field_svlti_course_quotes",
+            "label": "Quotes from past students",
+            "name": "student_quotes",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "One per line: quote | name. Only use real quotes, with the student's permission. Hidden when empty.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "rows": 4,
+            "new_lines": ""
         }
     ],
     "location": [
@@ -363,5 +446,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1794038400
+    "modified": 1797206400
 }

@@ -3,16 +3,12 @@
 /**
  * Title: Assessment Details Section
  * Slug: svlti/assessments-details
- * Description: How students are assessed. Wording from SVLTI, December 2026. Marks, pass mark, awarding body, re-assessment and appeals are added once SVLTI confirms them.
+ * Description: How students are assessed, from the page's own content.
  */
 
 defined('ABSPATH') || exit;
 
-$svlti_assessment = [
-    ['How we test', 'We use practical tests, written or spoken checks, and your teacher watching you work. Each test counts for a percentage of your result.'],
-    ['Attendance', 'To receive a certificate, you must attend all classes. If you are unable to attend a certain number of classes, you may not be able to pass the class.'],
-    ['Your certificate', 'If you pass, you receive a certificate. It shows your name, the course and the date.'],
-];
+// The text is the page's own content: Pages > Assessments. Each Details block is one item.
 ?>
 
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex"}} -->
@@ -29,7 +25,7 @@ $svlti_assessment = [
 
         <div class="wp-block-group flex flex-col gap-5">
 
-            <?php svlti_accordion($svlti_assessment, 'svlti-assessment-types', 3); ?>
+            <?php svlti_page_accordion('svlti-assessment-types', 'svlti/content-assessments'); ?>
 
         </div>
 

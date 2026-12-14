@@ -25,7 +25,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure('/%postname%/'); update_option('permalink_structure', '/%postname%/'); update_option('blogname', 'SVLTI'); wp_delete_post(1, true); svlti_site_setup_run(); svlti_site_content_run(); flush_rewrite_rules(false);"
+      "code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure('/%postname%/'); update_option('permalink_structure', '/%postname%/'); update_option('blogname', 'SVLTI'); wp_delete_post(1, true); svlti_site_setup_run(); svlti_site_content_run(); wp_insert_user(['user_login' => 'viewer', 'user_pass' => 'password', 'user_email' => 'viewer@svlti.test', 'role' => 'svlti_form_viewer']); wp_insert_user(['user_login' => 'editor', 'user_pass' => 'password', 'user_email' => 'editor@svlti.test', 'role' => 'svlti_content_editor']); flush_rewrite_rules(false);"
     }
   ]
 }

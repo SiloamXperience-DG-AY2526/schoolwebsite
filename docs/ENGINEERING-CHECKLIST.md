@@ -8,7 +8,10 @@ These are the principles a volunteer-run school website needs. A tick means the 
 - [x] Every input (`$_GET`, `$_POST`, query vars) is unslashed and sanitised before use (#82).
 - [x] Admin actions check a nonce and a capability: Site Setup and Settings.
 - [x] Every PHP file blocks direct access with `ABSPATH` (#82).
-- [x] There is no public form that writes to the database. The leftover listing-submission UI was removed (#82, #86).
+- [x] The only public forms that write to the database are the three in `inc/forms.php`. Every value is validated and cleaned, with a trap field, a same-site check and an hourly limit per visitor. The leftover listing-submission UI was removed (#82, #86).
+- [x] Form entries can be read only by Administrators and SVLTI Form Viewers, and deleted only by Administrators (tested per account). They are not in the REST API, search, sitemap or exports.
+- [x] Staff roles follow least privilege: Form Viewer and Content Editor (`inc/roles.php`).
+- [ ] SVLTI decides how long form entries are kept, and who deletes them. **Owner:** SVLTI.
 - [x] Hardening headers: nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options, and a report-only CSP. Checked on a live response in the harness (#84).
 - [ ] The CSP moves from report-only to enforced, **after** a week on live with no violations in the browser console. **Owner:** head of tech.
 - [x] Leaks reduced: no generator tag, XML-RPC off, REST `/wp/v2/users` returns 401 to anonymous visitors (checked), `?author=` redirects (#84).

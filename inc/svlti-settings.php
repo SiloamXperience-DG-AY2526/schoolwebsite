@@ -33,18 +33,29 @@ function svlti_settings_fields() {
 				'donate_url'          => array( 'label' => __( 'Payment link', 'svlti' ), 'type' => 'url', 'help' => __( 'The web address donors are sent to in order to pay.', 'svlti' ) ),
 				'donate_button_label' => array( 'label' => __( 'Payment button label', 'svlti' ), 'type' => 'text', 'help' => __( 'Text on the button, e.g. "Donate now".', 'svlti' ) ),
 				'donate_receipt_url'  => array( 'label' => __( 'Receipt request form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Where donors ask for a receipt.', 'svlti' ) ),
+				'campaign_brick_url'  => array( 'label' => __( 'Brick by Brick campaign link', 'svlti' ), 'type' => 'url', 'help' => __( 'Each campaign link shows a button on the Donate page. Leave empty to hide it.', 'svlti' ) ),
+				'campaign_room_url'   => array( 'label' => __( 'Sponsor A Room campaign link', 'svlti' ), 'type' => 'url' ),
+				'campaign_student_url' => array( 'label' => __( 'Support the students campaign link', 'svlti' ), 'type' => 'url' ),
+				'gift_levels'         => array( 'label' => __( 'What a gift pays for', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One per line: amount | what it pays for. Example: US$1,000 | One brick in our Brick by Brick campaign. Leave empty to hide the list.', 'svlti' ) ),
 				'donate_intro'        => array( 'label' => __( 'Donation introduction', 'svlti' ), 'type' => 'textarea', 'help' => __( 'A short paragraph shown above the donate button.', 'svlti' ) ),
 			),
 		),
 		'forms'      => array(
 			'title'  => __( 'Forms', 'svlti' ),
-			'help'   => __( 'Forms are shown on the page when a link is filled in, otherwise a neutral "coming soon" message appears.', 'svlti' ),
+			'help'   => __( 'Leave a form link empty to use the website\'s own form: its entries appear under Form Submissions, for Administrators and SVLTI Form Viewers. If you fill in a link, that form is used instead and its answers are kept there (for example in Google), not on this website.', 'svlti' ),
 			'fields' => array(
 				'form_general'   => array( 'label' => __( 'General Inquiries form', 'svlti' ), 'type' => 'shortcode_or_url', 'help' => __( 'Either paste a Google Form link (normal or share link) or a form plugin shortcode such as [wpforms id="123"].', 'svlti' ) ),
 				'form_volunteer' => array( 'label' => __( 'Volunteer form link', 'svlti' ), 'type' => 'url', 'help' => __( 'A Google Form link, or any web address of the form.', 'svlti' ) ),
 				'volunteer_pdpa' => array( 'label' => __( 'Volunteer privacy notice', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One sentence shown under the volunteer form. Leave empty to use the standard wording.', 'svlti' ) ),
 				'embed_privacy_note' => array( 'label' => __( 'Privacy note for Google forms and maps', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One or two sentences shown under every embedded Google Form and the Google map, for example that Google receives what visitors type and how the school uses it. Leave empty to hide the note. A link to your privacy policy page (Settings > Privacy) is added when one is set.', 'svlti' ) ),
 				'form_course'    => array( 'label' => __( 'Default course registration form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Used for any course that does not have its own registration link.', 'svlti' ) ),
+			),
+		),
+		'news'       => array(
+			'title'  => __( 'News', 'svlti' ),
+			'help'   => __( 'The newsletter box on the News page. Hidden when the link is empty.', 'svlti' ),
+			'fields' => array(
+				'newsletter_url' => array( 'label' => __( 'Newsletter sign-up link', 'svlti' ), 'type' => 'url' ),
 			),
 		),
 		'languages'  => array(
@@ -91,6 +102,7 @@ function svlti_settings_defaults() {
 		'languages'       => 'km Khmer',
 		'contact_address' => "Tuol Damnak Village, Chong Doung Commune, Baray District, Kampong Thom Province,\nCambodia\n(Opposite Tuol Damnak Secondary School)",
 		'contact_map_url' => 'https://maps.app.goo.gl/Z4azJwuciH6NTg867',
+		'gift_levels'     => 'US$1,000 | One brick in our Brick by Brick campaign',
 		'next_heading'    => 'SVLTI is slated to open in 2027',
 		'next_text'       => 'We are building the school in phases. First, we need to build enough for the school to open and start teaching. Then we will grow it to its full planned size.',
 	);

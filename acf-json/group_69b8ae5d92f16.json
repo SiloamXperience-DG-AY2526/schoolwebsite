@@ -22,6 +22,24 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_svlti_blog_featured",
+            "label": "Featured story",
+            "name": "is_featured",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Shows this story large at the top of the News page. If several are ticked, the newest one is used.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "message": "",
+            "ui": 1
         }
     ],
     "location": [
@@ -43,5 +61,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1773710995
+    "modified": 1797206400
 }

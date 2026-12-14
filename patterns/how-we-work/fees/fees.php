@@ -6,24 +6,31 @@
 
 defined('ABSPATH') || exit;
 
-// Fee details are edited on the Fees page (ACF: Fees Page). Empty rows are hidden.
-$page_id = get_queried_object_id();
-$rows = function ($name, $required_keys) use ($page_id) {
-    $out = [];
-    $data = svlti_field($name, $page_id);
-    foreach ((array) $data as $row) {
-        if (!is_array($row)) continue; // e.g. ACF inactive: raw meta is a row count
-        foreach ($required_keys as $k) {
-            if (trim((string) ($row[$k] ?? '')) === '') continue 2;
-        }
-        $out[] = $row;
+// One row per published course that has a fee (Courses > edit a course > Fee). The text under the table is
+// the page's own content (Pages > Fees); each Details block there becomes an accordion item.
+$fee_rows = array();
+foreach (get_posts(array('post_type' => 'course', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => array('menu_order' => 'ASC', 'title' => 'ASC'))) as $course) {
+    $usd  = trim((string) svlti_field('course_fees', $course->ID));
+    $riel = trim((string) svlti_field('course_fee_riel', $course->ID));
+    if ($usd === '' && $riel === '') {
+        continue;
     }
-    return $out;
-};
-$fee_rows      = $rows('fee_rows', ['course', 'amount']);
-$schedule_rows = $rows('fee_schedule', ['instalment', 'due']);
-$fee_faqs      = array_map(fn($r) => [$r['question'], $r['answer']], $rows('fee_faqs', ['question', 'answer']));
-$has_anything  = $fee_rows || $schedule_rows || $fee_faqs;
+    $length     = svlti_field('duration_pt_1', $course->ID);
+    $fee_rows[] = array(
+        'course'   => array('url' => get_permalink($course), 'title' => get_the_title($course)),
+        'length'   => $length ? $length . ' ' . svlti_field('duration_pt_2', $course->ID) : '',
+        'usd'      => $usd,
+        'riel'     => $riel,
+        'includes' => trim((string) svlti_field('course_fee_includes', $course->ID)),
+    );
+}
+// A column nobody has filled in is left out.
+$columns = array_filter(
+    array('length' => 'How long', 'usd' => 'Fee (US$)', 'riel' => 'Fee (riel)', 'includes' => 'What is included'),
+    static fn($key) => array_filter(array_column($fee_rows, $key)) !== array(),
+    ARRAY_FILTER_USE_KEY
+);
+$donate = svlti_has_setting('gift_levels') ? svlti_page_url('get-involved/donate') : '';
 ?>
 
 <!-- wp:group {"className":"relative w-full","layout":{"type":"flex","orientation":"vertical"}} -->
@@ -37,31 +44,23 @@ $has_anything  = $fee_rows || $schedule_rows || $fee_faqs;
   </h1>
   <!-- /wp:heading -->
 
-  <!-- wp:paragraph {"className":"text-gray-800 leading-relaxed pb-5"} -->
-  <p class="text-gray-800 font-medium leading-relaxed pb-5">
-    If you cannot pay the fees, please <a class="underline" href="<?php echo esc_url(home_url('/contact/general-inquiries/')); ?>">talk to us</a>. We may be able to help.
-  </p>
-  <!-- /wp:paragraph -->
-
   <!-- wp:html -->
   <div class="flex flex-col gap-10 w-full">
 
-    <?php if (!$has_anything) : ?>
+    <?php if (!$fee_rows) : ?>
     <p class="text-gray-800 font-medium">Fee details will be published soon.</p>
-    <?php endif; ?>
-
-    <?php if ($fee_rows) : ?>
+    <?php else : ?>
     <section aria-labelledby="fees-breakdown">
-      <h3 id="fees-breakdown" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Fee breakdown</h3>
+      <h2 id="fees-breakdown" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Course fees</h2>
       <div class="svlti-table-wrap">
         <table class="svlti-table">
           <caption class="sr-only">Fees per course</caption>
           <thead>
-            <tr><th scope="col">Course</th><th scope="col">Fee</th><th scope="col">What it covers</th></tr>
+            <tr><th scope="col">Course</th><?php foreach ($columns as $label) : ?><th scope="col"><?= esc_html($label) ?></th><?php endforeach; ?></tr>
           </thead>
           <tbody>
             <?php foreach ($fee_rows as $r) : ?>
-            <tr><td><?= esc_html($r['course']) ?></td><td><?= esc_html($r['amount']) ?></td><td><?= esc_html($r['covers'] ?? '') ?></td></tr>
+            <tr><td><a class="underline" href="<?= esc_url($r['course']['url']) ?>"><?= esc_html($r['course']['title']) ?></a></td><?php foreach (array_keys($columns) as $key) : ?><td><?= esc_html($r[$key]) ?></td><?php endforeach; ?></tr>
             <?php endforeach; ?>
           </tbody>
         </table>
@@ -69,30 +68,10 @@ $has_anything  = $fee_rows || $schedule_rows || $fee_faqs;
     </section>
     <?php endif; ?>
 
-    <?php if ($schedule_rows) : ?>
-    <section aria-labelledby="fees-schedule">
-      <h3 id="fees-schedule" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Payment schedule</h3>
-      <div class="svlti-table-wrap">
-        <table class="svlti-table">
-          <caption class="sr-only">When payments are due</caption>
-          <thead>
-            <tr><th scope="col">Instalment</th><th scope="col">Due</th></tr>
-          </thead>
-          <tbody>
-            <?php foreach ($schedule_rows as $r) : ?>
-            <tr><td><?= esc_html($r['instalment']) ?></td><td><?= esc_html($r['due']) ?></td></tr>
-            <?php endforeach; ?>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <?php endif; ?>
+    <?php svlti_page_accordion('svlti-fee-faqs', 'svlti/content-fees'); ?>
 
-    <?php if ($fee_faqs) : ?>
-    <section aria-labelledby="fees-faq">
-      <h3 id="fees-faq" class="text-[20px] md:text-[24px] font-semibold text-[#1a3b5d] mb-4">Payments and financial help</h3>
-      <?php svlti_accordion($fee_faqs, 'svlti-fee-faqs', 4); ?>
-    </section>
+    <?php if ($donate !== '') : ?>
+    <p class="svlti-page-text">Would you like to sponsor a student? <a href="<?= esc_url($donate) ?>#svlti-gifts">See what a gift pays for</a>.</p>
     <?php endif; ?>
 
   </div>

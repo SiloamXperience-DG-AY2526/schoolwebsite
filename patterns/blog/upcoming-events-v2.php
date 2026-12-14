@@ -66,6 +66,10 @@ if (!function_exists('svlti_format_event_card_data')) {
                 ? (date('g:i A', $start_ts) . ' - ' . date('g:i A', $end_ts))
                 : ($start_ts ? date('g:i A', $start_ts) : ''),
             'location'  => $loc ?: '',
+            'cost'      => trim((string) svlti_field('event_cost', $post_id)),
+            'register'  => trim((string) svlti_field('event_register_url', $post_id)),
+            'result'    => trim((string) svlti_field('event_result', $post_id)),
+            'photo'     => get_the_post_thumbnail($post_id, 'medium_large', ['alt' => '']),
             'start_ts'  => $start_ts,
             'permalink' => get_permalink($post_id),
             'types'     => (is_array($terms) && !is_wp_error($terms)) ? wp_list_pluck($terms, 'name') : [],
@@ -84,14 +88,18 @@ if (!function_exists('svlti_render_event_cards')) {
             $closest = (!$past && $idx === 0) ? 'closest' : '';
             $idx++;
             ?>
-            <a href="<?= esc_url($d['permalink']) ?>" class="event-card <?= esc_attr($closest) ?> block no-underline p-4 rounded-lg shadow-sm border border-gray-100 bg-white hover:shadow-md transition-shadow<?= esc_attr($past ? ' opacity-80' : '') ?>">
-                <div class="text-3xl font-bold text-black mb-2"><?= esc_html($d['date']) ?></div>
-                <div class="text-lg font-semibold text-black mb-2"><?= esc_html($d['month']) ?></div>
-                <h3 class="text-sm font-bold mb-2 text-black"><?= esc_html($d['title']) ?></h3>
-                <?php if ($d['time']) : ?><p class="text-sm opacity-80 mb-1"><?= esc_html($d['time']) ?></p><?php endif; ?>
-                <?php if ($d['location']) : ?><p class="text-sm opacity-80">@ <?= esc_html($d['location']) ?></p><?php endif; ?>
-                <?php if ($d['types']) : ?><p class="text-xs mt-2 text-dark-green font-medium"><?= esc_html(implode(', ', $d['types'])) ?></p><?php endif; ?>
-            </a>
+            <div class="event-card svlti-card <?= esc_attr($closest) ?><?= esc_attr($past ? ' is-past' : '') ?>">
+                <?php if ($past && $d['photo']) : ?><div class="event-card__photo"><?= svlti_kses_image($d['photo']) ?></div><?php endif; ?>
+                <p class="text-3xl font-bold text-black"><?= esc_html($d['date']) ?></p>
+                <p class="text-lg font-semibold text-black"><?= esc_html($d['month']) ?></p>
+                <h3 class="text-base font-bold text-black"><a class="svlti-card__link event-card__title" href="<?= esc_url($d['permalink']) ?>"><?= esc_html($d['title']) ?></a></h3>
+                <?php if ($d['time'] && !$past) : ?><p class="text-sm"><?= esc_html($d['time']) ?></p><?php endif; ?>
+                <?php if ($d['location']) : ?><p class="text-sm">@ <?= esc_html($d['location']) ?></p><?php endif; ?>
+                <?php if ($d['types']) : ?><p class="text-sm">For: <?= esc_html(implode(', ', $d['types'])) ?></p><?php endif; ?>
+                <?php if ($d['cost'] && !$past) : ?><p class="text-sm">Cost: <?= esc_html($d['cost']) ?></p><?php endif; ?>
+                <?php if ($past && $d['result']) : ?><p class="text-sm font-semibold text-dark-green"><?= esc_html($d['result']) ?></p><?php endif; ?>
+                <?php if ($d['register'] && !$past) : ?><p class="event-card__register"><a class="svlti-btn svlti-btn--sm" href="<?= esc_url($d['register']) ?>" target="_blank" rel="noopener noreferrer">Register<span class="screen-reader-text"> for <?= esc_html($d['title']) ?> (opens in new tab)</span></a></p><?php endif; ?>
+            </div>
             <?php
         }
         echo '</div>';

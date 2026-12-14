@@ -5,7 +5,8 @@
  * Categories: page
  *
  * Hero, "Send us a message" card and help panel. The form comes from SVLTI Settings > General Inquiries form
- * (form-builder shortcode, or a Google Form link). The response-time text in the panel is the page's own content.
+ * (form-builder shortcode, or a Google Form link); when that is empty the website's own form shows.
+ * The page's own content: normal text shows in the help panel, and each Details block becomes an FAQ.
  */
 
 defined('ABSPATH') || exit;
@@ -19,6 +20,8 @@ $svlti_links     = array(
 	array( __( 'Become a volunteer', 'svlti' ), $svlti_volunteer ? get_permalink( $svlti_volunteer ) : home_url( '/get-involved/volunteer/' ) ),
 	array( __( 'Support our work', 'svlti' ), $svlti_donate ? get_permalink( $svlti_donate ) : home_url( '/get-involved/donate/' ) ),
 );
+$svlti_parts = svlti_page_parts( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+$svlti_faqs  = array_merge( array(), ...array_column( $svlti_parts, 'items' ) );
 $svlti_location_url = $svlti_location ? get_permalink( $svlti_location ) : home_url( '/contact/location/' );
 ?>
 
@@ -38,20 +41,9 @@ $svlti_location_url = $svlti_location ? get_permalink( $svlti_location ) : home_
 
     <section class="lg:col-span-2 bg-white rounded-2xl shadow-lg p-6 md:p-8 min-w-0" aria-labelledby="svlti-form-title">
         <h2 id="svlti-form-title" class="text-header-normal text-dark-green mb-4"><?php echo esc_html__( 'Send us a message', 'svlti' ); ?></h2>
-        <noscript><p class="p-4 mb-4 rounded-lg bg-elm-60 text-neutral-200"><?php echo esc_html__( 'Please enable JavaScript to use this form.', 'svlti' ); ?></p></noscript>
         <?php
         if ( ! svlti_render_form( 'form_general', __( 'Open the inquiry form', 'svlti' ) ) ) {
-            if ( svlti_has_setting( 'contact_email' ) ) {
-                $svlti_email = svlti_setting( 'contact_email' );
-                printf(
-                    '<p class="text-paragraph-lg">%s <a class="underline" href="mailto:%s">%s</a></p>',
-                    esc_html__( 'Our online form is coming soon. In the meantime, please email us at', 'svlti' ),
-                    esc_attr( antispambot( $svlti_email ) ),
-                    esc_html( antispambot( $svlti_email ) )
-                );
-            } else {
-                echo '<p class="text-paragraph-lg">' . esc_html__( 'Our inquiry form is coming soon.', 'svlti' ) . '</p>';
-            }
+            svlti_builtin_form( 'general' );
         }
         ?>
     </section>
@@ -60,7 +52,7 @@ $svlti_location_url = $svlti_location ? get_permalink( $svlti_location ) : home_
         <section class="bg-white rounded-2xl shadow-lg p-6">
             <h2 class="text-header-sm text-dark-green mb-3"><?php echo esc_html__( "We're here to help", 'svlti' ); ?></h2>
             <div class="svlti-contact-response text-neutral-200 mb-4">
-                <?php echo wp_kses_post( apply_filters( 'the_content', get_post_field( 'post_content', get_the_ID() ) ) ); ?>
+                <?php echo wp_kses_post( implode( '', array_column( $svlti_parts, 'html' ) ) ); ?>
             </div>
             <ul class="list-none p-0 m-0 flex flex-col gap-2">
                 <?php foreach ( $svlti_links as $svlti_link ) : ?>
@@ -77,5 +69,12 @@ $svlti_location_url = $svlti_location ? get_permalink( $svlti_location ) : home_
         </section>
         <?php endif; ?>
     </aside>
+
+    <?php if ( $svlti_faqs ) : ?>
+    <section class="lg:col-span-2 min-w-0" aria-labelledby="svlti-faq-title">
+        <h2 id="svlti-faq-title" class="text-header-normal text-dark-green mb-4"><?php echo esc_html__( 'Frequently asked questions', 'svlti' ); ?></h2>
+        <?php svlti_accordion( $svlti_faqs, 'svlti-faqs' ); ?>
+    </section>
+    <?php endif; ?>
 </div>
 <!-- /wp:html -->
