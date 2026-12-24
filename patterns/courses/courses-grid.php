@@ -77,6 +77,7 @@ if (!function_exists('svlti_course_card_data')) {
             'prereq' => $prereq,
             'duration' => $dur_val ? trim((string) $dur_val . ' ' . (string) $dur_unit) : '',
             'learning_mode' => $learning_mode,
+            'level' => svlti_field('course_level', $post_id),
             'assessment' => $assessment,
             'permalink' => get_permalink($post_id),
             'has_thumb' => has_post_thumbnail($post_id),
@@ -294,8 +295,8 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                             </p>
                         <?php endif; ?>
 
-                        <?php if ($c['duration'] || $c['learning_mode'] || $c['assessment']): ?>
-                        <div class="grid grid-cols-3 gap-2 text-xs text-gray-600 mb-5">
+                        <?php if ($c['duration'] || $c['level'] || $c['learning_mode'] || $c['assessment']): ?>
+                        <div class="grid grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] gap-2 text-xs text-gray-600 mb-5">
 
                             <?php if ($c['duration']): ?>
                             <div class="flex flex-col items-center text-center">
@@ -305,6 +306,15 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                                         d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                                 <span class="font-medium"><?= esc_html($c['duration']) ?></span>
+                            </div>
+                            <?php endif; ?>
+
+                            <?php if ($c['level']): ?>
+                            <div class="flex flex-col items-center text-center">
+                                <svg class="w-5 h-5 mb-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 20h4V14H4v6zm6 0h4V9h-4v11zm6 0h4V4h-4v16z" />
+                                </svg>
+                                <span class="font-medium"><?= esc_html($c['level']) ?></span>
                             </div>
                             <?php endif; ?>
 

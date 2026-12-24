@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.2 (2026-12-24): PRD check
+
+- **General Inquiries:** an "If other, please specify" field (shown and required only for Other), the note not to include passwords or sensitive details, PDPA consent wording, and an acknowledgment email to the person (fixed wording, nothing they typed).
+- **Course registration:** a "Check your details" step before sending, a help line beside the form and in every thank-you message.
+- **Course cards:** show the level. **Student Conduct:** a search box, like Policies.
+- **Spam check:** optional Cloudflare Turnstile on the website's own forms (SVLTI Settings → Forms).
+
 ## 2.3.1 (2026-12-24): SVLTI feedback
 
 - **Our People:** profiles are text only (name, role, one sentence, and a pop-up with the bio), so no photos need choosing. The Profile Image field is gone.

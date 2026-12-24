@@ -31,12 +31,12 @@ function svlti_csp_directives(): array
 
     $directives = [
         'default-src'     => "'self'",
-        'script-src'      => "'self' 'unsafe-inline' {$translate} {$analytics}",
+        'script-src'      => "'self' 'unsafe-inline' {$translate} {$analytics} https://challenges.cloudflare.com",
         'style-src'       => "'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com",
         'img-src'         => "'self' data: blob: https:",
         'font-src'        => "'self' data:",
         'connect-src'     => "'self' https://translate.googleapis.com https://translate-pa.googleapis.com {$analytics}",
-        'frame-src'       => "'self' https://docs.google.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://translate.google.com",
+        'frame-src'       => "'self' https://docs.google.com https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://translate.google.com https://challenges.cloudflare.com",
         'media-src'       => "'self'",
         'form-action'     => "'self' https://docs.google.com",
         'object-src'      => "'none'",
