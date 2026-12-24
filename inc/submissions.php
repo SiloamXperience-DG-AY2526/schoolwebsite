@@ -55,6 +55,18 @@ function svlti_save_submission(string $type, array $values): bool
       "Someone has filled in a form on the website.\n\nForm: $title\n\nLog in to read it:\n" . admin_url('admin.php?page=svlti-submissions&id=' . $id) . "\n"
     );
   }
+  // Acknowledgment to the person (PRD: inquiry form). Fixed wording only: nothing they typed is sent back,
+  // so the form cannot be used to send someone else a message.
+  $reply_to = $values['email'] ?? '';
+  if (is_email($reply_to)) {
+    $name = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
+    wp_mail(
+      $reply_to,
+      sprintf('%s: we received your %s', $name, strtolower(svlti_form_types()[$type]['title'])),
+      "Thank you for contacting $name. We have received your message and usually reply within 2 to 3 business days.\n\nIf you did not fill in a form on our website, you can ignore this email.\n",
+      is_email($to) ? array('Reply-To: ' . $to) : array()
+    );
+  }
   return true;
 }
 

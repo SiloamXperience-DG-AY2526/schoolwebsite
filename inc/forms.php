@@ -32,7 +32,8 @@ function svlti_form_types(): array
         'email'   => $email,
         'phone'   => $phone,
         'about'   => array('label' => 'I am a', 'type' => 'select', 'required' => true, 'options' => array('Parent', 'Student', 'Partner', 'Volunteer', 'Donor or sponsor', 'Other')),
-        'message' => array('label' => 'Message', 'type' => 'textarea', 'required' => true),
+        'other'   => array('label' => 'If other, please specify', 'type' => 'text', 'required' => false, 'when' => array('about', 'Other')),
+        'message' => array('label' => 'Message', 'type' => 'textarea', 'required' => true, 'help' => 'Please do not include passwords or sensitive personal information.'),
       ),
     ),
     'volunteer' => array(
@@ -44,18 +45,19 @@ function svlti_form_types(): array
         'email'   => $email,
         'phone'   => $phone,
         'role'    => array('label' => 'How would you like to help?', 'type' => 'select', 'required' => true, 'options' => array('English teaching', 'Computer skills', 'Hospitality mentoring', 'Building projects', 'Others')),
-        'message' => array('label' => 'Tell us about your skills and when you are free', 'type' => 'textarea', 'required' => false),
+        'message' => array('label' => 'Tell us about your skills and when you are free', 'type' => 'textarea', 'required' => false, 'help' => 'Please do not include passwords or sensitive personal information.'),
       ),
     ),
     'course' => array(
       'title'  => 'Course registration',
       'button' => 'Send my registration',
-      'done'   => 'Thank you. We have received your registration and will contact you.',
+      'done'   => 'Thank you. We have received your registration and will contact you about the next steps.',
+      'review' => true, // the student checks the details before sending (PRD, registration)
       'fields' => array(
         'name'    => $name,
         'phone'   => array('required' => true) + $phone,
         'email'   => array('required' => false) + $email,
-        'message' => array('label' => 'Questions or anything we should know', 'type' => 'textarea', 'required' => false),
+        'message' => array('label' => 'Questions or anything we should know', 'type' => 'textarea', 'required' => false, 'help' => 'Please do not include passwords or sensitive personal information.'),
       ),
     ),
   );
@@ -144,13 +146,33 @@ function svlti_handle_form(): void
       $errors[$key] = 'select' === $field['type'] ? 'Choose one option.' : 'Fill in this field.';
     }
   }
+  foreach ($types[$type]['fields'] as $key => $field) {
+    if (isset($field['when'])) {
+      if (($values[$field['when'][0]] ?? '') !== $field['when'][1]) {
+        $values[$key] = ''; // only kept when it applies
+      } elseif ('' === $values[$key]) {
+        $errors[$key] = 'Fill in this field.';
+      }
+    }
+  }
+  $review = !empty($types[$type]['review']);
+  if ($review && !empty($_POST['svlti_edit'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    svlti_form_state(array('type' => $type, 'values' => $values, 'errors' => array()));
+    return;
+  }
   if ('1' !== ($raw['consent'] ?? '')) {
     $errors['consent'] = 'Tick the box so that we may use your details to reply.';
+  }
+  if (!$errors && $review && empty($_POST['svlti_confirm'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    svlti_form_state(array('type' => $type, 'values' => $values, 'errors' => array(), 'review' => true));
+    return;
   }
 
   $origin = isset($_SERVER['HTTP_ORIGIN']) ? wp_parse_url(esc_url_raw(wp_unslash($_SERVER['HTTP_ORIGIN'])), PHP_URL_HOST) : '';
   if ($origin && $origin !== wp_parse_url(home_url(), PHP_URL_HOST)) {
     $errors['form'] = 'Please send the form from our own website.';
+  } elseif (!$errors && !svlti_turnstile_passed()) {
+    $errors['form'] = 'Please complete the spam check and send again.';
   } elseif (!$errors && svlti_form_over_limit()) {
     $errors['form'] = 'Too many messages were sent from this connection. Please try again in an hour.';
   }
@@ -184,7 +206,26 @@ function svlti_builtin_form(string $type): void
 
   // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which message to show.
   if (!$errors && isset($_GET['sent']) && $_GET['sent'] === $type) {
-    printf('<div id="%s" class="svlti-form-done" role="status"><p>%s</p></div>', esc_attr($id), esc_html($form['done']));
+    $help = svlti_form_help_html();
+    printf('<div id="%s" class="svlti-form-done" role="status"><p>%s</p>%s</div>', esc_attr($id), esc_html($form['done']), $help); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+    return;
+  }
+
+  if ($mine && !empty($state['review'])) {
+    printf('<form id="%1$s" class="svlti-own-form svlti-own-form--review" method="post" action="%2$s#%1$s">', esc_attr($id), esc_url(get_permalink(get_queried_object_id())));
+    echo '<h3 class="svlti-own-form__review-title" tabindex="-1">Check your details</h3><dl class="svlti-own-form__review">';
+    foreach ($form['fields'] as $key => $field) {
+      if ('' !== (string) ($values[$key] ?? '')) {
+        printf('<div><dt>%s</dt><dd>%s</dd></div>', esc_html($field['label']), nl2br(esc_html($values[$key])));
+      }
+    }
+    echo '</dl>';
+    printf('<input type="hidden" name="svlti_form" value="%s" /><input type="hidden" name="svlti_f[consent]" value="1" />', esc_attr($type));
+    foreach ($values as $key => $value) {
+      printf('<input type="hidden" name="svlti_f[%s]" value="%s" />', esc_attr($key), esc_attr($value));
+    }
+    echo svlti_turnstile_widget(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+    echo '<div class="svlti-own-form__actions"><button type="submit" name="svlti_confirm" value="1" class="svlti-btn">Confirm and send</button><button type="submit" name="svlti_edit" value="1" class="svlti-btn svlti-btn--secondary">Change my details</button></div></form>';
     return;
   }
 
@@ -198,9 +239,11 @@ function svlti_builtin_form(string $type): void
     $value  = (string) ($values[$key] ?? '');
     $attrs  = sprintf('id="%s" name="svlti_f[%s]"', esc_attr($fid), esc_attr($key));
     $attrs .= $field['required'] ? ' required' : '';
-    $attrs .= isset($errors[$key]) ? ' aria-invalid="true" aria-describedby="' . esc_attr($fid) . '-error"' : '';
+    $described = trim((isset($field['help']) ? $fid . '-help ' : '') . (isset($errors[$key]) ? $fid . '-error' : ''));
+    $attrs .= isset($errors[$key]) ? ' aria-invalid="true"' : '';
+    $attrs .= '' !== $described ? ' aria-describedby="' . esc_attr($described) . '"' : '';
     $attrs .= isset($field['autocomplete']) ? ' autocomplete="' . esc_attr($field['autocomplete']) . '"' : '';
-    echo '<div class="svlti-own-form__field">';
+    printf('<div class="svlti-own-form__field%s">', isset($field['when']) ? ' svlti-own-form__field--when' : '');
     printf('<label for="%s">%s%s</label>', esc_attr($fid), esc_html($field['label']), $field['required'] ? '' : ' <span class="svlti-own-form__optional">(optional)</span>');
     // $attrs is built from escaped parts above.
     if ('textarea' === $field['type']) {
@@ -214,6 +257,9 @@ function svlti_builtin_form(string $type): void
     } else {
       printf('<input type="%s" value="%s" maxlength="200" %s />', esc_attr($field['type']), esc_attr($value), $attrs); // phpcs:ignore WordPress.Security.EscapeOutput
     }
+    if (isset($field['help'])) {
+      printf('<p class="svlti-own-form__help" id="%s-help">%s</p>', esc_attr($fid), esc_html($field['help']));
+    }
     if (isset($errors[$key])) {
       printf('<p class="svlti-own-form__error" id="%s-error">%s</p>', esc_attr($fid), esc_html($errors[$key]));
     }
@@ -225,11 +271,71 @@ function svlti_builtin_form(string $type): void
 
   $policy = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
   printf(
-    '<div class="svlti-own-form__field svlti-own-form__consent"><input type="checkbox" id="%1$s-consent" name="svlti_f[consent]" value="1" required%2$s /><label for="%1$s-consent">I agree that SVLTI may store these details and use them to respond to me.%3$s</label>%4$s</div>',
+    '<div class="svlti-own-form__field svlti-own-form__consent"><input type="checkbox" id="%1$s-consent" name="svlti_f[consent]" value="1" required%2$s /><label for="%1$s-consent">I consent to SVLTI collecting and using these personal details to respond to me, in line with the PDPA.%3$s</label>%4$s</div>',
     esc_attr($id),
     isset($errors['consent']) ? ' aria-invalid="true" aria-describedby="' . esc_attr($id) . '-consent-error"' : '',
     $policy ? ' <a href="' . esc_url($policy) . '">Privacy policy</a>' : '',
     isset($errors['consent']) ? '<p class="svlti-own-form__error" id="' . esc_attr($id) . '-consent-error">' . esc_html($errors['consent']) . '</p>' : ''
   );
-  printf('<button type="submit" class="svlti-btn">%s</button></form>', esc_html($form['button']));
+  if (empty($form['review'])) {
+    echo svlti_turnstile_widget(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.
+  }
+  printf('<button type="submit" class="svlti-btn">%s</button></form>', esc_html(!empty($form['review']) ? 'Check my details' : $form['button']));
+}
+
+/** "Questions? Contact us" line: shown in the course form and in every thank-you message (PRD: help path). */
+function svlti_form_help_html(): string
+{
+  $page  = svlti_page_url('contact/general-inquiries');
+  $email = svlti_setting('contact_email');
+  if ($page === '' && $email === '') {
+    return '';
+  }
+  $parts = array();
+  if ($email !== '') {
+    $parts[] = 'email <a href="mailto:' . esc_attr(antispambot($email)) . '">' . esc_html(antispambot($email)) . '</a>';
+  }
+  if ($page !== '') {
+    $parts[] = '<a href="' . esc_url($page) . '">send us a message</a>';
+  }
+  return '<p class="svlti-form-help">Questions or need help? Please ' . implode(' or ', $parts) . '.</p>';
+}
+
+/* ---------- Optional spam check: Cloudflare Turnstile (SVLTI Settings > Forms) ---------- */
+
+function svlti_turnstile_on(): bool
+{
+  return svlti_has_setting('turnstile_site') && svlti_has_setting('turnstile_secret');
+}
+
+function svlti_turnstile_widget(): string
+{
+  if (!svlti_turnstile_on()) {
+    return '';
+  }
+  wp_enqueue_script('svlti-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', array(), null, array('in_footer' => true, 'strategy' => 'defer'));
+  return '<div class="cf-turnstile svlti-own-form__captcha" data-sitekey="' . esc_attr(svlti_setting('turnstile_site')) . '"></div>';
+}
+
+/** True when the spam check is off, or Cloudflare confirms the visitor's token. */
+function svlti_turnstile_passed(): bool
+{
+  if (!svlti_turnstile_on()) {
+    return true;
+  }
+  // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the token is the check.
+  $token = isset($_POST['cf-turnstile-response']) && is_string($_POST['cf-turnstile-response']) ? sanitize_text_field(wp_unslash($_POST['cf-turnstile-response'])) : '';
+  if ($token === '') {
+    return false;
+  }
+  $response = wp_remote_post('https://challenges.cloudflare.com/turnstile/v0/siteverify', array(
+    'timeout' => 10,
+    'body'    => array(
+      'secret'   => svlti_setting('turnstile_secret'),
+      'response' => $token,
+      'remoteip' => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
+    ),
+  ));
+  $body = is_wp_error($response) ? array() : json_decode((string) wp_remote_retrieve_body($response), true);
+  return !empty($body['success']);
 }

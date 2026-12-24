@@ -116,6 +116,7 @@ Anything left empty is hidden or shows "coming soon". Nothing breaks.
 - [ ] **Social links** (optional): SVLTI Settings → Social media.
 - [ ] **Response-time wording**: Pages → *General Inquiries* → edit (starter text "We usually reply within 2–3 business days.").
 - [x] **General Inquiries form**: the website has its own. A notice without personal details goes to the contact email for each entry. To use WPForms instead, follow section 4.
+- [ ] **Spam check (optional, recommended)**: create a free Cloudflare Turnstile widget and paste both keys into SVLTI Settings → Forms. Without keys, the forms still have the hidden trap field and the hourly limit.
 - [ ] **FAQs**: Pages → *General Inquiries* → add a "Details" block for each question.
 
 ### Languages

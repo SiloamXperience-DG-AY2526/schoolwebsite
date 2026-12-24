@@ -1867,3 +1867,77 @@ h1.wp-block-post-title {
   font-size: 0.875rem;
   line-height: 1.4;
 }
+
+/* Forms: help text, the "if other" field, the course review step */
+.svlti-own-form__help {
+  margin: 0;
+  color: var(--svlti-muted-ink);
+  font-size: 0.9375rem;
+}
+
+@supports selector(:has(*)) {
+  .svlti-own-form:not(:has(option[value='Other']:checked)) .svlti-own-form__field--when {
+    display: none;
+  }
+}
+
+.svlti-own-form__review {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--svlti-brand-tint);
+}
+
+.svlti-own-form__review > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.svlti-own-form__review dt {
+  color: var(--svlti-brand-deep);
+  font-weight: 600;
+}
+
+.svlti-own-form__review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .svlti-own-form__review > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+
+.svlti-own-form__review-title {
+  margin: 0;
+  color: var(--svlti-brand-deep);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.svlti-own-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.svlti-form-help {
+  margin: 1.25rem 0 0;
+  color: var(--svlti-muted-ink);
+}
+
+.svlti-form-help a {
+  color: var(--svlti-brand-strong);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.svlti-form-done .svlti-form-help {
+  margin-top: 0.5rem;
+  font-weight: 400;
+}

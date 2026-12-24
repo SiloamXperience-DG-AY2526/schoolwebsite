@@ -237,6 +237,7 @@ $lines_html = static function ($text) {
   <div class="svlti-enrol-card">
     <h2 id="svlti-enrol-title" class="text-header-normal text-dark-green mb-4">Enrol: <?php echo esc_html($post_title); ?></h2>
     <?php svlti_builtin_form('course'); ?>
+    <?php echo svlti_form_help_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
   </div>
 </section>
 <?php endif; ?>

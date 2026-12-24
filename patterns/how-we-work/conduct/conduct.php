@@ -26,6 +26,7 @@ defined('ABSPATH') || exit;
     <!-- wp:group {"className":"gap-5","layout":{"type":"flex","orientation":"vertical"}} -->
     <div class="wp-block-group flex flex-col gap-5 w-full">
 
+        <?php svlti_accordion_search('svlti-conduct', 'Search the rules'); ?>
         <?php svlti_page_accordion('svlti-conduct', 'svlti/content-conduct'); ?>
 
     </div>

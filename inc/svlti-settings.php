@@ -48,6 +48,8 @@ function svlti_settings_fields() {
 				'form_volunteer' => array( 'label' => __( 'Volunteer form link', 'svlti' ), 'type' => 'url', 'help' => __( 'A Google Form link, or any web address of the form.', 'svlti' ) ),
 				'volunteer_pdpa' => array( 'label' => __( 'Volunteer privacy notice', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One sentence shown under the volunteer form. Leave empty to use the standard wording.', 'svlti' ) ),
 				'embed_privacy_note' => array( 'label' => __( 'Privacy note for Google forms and maps', 'svlti' ), 'type' => 'textarea', 'help' => __( 'One or two sentences shown under every embedded Google Form and the Google map, for example that Google receives what visitors type and how the school uses it. Leave empty to hide the note. A link to your privacy policy page (Settings > Privacy) is added when one is set.', 'svlti' ) ),
+				'turnstile_site'   => array( 'label' => __( 'Spam check: Cloudflare Turnstile site key', 'svlti' ), 'type' => 'text', 'help' => __( 'Optional. Adds a spam check to the website\'s own forms. Create a free Turnstile widget at dash.cloudflare.com and paste both keys. Leave empty to turn it off.', 'svlti' ) ),
+				'turnstile_secret' => array( 'label' => __( 'Spam check: Cloudflare Turnstile secret key', 'svlti' ), 'type' => 'text' ),
 				'form_course'    => array( 'label' => __( 'Default course registration form link', 'svlti' ), 'type' => 'url', 'help' => __( 'Used for any course that does not have its own registration link.', 'svlti' ) ),
 			),
 		),
