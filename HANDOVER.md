@@ -78,7 +78,7 @@ Anything left empty is hidden or shows "coming soon". Nothing breaks.
 ### About
 - [x] **Our Story copy**: received December 2026. Edit it in Pages → *Our Story*.
 - [ ] **Mission, Vision & Values copy**: Pages → *Mission, Vision & Values* → edit. Replace the starter text.
-- [ ] **Team list and photos**: Team Members → Add New (or edit). Fill in Name, Role, Profile Image, **Level** (decides the group they appear in, e.g. Head, Deputies), Bio, Year joined. Work contact only shows if **Show work contact publicly** is ticked. *SVLTI must confirm the Levels and their order.*
+- [ ] **Team list and photos**: Team Members → Add New (or edit). Fill in Name, Role, One short sentence, **Level** (decides the group they appear in, e.g. Head, Deputies), Bio, Year joined. Work contact only shows if **Show work contact publicly** is ticked. *SVLTI must confirm the Levels and their order.*
 - [ ] **Milestones**: Milestones → Add New. Fill in Title, Period label, Start year, End year, Status (Completed / In Progress / Period of Disruption), Short summary, Highlights, Featured Image.
 - [ ] **Building-permit status**: add it as a Milestone (set its Status) and explain it in the milestone description. There is no separate permit field.
 - [ ] **"What's Next" block**: SVLTI Settings → Milestones → heading, text and button label. The "See Upcoming Events" button only shows once the Events page is published.
@@ -100,7 +100,8 @@ Anything left empty is hidden or shows "coming soon". Nothing breaks.
 - [ ] **Donation receipt request**: SVLTI Settings → Donations → **Receipt request form link**.
 - [ ] **Donation process wording**: SVLTI Settings → Donations → **Donation introduction**.
 - [ ] **Campaign links and what a gift pays for**: SVLTI Settings → Donations.
-- [x] **Volunteer sign-up form**: the website has its own. To use a Google Form instead, fill in SVLTI Settings → Forms → **Volunteer form link** (its answers then stay in Google).
+- [x] **Volunteer sign-up form**: SVLTI's existing Google Form (supplied 23 Dec 2026) is set in SVLTI Settings → Forms → **Volunteer form link**. Its answers stay in that Google Form. Empty the box to use the website's own form instead, whose entries appear in Form Submissions.
+- [ ] **Donation Google Form**: SVLTI asked to link Donate to their existing Google Form. Paste its link in SVLTI Settings → Donations → **Payment link**, and set **Payment button label** to something like "Tell us about your gift".
 - [ ] **Volunteer projects**: Volunteer Projects → Add New. Fill in Tasks, Slots, Location.
 - [ ] **Volunteer process wording**: Pages → *Volunteer* → edit.
 

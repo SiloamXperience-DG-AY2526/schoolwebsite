@@ -674,15 +674,34 @@ header.wp-block-template-part.svlti-header-scrolled > * {
   }
 }
 
-/* Team cards: the photo lifts off its offset block */
-.team-card__photo img,
-.team-card__photo .team-card__fallback {
-  transition: transform var(--dur-ui) var(--ease-out);
+/* Team cards: text only (SVLTI, Dec 2026), in the same card family as the rest of the site */
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: min(100%, 16rem);
+  min-height: 7.5rem;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid rgb(17 24 39 / 0.08);
+  border-left: 4px solid var(--svlti-brand);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+.team-card .team-card__name {
+  font-size: 1.0625rem;
 }
 
 @media (hover: hover) {
-  .team-card:hover .team-card__photo :is(img, .team-card__fallback) {
-    transform: translate(-3px, -3px);
+  .team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
   }
 }
 
@@ -691,8 +710,7 @@ header.wp-block-template-part.svlti-header-scrolled > * {
   .svlti-card__media img,
   .event-card,
   .svlti-hub-card__link,
-  .team-card__photo img,
-  .team-card__photo .team-card__fallback {
+  .team-card {
     transition: none;
   }
 
@@ -700,7 +718,7 @@ header.wp-block-template-part.svlti-header-scrolled > * {
   .event-card:hover,
   .svlti-hub-card__link:hover,
   .svlti-card:hover .svlti-card__media img,
-  .team-card:hover .team-card__photo :is(img, .team-card__fallback) {
+  .team-card:hover {
     transform: none;
   }
 }

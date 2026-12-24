@@ -52,19 +52,6 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
             foreach ($grouped[$level] as $post_id) :
                 $name  = svlti_field('name', $post_id) ?: get_the_title($post_id);
                 $role  = svlti_field('role', $post_id);
-                $image = svlti_field('profile_image', $post_id); // image return format is Array
-                $img_url = '';
-                $img_alt = $name;
-
-                if (is_array($image) && !empty($image['url'])) {
-                    $img_url = $image['url'];
-                    $img_alt = !empty($image['alt']) ? $image['alt'] : $name;
-                } elseif (is_int($image)) {
-                    // if return format = Image ID
-                    $img_url = wp_get_attachment_image_url($image, 'full');
-                    $img_alt = get_post_meta($image, '_wp_attachment_image_alt', true) ?: $name;
-                }
-
                 $bio         = svlti_field('bio', $post_id);
                 $tagline     = trim((string) svlti_field('tagline', $post_id));
                 $year_joined = svlti_field('year_joined', $post_id);
@@ -72,16 +59,8 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                 // Contact shows only when SVLTI has approved it (contact_public ticked).
                 $show_contact = svlti_field('contact_public', $post_id) && is_email($contact);
                 $dialog_id    = 'team-member-' . $post_id;
-                $initial      = mb_strtoupper(mb_substr(trim($name), 0, 1));
             ?>
                 <button type="button" class="team-card" aria-haspopup="dialog" data-team-dialog="<?= esc_attr($dialog_id) ?>">
-                    <span class="team-card__photo">
-                        <?php if ($img_url) : ?>
-                        <img src="<?= esc_url($img_url) ?>" alt="<?= esc_attr($img_alt) ?>" />
-                        <?php else : ?>
-                        <span class="team-card__fallback" aria-hidden="true"><?= esc_html($initial) ?></span>
-                        <?php endif; ?>
-                    </span>
                     <span class="team-card__name"><?= esc_html($name) ?></span>
                     <?php if ($role) : ?>
                     <span class="team-card__role"><?= esc_html($role) ?></span>
@@ -95,12 +74,6 @@ wp_enqueue_script('svlti-team-modal'); // only pages that show the team grid
                 <dialog id="<?= esc_attr($dialog_id) ?>" class="team-modal" aria-labelledby="<?= esc_attr($dialog_id) ?>-name">
                     <div class="team-modal__inner">
                         <button type="button" class="team-modal__close" data-team-close aria-label="Close profile">&times;</button>
-
-                        <?php if ($img_url) : ?>
-                        <img class="team-modal__photo" src="<?= esc_url($img_url) ?>" alt="<?= esc_attr($img_alt) ?>" />
-                        <?php else : ?>
-                        <span class="team-modal__photo team-card__fallback" aria-hidden="true"><?= esc_html($initial) ?></span>
-                        <?php endif; ?>
 
                         <h2 id="<?= esc_attr($dialog_id) ?>-name" class="team-modal__name"><?= esc_html($name) ?></h2>
 
