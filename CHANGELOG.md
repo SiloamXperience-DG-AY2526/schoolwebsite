@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1 (2026-12-24): SVLTI feedback
+
+- **Our People:** profiles are text only (name, role, one sentence, and a pop-up with the bio), so no photos need choosing. The Profile Image field is gone.
+- **Volunteer:** the sign-up uses SVLTI's existing Google Form (SVLTI Settings → Forms → Volunteer form link). Its answers stay in that Google Form, not in Form Submissions.
+
 ## 2.3.0 (2026-12-14): staff accounts, own forms and SVLTI's requests
 
 - **Accounts:** two new roles. SVLTI Form Viewer sees form entries only; SVLTI Content Editor edits content only.
