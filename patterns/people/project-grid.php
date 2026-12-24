@@ -156,7 +156,7 @@ $projects_q = svlti_get_projects_query($current_cat, 9);
             <?php if ($p['has_thumb']) : ?>
               <?= svlti_kses_image($p['thumb_html']) ?>
             <?php else : ?>
-              <div class="svlti-card__placeholder" aria-hidden="true"></div>
+              <?= svlti_card_placeholder($p['title']) ?>
             <?php endif; ?>
           </figure>
 

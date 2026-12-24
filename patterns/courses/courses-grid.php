@@ -249,7 +249,7 @@ $filter_label = $active_filters ? 'Filters (' . $active_filters . ')' : 'Filters
                         <?php if ($c['has_thumb']): ?>
                             <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
-                            <div class="svlti-card__placeholder" aria-hidden="true"></div>
+                            <?= svlti_card_placeholder($c['title']) ?>
                         <?php endif; ?>
                     </figure>
 

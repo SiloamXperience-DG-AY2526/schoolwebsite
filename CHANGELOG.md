@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 (2026-12-24): design and security pass
+
+- **Headings:** page and section headings use Bricolage Grotesque (self-hosted, SIL Open Font License; body text stays DM Sans).
+- **Backgrounds:** one flat light ground on every page instead of the white-to-blue fade, running down to the footer. The home photos sit on a solid light green, and the Core Values panel is white.
+- **Cards with no photo yet** (courses, news, volunteer projects) show the first letter of their title on the brand green instead of an empty box. Add a featured image and the photo shows instead.
+- **Home:** the key numbers are larger; on phones the mission photos take less space.
+- **Security:** the theme and plugin code editors are removed from WP Admin, and the site sends three more protective headers (HSTS on HTTPS only, cross-origin opener policy, no cross-domain policy files).
+
 ## 2.3.2 (2026-12-24): PRD check
 
 - **General Inquiries:** an "If other, please specify" field (shown and required only for Other), the note not to include passwords or sensitive details, PDPA consent wording, and an acknowledgment email to the person (fixed wording, nothing they typed).

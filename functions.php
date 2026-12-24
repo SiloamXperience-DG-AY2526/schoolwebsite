@@ -378,6 +378,16 @@ function svlti_kses_image($html) {
 }
 
 /**
+ * Card picture stand-in for a post with no featured image yet: the first letter of its title set
+ * large on the brand green, like a sign on a classroom door. Decorative (the title is the heading).
+ */
+function svlti_card_placeholder($title = "") {
+  $letter = function_exists("mb_substr") ? mb_substr(trim((string) $title), 0, 1) : substr(trim((string) $title), 0, 1);
+  $letter = function_exists("mb_strtoupper") ? mb_strtoupper($letter) : strtoupper($letter);
+  return "<div class=\"svlti-card__placeholder\" aria-hidden=\"true\"><span class=\"svlti-card__letter\">" . esc_html($letter) . "</span></div>";
+}
+
+/**
  * Allowed tags for pre-built modal markup (team profiles, milestones): the post allowlist plus <dialog>
  * and the data-* / aria-* attributes on buttons that the modal scripts use.
  */

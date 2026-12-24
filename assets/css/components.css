@@ -1941,3 +1941,115 @@ h1.wp-block-post-title {
   margin-top: 0.5rem;
   font-weight: 400;
 }
+
+/* =====================================================================
+   2.4.0 design pass
+   One display face for page and section headings, flat grounds instead of
+   the white-to-blue page gradient, solid tints behind the home photos, and
+   a lettered tile ("door sign") for any card that has no photo yet.
+   ===================================================================== */
+:root {
+  --svlti-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  /* Mist: the flat page ground. #515160 text on it is 7.2:1, brand #1d715a 5.6:1 */
+  --svlti-ground: #f4f8f6;
+}
+
+/* Headings h1-h2 in the display face; h3 and below stay in DM Sans */
+:where(body) :is(h1, h2),
+.home-hero__title,
+.home-section-title {
+  font-family: var(--svlti-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.svlti-card :is(h2, h3) {
+  letter-spacing: -0.015em;
+}
+
+.home-hero__title {
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Flat grounds (the gradient utilities stay in the templates, so this is reversible here) */
+.bg-gradient-to-b.from-white:is(.to-light-blue, .to-elm-60) {
+  background-image: none;
+  background-color: var(--svlti-ground);
+}
+
+/* Solid brand tint behind the home and About photos (was 60% mint) */
+.bg-light-green {
+  background-color: var(--svlti-brand-tint);
+}
+
+.mission-container img,
+.corner-images img {
+  border-radius: var(--radius-md);
+}
+
+/* Key numbers on the home page, set in the display face */
+.home-fact dd {
+  color: var(--svlti-brand);
+  font-family: var(--svlti-display);
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+/* Card with no photo: the first letter of its title on brand green, like a classroom door sign.
+   White on #174c3f is 10:1. The thin Elm strip at the foot is the kick plate. */
+.svlti-card__placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--svlti-brand-deep);
+}
+
+.svlti-card__placeholder::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--wp--preset--color--elm-100, #2c89a5);
+  content: "";
+}
+
+.svlti-card__letter {
+  color: #fff;
+  font-family: var(--svlti-display);
+  font-size: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: transform 600ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .svlti-card:hover .svlti-card__letter {
+    transform: scale(1.03);
+  }
+}
+
+/* The page ground runs to the footer (no white strip between the content and the footer) */
+body {
+  background-color: var(--svlti-ground);
+}
+
+/* Core values on the home page: white panel with a hairline, not a third colour */
+.wp-block-group.bg-light-blue:has(> .home-values) {
+  border: 1px solid rgb(17 24 39 / 0.08);
+  background-color: #fff;
+}
+
+.wp-block-group.bg-light-blue:has(> .home-values) .home-value {
+  background-color: var(--svlti-brand-tint);
+}
+
+/* Phone: the mission collage was taller than its two photos */
+@media (max-width: 767px) {
+  .wp-block-group.mission-container {
+    aspect-ratio: 1 / 0.8;
+  }
+}
