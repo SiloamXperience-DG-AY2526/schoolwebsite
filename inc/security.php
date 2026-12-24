@@ -77,8 +77,26 @@ function svlti_send_security_headers(): void
     header('X-Frame-Options: SAMEORIGIN');
     header('Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()');
     header('Content-Security-Policy-Report-Only: ' . svlti_csp_header_value());
+    header('X-Permitted-Cross-Domain-Policies: none');
+    // Pop-ups we open (Google Forms, maps) keep working; other windows cannot reach this one.
+    header('Cross-Origin-Opener-Policy: same-origin-allow-popups');
+    // HSTS only over HTTPS, so a plain-HTTP test server is never locked out. Off with the filter.
+    if (is_ssl() && apply_filters('svlti_send_hsts', true)) {
+        header('Strict-Transport-Security: max-age=31536000');
+    }
 }
 add_action('send_headers', 'svlti_send_security_headers');
+
+/* ------------------------------------------------- Code editors */
+
+// No theme or plugin file editor in WP Admin, even for admins (same effect as DISALLOW_FILE_EDIT).
+// A stolen admin login then cannot write PHP to the server. Change code through GitHub instead.
+add_filter('map_meta_cap', function ($caps, $cap) {
+    if (in_array($cap, ['edit_files', 'edit_themes', 'edit_plugins'], true)) {
+        return ['do_not_allow'];
+    }
+    return $caps;
+}, 10, 2);
 
 /* ------------------------------------------------- Information leaks */
 

@@ -131,7 +131,7 @@ $chip_class = function (bool $active) {
     <?php if ($featured_id && $paged === 1) : $f = svlti_blog_card_data($featured_id); ?>
     <article class="svlti-card svlti-featured">
         <figure class="svlti-card__media">
-            <?php if ($f['has_thumb']) : ?><?= svlti_kses_image($f['thumb_html']) ?><?php else : ?><div class="svlti-card__placeholder" aria-hidden="true"></div><?php endif; ?>
+            <?php if ($f['has_thumb']) : ?><?= svlti_kses_image($f['thumb_html']) ?><?php else : ?><?= svlti_card_placeholder($f['title']) ?><?php endif; ?>
         </figure>
         <div class="svlti-featured__body">
             <p class="home-eyebrow">Featured story</p>
@@ -161,7 +161,7 @@ $chip_class = function (bool $active) {
                         <?php if ($c['has_thumb']): ?>
                             <?= svlti_kses_image($c['thumb_html']) ?>
                         <?php else: ?>
-                            <div class="svlti-card__placeholder" aria-hidden="true"></div>
+                            <?= svlti_card_placeholder($c['title']) ?>
                         <?php endif; ?>
                     </figure>
 
